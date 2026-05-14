@@ -8,6 +8,7 @@ use App\Models\Anak;
 use App\Models\Game;
 use App\Models\GameSession;
 use App\Models\GameSetting;
+use App\Services\AiAnalysisService;
 
 class GameController extends Controller
 {
@@ -50,15 +51,28 @@ class GameController extends Controller
             ->firstOrFail();
 
         $sesi = GameSession::create([
-    'anak_id' => $anak->id,
-    'game_id' => $request->game_id,
-    'durasi' => $request->durasi,
-    'skor' => $request->skor,
-    'akurasi' => $request->akurasi,
-    'fase' => $request->fase,
-    'response_time' => $request->response_time,
-]);
+            'anak_id' => $anak->id,
+            'game_id' => $request->game_id,
+            'durasi' => $request->durasi,
+            'skor' => $request->skor,
+            'akurasi' => $request->akurasi,
+            'fase' => $request->fase,
+            'response_time' => $request->response_time,
+        ]);
 
+        $sesi->load('game');
+
+        $aiService = new AiAnalysisService();
+
+        $aiMessage = $aiService->generateGameFeedback(
+            $anak,
+            $sesi->game,
+            $sesi
+        );
+
+        $sesi->update([
+            'ai_message' => $aiMessage,
+        ]);
         return redirect()->route('game.hasil', $sesi->id);
     }
 

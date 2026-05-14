@@ -85,6 +85,7 @@
                         <th>Akurasi</th>
                         <th>Fase</th>
                         <th>Response Time</th>
+                        <th>Catatan AI</th>
                         <th>Tanggal</th>
                     </tr>
                 </thead>
@@ -98,6 +99,7 @@
                             <td>{{ $sesi->akurasi }}%</td>
                             <td>{{ $sesi->fase }}</td>
                             <td>{{ $sesi->response_time ?? '-' }}</td>
+                            <td>{{ $sesi->ai_message ?? '-' }}</td>
                             <td>{{ $sesi->created_at->timezone('Asia/Makassar')->format('d-m-Y H:i') }}</td>
                         </tr>
                     @endforeach

@@ -16,7 +16,8 @@ class GameSession extends Model
     'akurasi',
     'fase',
     'response_time',
-];
+    'ai_message',
+    ];
 
     public function anak()
     {

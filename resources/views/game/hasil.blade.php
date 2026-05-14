@@ -6,6 +6,12 @@
 </head>
 <body>
 
+<hr>
+
+<h3>Catatan AI</h3>
+
+<p>{{ $sesi->ai_message ?? 'Belum ada catatan AI.' }}</p>
+
     <h2>Hasil Permainan</h2>
 
     <p>Nama Anak: <b>{{ $sesi->anak->nama }}</b></p>
