@@ -214,6 +214,24 @@
             background: #2f3531;
         }
 
+        .btn-buatakun {
+            background: var(--sage);
+            color:  rgba(0, 0, 0, 0.73);
+            padding: 15px 30px;
+            border-radius: 999px;
+            font-weight: 700;
+            box-shadow: 0 8px 0 var(--cream);
+            display: inline-block;
+        }
+
+        .btn-buatakun:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 0 var(--cream);
+            background: var(--sage-dark);
+        }
+
+        
+
         .btn-link {
             padding: 15px 12px;
             font-weight: 700;
@@ -229,40 +247,18 @@
         .kid-left,
         .kid-right {
             position: absolute;
-            bottom: 70px;
+            bottom: 0px;
             z-index: 2;
-            width: 300px;
+            width: 400px;
             max-width: 32%;
         }
 
         .kid-left {
-            left: 20px;
+            left: 0px;
         }
 
         .kid-right {
-            right: 30px;
-        }
-
-        .blob-left {
-            position: absolute;
-            width: 210px;
-            height: 280px;
-            background: var(--yellow);
-            border-radius: 60% 40% 45% 55%;
-            left: -30px;
-            bottom: 105px;
-            z-index: 1;
-        }
-
-        .blob-right {
-            position: absolute;
-            width: 210px;
-            height: 280px;
-            background: var(--peach);
-            border-radius: 45% 55% 60% 40%;
-            right: -40px;
-            bottom: 95px;
-            z-index: 1;
+            right: 0px;
         }
 
         .dashed-line {
@@ -343,6 +339,34 @@
             box-shadow: 10px 14px 0 rgba(63, 70, 65, 0.22);
         }
 
+        .game-cards {
+            grid-template-columns: repeat(5, 1fr);
+            max-width: 1180px;
+            gap: 20px;
+        }
+
+        .game-card {
+            padding: 14px 14px 20px;
+        }
+
+        .game-card img {
+            height: 150px;
+            background: #f4efe3;
+        }
+
+        .game-card h3 {
+            font-size: 18px;
+        }
+
+        .game-card p {
+            font-size: 13px;
+            min-height: 105px;
+        }
+
+        .game-card a {
+            margin-top: 14px;
+        }
+
         .card img {
             width: 100%;
             height: 190px;
@@ -380,42 +404,67 @@
         }
 
         .about {
-            background: var(--dark);
-            color: white;
-            padding: 80px 50px;
-            display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
-            gap: 50px;
-            align-items: center;
-        }
+    background: var(--dark);
+    color: white;
+    padding: 90px 70px;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 64px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
 
-        .about-img {
-            position: relative;
-        }
 
-        .about-img img {
-            width: 100%;
-            max-height: 420px;
-            object-fit: cover;
-            border-radius: 36px;
-        }
+.about-img {
+    position: relative;
+    z-index: 2;
+}
 
-        .about h2 {
-            font-size: clamp(28px, 4vw, 44px);
-            line-height: 1.2;
-            margin-bottom: 18px;
-            font-weight: 500;
-        }
+.about-img img {
+    width: 100%;
+    max-height: 500px;
+    object-fit: cover;
+    border-radius: 90px 90px 36px 36px;
+    display: block;
+}
 
-        .about h2 span {
-            font-weight: 800;
-        }
+.about-content {
+    position: relative;
+    z-index: 2;
+}
 
-        .about p {
-            color: #e5e8e3;
-            line-height: 1.8;
-            margin-bottom: 18px;
-        }
+
+.about h2 {
+    font-size: clamp(34px, 4.6vw, 58px);
+    line-height: 1.1;
+    margin-bottom: 28px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.about h2 span {
+    color: #e7c57d;
+    font-weight: 800;
+}
+
+.about-box {
+    background: var(--white);
+    color: var(--dark);
+    border-radius: 28px;
+    padding: 34px 42px;
+    max-width: 720px;
+    box-shadow: 0 12px 0 rgba(0, 0, 0, 0.18);
+    margin-bottom: 28px;
+}
+
+.about-box p {
+    color: var(--text);
+    font-size: 18px;
+    line-height: 1.9;
+    margin-bottom: 0;
+}
+
 
         .features {
             background: var(--cream);
@@ -566,8 +615,6 @@
 
             .kid-left,
             .kid-right,
-            .blob-left,
-            .blob-right,
             .dashed-line {
                 display: none;
             }
@@ -582,6 +629,9 @@
             .about {
                 grid-template-columns: 1fr;
             }
+            .game-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
 
             .about,
             .support,
@@ -590,12 +640,18 @@
                 padding-left: 24px;
                 padding-right: 24px;
             }
+
+            
         }
 
         @media (max-width: 620px) {
             .page {
                 margin: 0;
                 width: 100%;
+            }
+
+            .game-cards {
+                grid-template-columns: 1fr;
             }
 
             .navbar {
@@ -659,7 +715,7 @@
                 <a href="#fitur">Fitur</a>
             </div>
 
-            <a href="#home" class="brand">
+            <a href="" class="brand">
                 <img src="{{ asset('images/logo.png') }}" alt="Logo FocusPlay">
                 <span>FocusPlay</span>
             </a>
@@ -672,11 +728,10 @@
         </nav>
 
         <section class="hero" id="home">
-            <div class="blob-left"></div>
-            <div class="blob-right"></div>
+     
 
-            <img class="kid-left" src="{{ asset('images/anak-1.png') }}" alt="Anak bermain">
-            <img class="kid-right" src="{{ asset('images/anak-2.png') }}" alt="Anak belajar fokus">
+            <img class="kid-left" src="{{ asset('images/karakter-1.png') }}">
+            <img class="kid-right" src="{{ asset('images/karakter-2.png') }}">
 
             <div class="dashed-line"></div>
 
@@ -705,70 +760,84 @@
         </section>
 
         <section class="support" id="fitur">
-            <h2>Bagaimana FocusPlay <br><span>Mendukung Anak dan Pendamping?</span></h2>
+        <span class="badge">Mini Game FocusPlay</span>
+
+        <h2>Permainan yang Tersedia di <br><span>FocusPlay</span></h2>
+
+        <p>
+            FocusPlay menyediakan beberapa permainan sederhana yang dirancang untuk membantu
+            melatih atensi, motorik halus, konsentrasi, dan kontrol impuls anak melalui aktivitas
+            bermain yang ringan dan adaptif.
+        </p>
+
+        <div class="cards game-cards">
+            <div class="card game-card">
+                <img src="{{ asset('images/games/game-tap-merah.png') }}" alt="Game Tap si Merah">
+                <h3>Tap si Merah</h3>
+                <p>
+                    Anak diminta memilih lingkaran merah dan menghindari warna pengecoh. Game ini
+                    membantu melatih fokus, atensi visual, dan kecepatan respons.
+                </p>
+            </div>
+
+            <div class="card game-card">
+                <img src="{{ asset('images/games/game-antar-rumah.png') }}" alt="Game Antar ke Rumah">
+                <h3>Antar ke Rumah</h3>
+                <p>
+                    Anak menyeret objek ke tempat yang sesuai. Game ini membantu melatih koordinasi
+                    mata dan tangan serta kemampuan mencocokkan warna atau bentuk.
+                </p>
+            </div>
+
+            <div class="card game-card">
+                <img src="{{ asset('images/games/game-pasang-kartu.png') }}" alt="Game Pasang Kartu">
+                <h3>Pasang Kartu</h3>
+                <p>
+                    Anak membuka kartu dan mencari pasangan gambar yang sama. Game ini membantu
+                    melatih daya ingat visual, konsentrasi, dan ketelitian.
+                </p>
+            </div>
+
+            <div class="card game-card">
+                <img src="{{ asset('images/games/game-urut-angka.png') }}" alt="Game Urutkan Angka">
+                <h3>Urutkan Angka</h3>
+                <p>
+                    Anak memilih angka sesuai urutan yang benar. Game ini membantu melatih logika
+                    sederhana, fokus bertahap, dan pengenalan urutan angka.
+                </p>
+            </div>
+
+            <div class="card game-card">
+                <img src="{{ asset('images/games/game-tangkap-warna.png') }}" alt="Game Tangkap Warna">
+                <h3>Tangkap Warna</h3>
+                <p>
+                    Anak memilih warna sesuai instruksi yang muncul. Game ini membantu melatih
+                    kemampuan mengikuti instruksi dan perhatian visual.
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="tentang">
+    <div class="about-img">
+        <img src="{{ asset('images/pendamping.png') }}" alt="Pendamping FocusPlay">
+    </div>
+
+    <div class="about-content">
+        <h2>Halo, Ini <span>FocusPlay</span></h2>
+
+        <div class="about-box">
             <p>
-                FocusPlay dirancang untuk membantu orang tua atau pendamping memantau perkembangan
-                anak melalui aktivitas bermain, data akurasi, durasi, fase, dan riwayat sesi.
+                FocusPlay adalah media interaktif berbasis permainan yang dirancang untuk
+                membantu melatih atensi, motorik halus, dan kontrol impuls anak. Melalui
+                permainan sederhana yang adaptif, orang tua atau pendamping dapat memantau
+                perkembangan anak berdasarkan durasi bermain, akurasi, skor, fase akhir,
+                dan riwayat sesi.
             </p>
-
-            <div class="cards">
-                <div class="card">
-                    <img src="{{ asset('images/terapi-1.jpg') }}" alt="Latihan atensi">
-                    <h3>Latihan Atensi</h3>
-                    <p>
-                        Permainan seperti Tap si Merah dan Tangkap Warna membantu anak mengikuti
-                        instruksi dan mempertahankan fokus pada target tertentu.
-                    </p>
-                    <a href="{{ route('login') }}">Coba Main</a>
-                </div>
-
-                <div class="card">
-                    <img src="{{ asset('images/terapi-2.jpg') }}" alt="Latihan motorik">
-                    <h3>Motorik Halus</h3>
-                    <p>
-                        Aktivitas klik, pilih, susun, dan drag-and-drop membantu melatih koordinasi
-                        visual serta gerak tangan secara sederhana.
-                    </p>
-                    <a href="{{ route('login') }}">Lihat Game</a>
-                </div>
-
-                <div class="card">
-                    <img src="{{ asset('images/terapi-3.jpg') }}" alt="Dashboard orang tua">
-                    <h3>Dashboard Orang Tua</h3>
-                    <p>
-                        Pendamping dapat melihat waktu bermain, rata-rata akurasi, riwayat sesi,
-                        serta catatan AI sebagai evaluasi ringan.
-                    </p>
-                    <a href="{{ route('login') }}">Masuk Dashboard</a>
-                </div>
-            </div>
-        </section>
-
-        <section class="about" id="tentang">
-            <div class="about-img">
-                <img src="{{ asset('images/pendamping.png') }}" alt="Pendamping anak">
-            </div>
-
-            <div>
-                <h2>Halo, ini <span>FocusPlay</span></h2>
-                <p>
-                    FocusPlay dikembangkan sebagai media pendukung pendidikan inklusif, khususnya
-                    untuk membantu latihan atensi dan motorik halus anak melalui permainan berbasis web.
-                </p>
-                <p>
-                    Sistem ini menggunakan pendekatan gamifikasi adaptif. Artinya, tingkat kesulitan
-                    permainan dapat naik atau turun berdasarkan respons anak saat bermain, seperti
-                    jumlah jawaban benar dan salah secara berurutan.
-                </p>
-                <p>
-                    FocusPlay bukan alat diagnosis, tetapi media bantu bagi orang tua atau pendamping
-                    untuk melihat pola performa anak melalui data permainan.
-                </p>
-                <br>
-                <a href="{{ route('register') }}" class="btn-primary">Buat Akun</a>
-            </div>
-        </section>
-
+        </div>
+    </div>
+</section>
         <section class="features">
             <h2>Fitur Utama <span>FocusPlay</span></h2>
             <p>
