@@ -23,7 +23,6 @@ class GameSettingController extends Controller
     GameSetting::updateOrCreate(
         [
             'anak_id' => $anak->id,
-            'fase' => 1,
         ],
         [
             'batas_waktu' => $request->batas_waktu,

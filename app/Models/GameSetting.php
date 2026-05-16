@@ -9,7 +9,6 @@ class GameSetting extends Model
 {
     protected $fillable = [
         'anak_id',
-        'fase',
         'batas_waktu',
     ];
 

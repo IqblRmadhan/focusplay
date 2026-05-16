@@ -97,7 +97,6 @@ $request->validate([
         $setting = GameSetting::firstOrCreate(
             [
                 'anak_id' => $anak->id,
-                'fase' => 1,
             ],
             [
                 'batas_waktu' => 60,

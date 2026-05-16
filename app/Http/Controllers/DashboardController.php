@@ -49,7 +49,6 @@ class DashboardController extends Controller
             $setting = GameSetting::firstOrCreate(
                 [
                     'anak_id' => $anakDipilih->id,
-                    'fase' => 1,
                 ],
                 [
                     'batas_waktu' => 60,

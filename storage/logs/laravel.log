@@ -2052,3 +2052,283 @@
   
 [2026-05-16 17:23:22] local.WARNING: Gemini gagal. Menggunakan fallback message.  
 [2026-05-16 17:23:22] local.INFO: Fallback message dijalankan.  
+[2026-05-16 22:17:55] local.ERROR: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'focusplay.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: focusplay, SQL: delete from `cache`) {"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S02): SQLSTATE[42S02]: Base table or view not found: 1146 Table 'focusplay.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: focusplay, SQL: delete from `cache`) at C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Database/Connection.php:838)
+[stacktrace]
+#0 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Database/Connection.php(794): Illuminate/Database/Connection->runQueryCallback('delete from `ca...', Array, Object(Closure))
+#1 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Database/Connection.php(597): Illuminate/Database/Connection->run('delete from `ca...', Array, Object(Closure))
+#2 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Database/Connection.php(561): Illuminate/Database/Connection->affectingStatement('delete from `ca...', Array)
+#3 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php(4426): Illuminate/Database/Connection->delete('delete from `ca...', Array)
+#4 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Cache/DatabaseStore.php(433): Illuminate/Database/Query/Builder->delete()
+#5 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Cache/Repository.php(979): Illuminate/Cache/DatabaseStore->flush()
+#6 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Cache/Console/ClearCommand.php(68): Illuminate/Cache/Repository->__call('flush', Array)
+#7 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate/Cache/Console/ClearCommand->handle()
+#8 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#9 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#10 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#11 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#12 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate/Container/Container->call(Array)
+#13 C:/xampp/htdocs/FocusPlay/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArrayInput), Object(Illuminate/Console/OutputStyle))
+#14 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArrayInput), Object(Illuminate/Console/OutputStyle))
+#15 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php(68): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArrayInput), Object(Symfony/Component/Console/Output/NullOutput))
+#16 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php(41): Illuminate/Console/Command->runCommand('cache:clear', Array, Object(Symfony/Component/Console/Output/NullOutput))
+#17 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php(53): Illuminate/Console/Command->callSilent('cache:clear', Array)
+#18 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Foundation/Console/OptimizeClearCommand.php(48): Illuminate/Console/Command->callSilently('cache:clear')
+#19 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/View/Components/Task.php(41): Illuminate/Foundation/Console/OptimizeClearCommand->Illuminate/Foundation/Console/{closure}()
+#20 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/View/Components/Factory.php(59): Illuminate/Console/View/Components/Task->render('cache', Object(Closure))
+#21 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Foundation/Console/OptimizeClearCommand.php(48): Illuminate/Console/View/Components/Factory->__call('task', Array)
+#22 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate/Foundation/Console/OptimizeClearCommand->handle()
+#23 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#24 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#25 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#26 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#27 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate/Container/Container->call(Array)
+#28 C:/xampp/htdocs/FocusPlay/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#29 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#30 C:/xampp/htdocs/FocusPlay/vendor/symfony/console/Application.php(1117): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#31 C:/xampp/htdocs/FocusPlay/vendor/symfony/console/Application.php(356): Symfony/Component/Console/Application->doRunCommand(Object(Illuminate/Foundation/Console/OptimizeClearCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#32 C:/xampp/htdocs/FocusPlay/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#33 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#34 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#35 C:/xampp/htdocs/FocusPlay/artisan(16): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#36 {main}
+
+[previous exception] [object] (PDOException(code: 42S02): SQLSTATE[42S02]: Base table or view not found: 1146 Table 'focusplay.cache' doesn't exist at C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Database/Connection.php:605)
+[stacktrace]
+#0 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Database/Connection.php(605): PDO->prepare('delete from `ca...')
+#1 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Database/Connection.php(827): Illuminate/Database/Connection->Illuminate/Database/{closure}('delete from `ca...', Array)
+#2 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Database/Connection.php(794): Illuminate/Database/Connection->runQueryCallback('delete from `ca...', Array, Object(Closure))
+#3 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Database/Connection.php(597): Illuminate/Database/Connection->run('delete from `ca...', Array, Object(Closure))
+#4 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Database/Connection.php(561): Illuminate/Database/Connection->affectingStatement('delete from `ca...', Array)
+#5 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php(4426): Illuminate/Database/Connection->delete('delete from `ca...', Array)
+#6 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Cache/DatabaseStore.php(433): Illuminate/Database/Query/Builder->delete()
+#7 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Cache/Repository.php(979): Illuminate/Cache/DatabaseStore->flush()
+#8 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Cache/Console/ClearCommand.php(68): Illuminate/Cache/Repository->__call('flush', Array)
+#9 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate/Cache/Console/ClearCommand->handle()
+#10 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#11 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#12 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#13 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#14 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate/Container/Container->call(Array)
+#15 C:/xampp/htdocs/FocusPlay/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArrayInput), Object(Illuminate/Console/OutputStyle))
+#16 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArrayInput), Object(Illuminate/Console/OutputStyle))
+#17 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php(68): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArrayInput), Object(Symfony/Component/Console/Output/NullOutput))
+#18 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php(41): Illuminate/Console/Command->runCommand('cache:clear', Array, Object(Symfony/Component/Console/Output/NullOutput))
+#19 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php(53): Illuminate/Console/Command->callSilent('cache:clear', Array)
+#20 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Foundation/Console/OptimizeClearCommand.php(48): Illuminate/Console/Command->callSilently('cache:clear')
+#21 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/View/Components/Task.php(41): Illuminate/Foundation/Console/OptimizeClearCommand->Illuminate/Foundation/Console/{closure}()
+#22 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/View/Components/Factory.php(59): Illuminate/Console/View/Components/Task->render('cache', Object(Closure))
+#23 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Foundation/Console/OptimizeClearCommand.php(48): Illuminate/Console/View/Components/Factory->__call('task', Array)
+#24 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate/Foundation/Console/OptimizeClearCommand->handle()
+#25 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#26 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#27 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#28 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#29 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate/Container/Container->call(Array)
+#30 C:/xampp/htdocs/FocusPlay/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#31 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#32 C:/xampp/htdocs/FocusPlay/vendor/symfony/console/Application.php(1117): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#33 C:/xampp/htdocs/FocusPlay/vendor/symfony/console/Application.php(356): Symfony/Component/Console/Application->doRunCommand(Object(Illuminate/Foundation/Console/OptimizeClearCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#34 C:/xampp/htdocs/FocusPlay/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#35 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#36 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#37 C:/xampp/htdocs/FocusPlay/artisan(16): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#38 {main}
+"} 
+[2026-05-16 22:18:46] local.ERROR: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'focusplay.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: focusplay, SQL: delete from `cache`) {"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S02): SQLSTATE[42S02]: Base table or view not found: 1146 Table 'focusplay.cache' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: focusplay, SQL: delete from `cache`) at C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Database/Connection.php:838)
+[stacktrace]
+#0 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Database/Connection.php(794): Illuminate/Database/Connection->runQueryCallback('delete from `ca...', Array, Object(Closure))
+#1 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Database/Connection.php(597): Illuminate/Database/Connection->run('delete from `ca...', Array, Object(Closure))
+#2 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Database/Connection.php(561): Illuminate/Database/Connection->affectingStatement('delete from `ca...', Array)
+#3 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php(4426): Illuminate/Database/Connection->delete('delete from `ca...', Array)
+#4 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Cache/DatabaseStore.php(433): Illuminate/Database/Query/Builder->delete()
+#5 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Cache/Repository.php(979): Illuminate/Cache/DatabaseStore->flush()
+#6 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Cache/Console/ClearCommand.php(68): Illuminate/Cache/Repository->__call('flush', Array)
+#7 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate/Cache/Console/ClearCommand->handle()
+#8 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#9 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#10 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#11 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#12 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate/Container/Container->call(Array)
+#13 C:/xampp/htdocs/FocusPlay/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArrayInput), Object(Illuminate/Console/OutputStyle))
+#14 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArrayInput), Object(Illuminate/Console/OutputStyle))
+#15 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php(68): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArrayInput), Object(Symfony/Component/Console/Output/NullOutput))
+#16 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php(41): Illuminate/Console/Command->runCommand('cache:clear', Array, Object(Symfony/Component/Console/Output/NullOutput))
+#17 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php(53): Illuminate/Console/Command->callSilent('cache:clear', Array)
+#18 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Foundation/Console/OptimizeClearCommand.php(48): Illuminate/Console/Command->callSilently('cache:clear')
+#19 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/View/Components/Task.php(41): Illuminate/Foundation/Console/OptimizeClearCommand->Illuminate/Foundation/Console/{closure}()
+#20 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/View/Components/Factory.php(59): Illuminate/Console/View/Components/Task->render('cache', Object(Closure))
+#21 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Foundation/Console/OptimizeClearCommand.php(48): Illuminate/Console/View/Components/Factory->__call('task', Array)
+#22 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate/Foundation/Console/OptimizeClearCommand->handle()
+#23 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#24 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#25 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#26 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#27 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate/Container/Container->call(Array)
+#28 C:/xampp/htdocs/FocusPlay/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#29 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#30 C:/xampp/htdocs/FocusPlay/vendor/symfony/console/Application.php(1117): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#31 C:/xampp/htdocs/FocusPlay/vendor/symfony/console/Application.php(356): Symfony/Component/Console/Application->doRunCommand(Object(Illuminate/Foundation/Console/OptimizeClearCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#32 C:/xampp/htdocs/FocusPlay/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#33 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#34 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#35 C:/xampp/htdocs/FocusPlay/artisan(16): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#36 {main}
+
+[previous exception] [object] (PDOException(code: 42S02): SQLSTATE[42S02]: Base table or view not found: 1146 Table 'focusplay.cache' doesn't exist at C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Database/Connection.php:605)
+[stacktrace]
+#0 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Database/Connection.php(605): PDO->prepare('delete from `ca...')
+#1 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Database/Connection.php(827): Illuminate/Database/Connection->Illuminate/Database/{closure}('delete from `ca...', Array)
+#2 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Database/Connection.php(794): Illuminate/Database/Connection->runQueryCallback('delete from `ca...', Array, Object(Closure))
+#3 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Database/Connection.php(597): Illuminate/Database/Connection->run('delete from `ca...', Array, Object(Closure))
+#4 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Database/Connection.php(561): Illuminate/Database/Connection->affectingStatement('delete from `ca...', Array)
+#5 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php(4426): Illuminate/Database/Connection->delete('delete from `ca...', Array)
+#6 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Cache/DatabaseStore.php(433): Illuminate/Database/Query/Builder->delete()
+#7 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Cache/Repository.php(979): Illuminate/Cache/DatabaseStore->flush()
+#8 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Cache/Console/ClearCommand.php(68): Illuminate/Cache/Repository->__call('flush', Array)
+#9 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate/Cache/Console/ClearCommand->handle()
+#10 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#11 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#12 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#13 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#14 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate/Container/Container->call(Array)
+#15 C:/xampp/htdocs/FocusPlay/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArrayInput), Object(Illuminate/Console/OutputStyle))
+#16 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArrayInput), Object(Illuminate/Console/OutputStyle))
+#17 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php(68): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArrayInput), Object(Symfony/Component/Console/Output/NullOutput))
+#18 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php(41): Illuminate/Console/Command->runCommand('cache:clear', Array, Object(Symfony/Component/Console/Output/NullOutput))
+#19 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php(53): Illuminate/Console/Command->callSilent('cache:clear', Array)
+#20 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Foundation/Console/OptimizeClearCommand.php(48): Illuminate/Console/Command->callSilently('cache:clear')
+#21 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/View/Components/Task.php(41): Illuminate/Foundation/Console/OptimizeClearCommand->Illuminate/Foundation/Console/{closure}()
+#22 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/View/Components/Factory.php(59): Illuminate/Console/View/Components/Task->render('cache', Object(Closure))
+#23 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Foundation/Console/OptimizeClearCommand.php(48): Illuminate/Console/View/Components/Factory->__call('task', Array)
+#24 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate/Foundation/Console/OptimizeClearCommand->handle()
+#25 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#26 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#27 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#28 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#29 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate/Container/Container->call(Array)
+#30 C:/xampp/htdocs/FocusPlay/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#31 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#32 C:/xampp/htdocs/FocusPlay/vendor/symfony/console/Application.php(1117): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#33 C:/xampp/htdocs/FocusPlay/vendor/symfony/console/Application.php(356): Symfony/Component/Console/Application->doRunCommand(Object(Illuminate/Foundation/Console/OptimizeClearCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#34 C:/xampp/htdocs/FocusPlay/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#35 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#36 C:/xampp/htdocs/FocusPlay/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#37 C:/xampp/htdocs/FocusPlay/artisan(16): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#38 {main}
+"} 
+[2026-05-16 22:24:47] local.INFO: === MULAI GEMINI AI ANALYSIS ===  
+[2026-05-16 22:24:47] local.INFO: Gemini API key terbaca: YA  
+[2026-05-16 22:24:47] local.INFO: Mengirim request ke Gemini...  
+[2026-05-16 22:24:49] local.INFO: Gemini status: 429  
+[2026-05-16 22:24:49] local.INFO: Gemini body: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\nPlease retry in 10.685256082s.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Learn more about Gemini API quotas",
+            "url": "https://ai.google.dev/gemini-api/docs/rate-limits"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+        "violations": [
+          {
+            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",
+            "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
+            "quotaDimensions": {
+              "model": "gemini-2.0-flash",
+              "location": "global"
+            }
+          },
+          {
+            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",
+            "quotaId": "GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+            "quotaDimensions": {
+              "model": "gemini-2.0-flash",
+              "location": "global"
+            }
+          },
+          {
+            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_input_token_count",
+            "quotaId": "GenerateContentInputTokensPerModelPerMinute-FreeTier",
+            "quotaDimensions": {
+              "location": "global",
+              "model": "gemini-2.0-flash"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.RetryInfo",
+        "retryDelay": "10s"
+      }
+    ]
+  }
+}
+  
+[2026-05-16 22:24:49] local.WARNING: Gemini gagal. Menggunakan fallback message.  
+[2026-05-16 22:24:49] local.INFO: Fallback message dijalankan.  
+[2026-05-16 22:27:34] local.INFO: === MULAI GEMINI AI ANALYSIS ===  
+[2026-05-16 22:27:34] local.INFO: Gemini API key terbaca: YA  
+[2026-05-16 22:27:34] local.INFO: Mengirim request ke Gemini...  
+[2026-05-16 22:27:35] local.INFO: Gemini status: 429  
+[2026-05-16 22:27:35] local.INFO: Gemini body: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\nPlease retry in 24.85489994s.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Learn more about Gemini API quotas",
+            "url": "https://ai.google.dev/gemini-api/docs/rate-limits"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+        "violations": [
+          {
+            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",
+            "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
+            "quotaDimensions": {
+              "location": "global",
+              "model": "gemini-2.0-flash"
+            }
+          },
+          {
+            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",
+            "quotaId": "GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+            "quotaDimensions": {
+              "model": "gemini-2.0-flash",
+              "location": "global"
+            }
+          },
+          {
+            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_input_token_count",
+            "quotaId": "GenerateContentInputTokensPerModelPerMinute-FreeTier",
+            "quotaDimensions": {
+              "model": "gemini-2.0-flash",
+              "location": "global"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.RetryInfo",
+        "retryDelay": "24s"
+      }
+    ]
+  }
+}
+  
+[2026-05-16 22:27:35] local.WARNING: Gemini gagal. Menggunakan fallback message.  
+[2026-05-16 22:27:35] local.INFO: Fallback message dijalankan.  

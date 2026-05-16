@@ -15,8 +15,6 @@ return new class extends Migration
         $table->id();
         $table->foreignId('anak_id')->constrained('anaks')->onDelete('cascade');
         $table->integer('batas_waktu')->default(60);
-        $table->integer('fase_awal')->default(1);
-        $table->float('kecepatan_objek')->default(1.0);
         $table->timestamps();
     });
 }
