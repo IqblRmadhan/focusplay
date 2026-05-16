@@ -540,39 +540,243 @@
         }
 
         .faq {
-            background: var(--cream);
-            padding: 40px 48px 80px;
-        }
+    background:
+        radial-gradient(circle at 15% 18%, rgba(255, 209, 102, 0.35), transparent 26%),
+        radial-gradient(circle at 88% 12%, rgba(255, 180, 162, 0.35), transparent 28%),
+        var(--cream);
+    padding: 90px 70px 110px;
+    position: relative;
+    overflow: hidden;
+}
 
-        .faq h2 {
-            font-size: clamp(28px, 4vw, 42px);
-            font-weight: 500;
-            margin-bottom: 24px;
-        }
+.faq::before {
+    content: "?";
+    position: absolute;
+    right: 55px;
+    top: 28px;
+    font-size: 160px;
+    font-weight: 900;
+    color: rgba(47, 62, 70, 0.06);
+    line-height: 1;
+}
 
-        .faq h2 span {
-            font-weight: 800;
-        }
+.faq-header {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto 46px;
+    position: relative;
+    z-index: 2;
+}
 
-        details {
-            background: white;
-            border-radius: 18px;
-            padding: 18px 22px;
-            margin-bottom: 14px;
-            border: 1px solid #e7dfd2;
-        }
+.faq-label {
+    display: inline-block;
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: var(--white);
+    border: 1px solid rgba(47, 62, 70, 0.12);
+    color: var(--sage-dark);
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 20px rgba(47, 62, 70, 0.06);
+}
 
-        summary {
-            cursor: pointer;
-            font-weight: 700;
-        }
+.faq h2 {
+    font-size: clamp(34px, 4.6vw, 56px);
+    line-height: 1.08;
+    font-weight: 600;
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+}
 
-        details p {
-            margin-top: 12px;
-            color: var(--muted);
-            line-height: 1.7;
-        }
+.faq h2 span {
+    color: var(--sage-dark);
+    font-weight: 900;
+}
 
+.faq-header p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.faq-layout {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 28px;
+    align-items: start;
+    position: relative;
+    z-index: 2;
+}
+
+.faq-side {
+    background: var(--dark);
+    color: white;
+    border-radius: 32px;
+    padding: 28px;
+    box-shadow: 12px 14px 0 rgba(47, 62, 70, 0.16);
+    position: sticky;
+    top: 24px;
+}
+
+.faq-side h3 {
+    font-size: 24px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.faq-side p {
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.7;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.faq-tabs {
+    display: grid;
+    gap: 12px;
+}
+
+.faq-tab {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    transition: 0.25s ease;
+}
+
+.faq-tab:hover {
+    background: rgba(255, 255, 255, 0.16);
+    transform: translateX(6px);
+}
+
+.faq-tab.active {
+    background: var(--white);
+    color: var(--dark);
+}
+
+.faq-tab span {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--yellow);
+    color: var(--dark);
+    font-weight: 900;
+    flex-shrink: 0;
+}
+
+.faq-list {
+    display: grid;
+    gap: 16px;
+}
+
+.faq-card {
+    background: var(--white);
+    border-radius: 24px;
+    border: 1px solid rgba(47, 62, 70, 0.09);
+    box-shadow: 0 14px 35px rgba(47, 62, 70, 0.08);
+    overflow: hidden;
+    transition: 0.25s ease;
+}
+
+.faq-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 42px rgba(47, 62, 70, 0.12);
+}
+
+.faq-card summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 24px 26px;
+    display: grid;
+    grid-template-columns: 48px 1fr 38px;
+    align-items: center;
+    gap: 18px;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.faq-card summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    background: var(--sage);
+    color: var(--dark);
+    font-size: 20px;
+    box-shadow: inset 0 -4px 0 rgba(47, 62, 70, 0.08);
+}
+
+.faq-question {
+    display: block;
+}
+
+.faq-question small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.faq-plus {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--cream);
+    color: var(--dark);
+    font-size: 24px;
+    font-weight: 900;
+    transition: 0.25s ease;
+}
+
+.faq-card[open] .faq-plus {
+    transform: rotate(45deg);
+    background: var(--yellow);
+}
+
+.faq-answer {
+    padding: 0 26px 26px 92px;
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.faq-answer strong {
+    color: var(--text);
+}
+
+.faq-note {
+    margin-top: 24px;
+    padding: 22px 24px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--sage), #eafff1);
+    border: 1px solid rgba(47, 62, 70, 0.08);
+    color: var(--text);
+    line-height: 1.7;
+    box-shadow: 8px 10px 0 rgba(47, 62, 70, 0.12);
+}
+
+.faq-note strong {
+    display: block;
+    margin-bottom: 6px;
+}
         .footer {
             background: var(--dark);
             color: white;
@@ -636,10 +840,36 @@
             .about,
             .support,
             .features,
-            .faq {
-                padding-left: 24px;
-                padding-right: 24px;
-            }
+           .faq {
+    padding: 70px 24px 90px;
+}
+
+.faq-layout {
+    grid-template-columns: 1fr;
+}
+
+.faq-side {
+    position: relative;
+    top: 0;
+}
+
+.faq-tabs {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.faq-card summary {
+    grid-template-columns: 44px 1fr 34px;
+    padding: 20px;
+}
+
+.faq-icon {
+    width: 44px;
+    height: 44px;
+}
+
+.faq-answer {
+    padding: 0 20px 22px 82px;
+}
 
             
         }
@@ -701,6 +931,37 @@
                 max-width: 260px;
                 text-align: center;
             }
+
+            .faq {
+    padding: 70px 24px 90px;
+}
+
+.faq-layout {
+    grid-template-columns: 1fr;
+}
+
+.faq-side {
+    position: relative;
+    top: 0;
+}
+
+.faq-tabs {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.faq-card summary {
+    grid-template-columns: 44px 1fr 34px;
+    padding: 20px;
+}
+
+.faq-icon {
+    width: 44px;
+    height: 44px;
+}
+
+.faq-answer {
+    padding: 0 20px 22px 82px;
+}
         }
     </style>
 </head>
@@ -872,42 +1133,132 @@
             </div>
         </section>
 
-        <section class="faq" id="faq">
-            <h2>Pertanyaan <span>Umum</span></h2>
+       <section class="faq" id="faq">
+    <div class="faq-header">
+        <span class="faq-label">Pusat Bantuan FocusPlay</span>
+        <h2>Pertanyaan yang <span>Sering Ditanyakan</span></h2>
+        <p>
+            Temukan penjelasan singkat tentang cara kerja FocusPlay, permainan adaptif,
+            dashboard orang tua, dan batasan penggunaan sistem.
+        </p>
+    </div>
 
-            <details open>
-                <summary>Apa itu FocusPlay?</summary>
-                <p>
-                    FocusPlay adalah website latihan berbasis game untuk membantu melatih atensi,
-                    motorik halus, dan kontrol impuls anak dengan dukungan dashboard orang tua.
-                </p>
+    <div class="faq-layout">
+        <aside class="faq-side">
+            <h3>Butuh panduan cepat?</h3>
+            <p>
+                FocusPlay dibuat agar anak dapat belajar melalui permainan, sementara orang tua
+                dapat memantau hasil sesi secara sederhana.
+            </p>
+
+            <div class="faq-tabs">
+                <a href="#faq" class="faq-tab active">
+                    <span>1</span>
+                    Umum
+                </a>
+                <a href="#faq" class="faq-tab">
+                    <span>2</span>
+                    Game
+                </a>
+                <a href="#faq" class="faq-tab">
+                    <span>3</span>
+                    Dashboard
+                </a>
+                <a href="#faq" class="faq-tab">
+                    <span>4</span>
+                    Keamanan
+                </a>
+            </div>
+        </aside>
+
+        <div class="faq-list">
+            <details class="faq-card" open>
+                <summary>
+                    <span class="faq-icon">?</span>
+                    <span class="faq-question">
+                        <small>Umum</small>
+                        Apa itu FocusPlay?
+                    </span>
+                    <span class="faq-plus">+</span>
+                </summary>
+                <div class="faq-answer">
+                    FocusPlay adalah <strong>media interaktif berbasis game</strong> untuk membantu
+                    latihan atensi, motorik halus, dan kontrol impuls anak melalui permainan yang
+                    sederhana, menyenangkan, dan adaptif.
+                </div>
             </details>
 
-            <details>
-                <summary>Apakah FocusPlay mendiagnosis ADHD?</summary>
-                <p>
-                    Tidak. FocusPlay bukan alat diagnosis. Sistem hanya membantu menampilkan data
-                    permainan dan catatan pendampingan sederhana.
-                </p>
+            <details class="faq-card">
+                <summary>
+                    <span class="faq-icon">🎮</span>
+                    <span class="faq-question">
+                        <small>Game Adaptif</small>
+                        Bagaimana cara kerja fase permainan?
+                    </span>
+                    <span class="faq-plus">+</span>
+                </summary>
+                <div class="faq-answer">
+                    Permainan dimulai dari fase awal yang mudah. Jika anak menjawab benar beberapa
+                    kali berturut-turut, fase dapat naik. Jika anak salah beberapa kali berturut-turut,
+                    fase dapat turun agar permainan tetap nyaman.
+                </div>
             </details>
 
-            <details>
-                <summary>Apa saja permainan di FocusPlay?</summary>
-                <p>
-                    Permainan yang tersedia meliputi Tap si Merah, Antar ke Rumah, Pasang Kartu,
-                    Urutkan Angka, dan Tangkap Warna.
-                </p>
+            <details class="faq-card">
+                <summary>
+                    <span class="faq-icon">📊</span>
+                    <span class="faq-question">
+                        <small>Dashboard Orang Tua</small>
+                        Data apa saja yang dapat dilihat orang tua?
+                    </span>
+                    <span class="faq-plus">+</span>
+                </summary>
+                <div class="faq-answer">
+                    Orang tua dapat melihat durasi bermain, skor, akurasi, fase akhir, response time,
+                    riwayat sesi, serta catatan AI sederhana sebagai bahan pendampingan.
+                </div>
             </details>
 
-            <details>
-                <summary>Siapa yang menggunakan dashboard?</summary>
-                <p>
-                    Dashboard digunakan oleh orang tua atau pendamping untuk melihat perkembangan
-                    sesi bermain anak.
-                </p>
+            <details class="faq-card">
+                <summary>
+                    <span class="faq-icon">🧠</span>
+                    <span class="faq-question">
+                        <small>Batasan Sistem</small>
+                        Apakah FocusPlay mendiagnosis ADHD?
+                    </span>
+                    <span class="faq-plus">+</span>
+                </summary>
+                <div class="faq-answer">
+                    Tidak. FocusPlay <strong>bukan alat diagnosis</strong>. Sistem ini hanya membantu
+                    menampilkan hasil permainan dan catatan pendampingan. Diagnosis tetap harus dilakukan
+                    oleh tenaga profesional yang berwenang.
+                </div>
             </details>
-        </section>
 
+            <details class="faq-card">
+                <summary>
+                    <span class="faq-icon">👨‍👩‍👧</span>
+                    <span class="faq-question">
+                        <small>Pendampingan</small>
+                        Bagaimana orang tua memakai hasil permainan?
+                    </span>
+                    <span class="faq-plus">+</span>
+                </summary>
+                <div class="faq-answer">
+                    Hasil permainan dapat digunakan untuk melihat pola sederhana, seperti apakah anak
+                    lebih stabil dengan durasi pendek, apakah akurasi meningkat, atau apakah anak perlu
+                    jeda sebelum sesi berikutnya.
+                </div>
+            </details>
+
+            <div class="faq-note">
+                <strong>Catatan penting</strong>
+                FocusPlay digunakan sebagai media latihan dan pemantauan ringan. Gunakan hasil permainan
+                sebagai bahan observasi, bukan sebagai kesimpulan medis.
+            </div>
+        </div>
+    </div>
+</section>
         <footer class="footer">
             <p>© {{ date('Y') }} FocusPlay — Media latihan atensi dan motorik halus anak.</p>
         </footer>
