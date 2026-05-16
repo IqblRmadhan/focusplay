@@ -443,7 +443,6 @@
   let startTime = Date.now();
 
   let phase = 1;
-  let objectSpeed = Number("{{ $setting->kecepatan_objek ?? 1.0 }}");
 
   let consecutiveCorrect = 0;
   let consecutiveWrong = 0;
@@ -546,8 +545,11 @@
     updatePhase();
   }
 
-  function finishGame() {
-    if (isFinished) return;
+ function finishGame() {
+    if (isFinished) {
+        return;
+    }
+
     isFinished = true;
     clearInterval(timer);
 
@@ -563,8 +565,7 @@
     document.getElementById('responseTimeInput').value = responseTime;
 
     document.getElementById('resultForm').submit();
-  }
-
+}
   function shuffle(array) {
     return array.slice().sort(() => Math.random() - 0.5);
   }

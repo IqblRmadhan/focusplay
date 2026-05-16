@@ -10,10 +10,12 @@
 
     <h2>Dashboard Orang Tua</h2>
 
-    <form action="{{ route('logout') }}" method="POST">
-        @csrf
-        <button type="submit">Keluar</button>
-    </form>
+    <a href="{{ route('parent-pin.edit') }}">Ganti PIN</a>
+
+<form action="{{ route('parent-pin.lock') }}" method="POST" style="display:inline;">
+    @csrf
+    <button type="submit">Kunci Dashboard</button>
+</form>
 
     <hr>
 
@@ -34,8 +36,28 @@
 
     @if ($anakDipilih)
 
+    <hr>
+
+<h3>Kelola Profil Anak</h3>
+
+<p>Profil aktif: <b>{{ $anakDipilih->nama }}</b></p>
+
+<form action="{{ route('anak.destroy', $anakDipilih->id) }}" method="POST"
+      onsubmit="return confirm('Yakin ingin menghapus profil anak ini? Semua riwayat permainan anak ini juga akan terhapus.')">
+    @csrf
+    @method('DELETE')
+
+    <button type="submit" style="background:red;color:white;">
+        Hapus Profil Anak
+    </button>
+</form>
+
         <h3>Waktu Bermain Hari Ini</h3>
-        <p>{{ floor($waktuHariIni / 60) }} menit</p>
+
+<p>
+    {{ floor($waktuHariIni / 60) }} menit
+    {{ $waktuHariIni % 60 }} detik
+</p>
 
         <h3>Rata-rata Akurasi</h3>
         <p>{{ number_format($rataAkurasi, 0) }}%</p>
@@ -57,13 +79,6 @@
             <br>
             <input type="number" name="batas_waktu" value="{{ $setting->batas_waktu ?? 60 }}" min="30" max="300">
             <small>detik</small>
-
-            <br><br>
-
-            <label>Kecepatan awal objek</label>
-            <br>
-            <input type="number" step="0.1" name="kecepatan_objek" value="{{ $setting->kecepatan_objek ?? 1.0 }}" min="0.5" max="5">
-
             <br><br>
 
             <button type="submit">Simpan Pengaturan</button>

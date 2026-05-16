@@ -10,14 +10,15 @@ class User extends Authenticatable
 {
     use Notifiable;
 
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-        'firebase_uid',
-        'provider',
-        'role',
-    ];
+   protected $fillable = [
+    'name',
+    'email',
+    'password',
+    'firebase_uid',
+    'provider',
+    'role',
+    'parent_pin',
+];
 
     protected $hidden = [
         'password',

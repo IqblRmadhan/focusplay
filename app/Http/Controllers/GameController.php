@@ -36,7 +36,7 @@ class GameController extends Controller
 
     public function simpanHasil(Request $request)
     {
-        $request->validate([
+$request->validate([
     'anak_id' => 'required|exists:anaks,id',
     'game_id' => 'required|exists:games,id',
     'durasi' => 'required|integer',
@@ -45,20 +45,19 @@ class GameController extends Controller
     'fase' => 'required|integer',
     'response_time' => 'nullable|numeric',
 ]);
-
         $anak = Anak::where('user_id', Auth::id())
             ->where('id', $request->anak_id)
             ->firstOrFail();
 
         $sesi = GameSession::create([
-            'anak_id' => $anak->id,
-            'game_id' => $request->game_id,
-            'durasi' => $request->durasi,
-            'skor' => $request->skor,
-            'akurasi' => $request->akurasi,
-            'fase' => $request->fase,
-            'response_time' => $request->response_time,
-        ]);
+    'anak_id' => $anak->id,
+    'game_id' => $request->game_id,
+    'durasi' => $request->durasi,
+    'skor' => $request->skor,
+    'akurasi' => $request->akurasi,
+    'fase' => $request->fase,
+    'response_time' => $request->response_time,
+]);
 
         $sesi->load('game');
 
@@ -102,7 +101,6 @@ class GameController extends Controller
             ],
             [
                 'batas_waktu' => 60,
-                'kecepatan_objek' => 1.0,
             ]
         );
 

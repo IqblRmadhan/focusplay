@@ -10,11 +10,13 @@ use App\Models\Game;
 class AnakController extends Controller
 {
     public function index()
-    {
-        $anaks = Auth::user()->anaks;
+{
+    session()->forget('parent_pin_verified');
 
-        return view('anak.index', compact('anaks'));
-    }
+    $anaks = Auth::user()->anaks;
+
+    return view('anak.index', compact('anaks'));
+}
 
     public function create()
     {
@@ -48,11 +50,15 @@ class AnakController extends Controller
             return view('anak.bermain', compact('anak', 'games'));
         }
 
-    public function destroy($id)
-    {
-        $anak = Anak::where('user_id', Auth::id())->findOrFail($id);
-        $anak->delete();
+public function destroy($id)
+{
+    $anak = Anak::where('user_id', Auth::id())
+        ->where('id', $id)
+        ->firstOrFail();
 
-        return redirect()->route('anak.index');
-    }
+    $anak->delete();
+
+    return redirect()->route('anak.index')
+        ->with('success', 'Profil anak berhasil dihapus.');
+}
 }

@@ -11,7 +11,6 @@ class GameSetting extends Model
         'anak_id',
         'fase',
         'batas_waktu',
-        'kecepatan_objek',
     ];
 
     public function anak()

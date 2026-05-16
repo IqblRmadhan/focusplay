@@ -9,31 +9,29 @@ use App\Models\GameSetting;
 
 class GameSettingController extends Controller
 {
-    public function update(Request $request)
-    {
-        $request->validate([
-            'anak_id' => 'required|exists:anaks,id',
-            'batas_waktu' => 'required|integer|min:30|max:300',
-            'kecepatan_objek' => 'required|numeric|min:0.5|max:5',
-        ]);
+   public function update(Request $request)
+{
+    $request->validate([
+        'anak_id' => 'required|exists:anaks,id',
+        'batas_waktu' => 'required|integer|min:30|max:300',
+    ]);
 
-        $anak = Anak::where('user_id', Auth::id())
-            ->where('id', $request->anak_id)
-            ->firstOrFail();
+    $anak = Anak::where('user_id', Auth::id())
+        ->where('id', $request->anak_id)
+        ->firstOrFail();
 
-        GameSetting::updateOrCreate(
-            [
-                'anak_id' => $anak->id,
-                'fase' => 1,
-            ],
-            [
-                'batas_waktu' => $request->batas_waktu,
-                'kecepatan_objek' => $request->kecepatan_objek,
-            ]
-        );
+    GameSetting::updateOrCreate(
+        [
+            'anak_id' => $anak->id,
+            'fase' => 1,
+        ],
+        [
+            'batas_waktu' => $request->batas_waktu,
+        ]
+    );
 
-        return redirect()
-            ->route('dashboard', ['anak_id' => $anak->id])
-            ->with('success', 'Pengaturan permainan berhasil disimpan.');
-    }
+    return redirect()
+        ->route('dashboard', ['anak_id' => $anak->id])
+        ->with('success', 'Pengaturan waktu permainan berhasil disimpan.');
+}
 }

@@ -8,7 +8,7 @@ use App\Models\Game;
 
 class GameSession extends Model
 {
-    protected $fillable = [
+protected $fillable = [
     'anak_id',
     'game_id',
     'durasi',
@@ -17,8 +17,7 @@ class GameSession extends Model
     'fase',
     'response_time',
     'ai_message',
-    ];
-
+];
     public function anak()
     {
         return $this->belongsTo(Anak::class);

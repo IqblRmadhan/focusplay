@@ -8,6 +8,10 @@
 
     <h2>Pilih Siapa yang Main</h2>
 
+    @if (session('success'))
+    <p style="color: green;">{{ session('success') }}</p>
+@endif
+
     <form action="{{ route('logout') }}" method="POST">
         @csrf
         <button type="submit">Logout</button>
@@ -15,10 +19,9 @@
 
     <br>
 
-    <a href="{{ route('dashboard') }}">
-        Dashboard Orang Tua
-    </a>
-
+    <a href="{{ route('parent-pin.show') }}">
+    Dashboard Orang Tua
+</a>
     <br><br>
 
     <a href="{{ route('anak.create') }}">
