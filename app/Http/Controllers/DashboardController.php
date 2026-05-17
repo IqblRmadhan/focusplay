@@ -14,9 +14,7 @@ class DashboardController extends Controller
     public function index(Request $request)
     {
 
-    if (!session('parent_pin_verified')) {
-    return redirect()->route('parent-pin.show');
-}
+    
         $anaks = Auth::user()->anaks;
 
         $anakDipilih = null;

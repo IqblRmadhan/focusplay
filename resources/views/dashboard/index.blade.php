@@ -10,12 +10,6 @@
 
     <h2>Dashboard Orang Tua</h2>
 
-    <a href="{{ route('parent-pin.edit') }}">Ganti PIN</a>
-
-<form action="{{ route('parent-pin.lock') }}" method="POST" style="display:inline;">
-    @csrf
-    <button type="submit">Kunci Dashboard</button>
-</form>
 
     <hr>
 

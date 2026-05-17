@@ -11,7 +11,6 @@ class AnakController extends Controller
 {
     public function index()
         {
-            session()->forget('parent_pin_verified');
             $anaks = Auth::user()->anaks;
             return view('anak.index', compact('anaks'));
         }

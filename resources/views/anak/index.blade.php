@@ -19,7 +19,7 @@
 
     <br>
 
-    <a href="{{ route('parent-pin.show') }}">
+    <a href="{{ route('dashboard') }}">
     Dashboard Orang Tua
 </a>
     <br><br>

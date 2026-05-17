@@ -7,7 +7,6 @@ use App\Http\Controllers\AnakController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GameController;
 use App\Http\Controllers\GameSettingController;
-use App\Http\Controllers\ParentPinController;
 
 Route::get('/', [PageController::class, 'home'])->name('home');
 
@@ -24,12 +23,6 @@ Route::middleware('auth')->group(function () {
     Route::delete('/anak/{id}', [AnakController::class, 'destroy'])->name('anak.destroy');
 
     Route::get('/anak/{id}/bermain', [AnakController::class, 'bermain'])->name('anak.bermain');
-
-    Route::get('/dashboard-pin', [ParentPinController::class, 'show'])->name('parent-pin.show');
-    Route::post('/dashboard-pin/verifikasi', [ParentPinController::class, 'verify'])->name('parent-pin.verify');
-    Route::get('/dashboard-pin/ganti', [ParentPinController::class, 'edit'])->name('parent-pin.edit');
-    Route::post('/dashboard-pin/ganti', [ParentPinController::class, 'update'])->name('parent-pin.update');
-    Route::post('/dashboard-pin/kunci', [ParentPinController::class, 'lock'])->name('parent-pin.lock');
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
