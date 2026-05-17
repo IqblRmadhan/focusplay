@@ -9,13 +9,15 @@ class AiAnalysisService
 {
     public function generateGameFeedback($anak, $game, $sesi): string
     {
-        $apiKey = env('GEMINI_API_KEY');
+        $apiKey = env('AI_API_KEY');
+        $baseUrl = rtrim(env('AI_BASE_URL', 'https://api.freemodel.dev'), '/');
+        $model = env('AI_MODEL', 'gpt-5.5');
 
-        Log::info('=== MULAI GEMINI AI ANALYSIS ===');
-        Log::info('Gemini API key terbaca: ' . ($apiKey ? 'YA' : 'TIDAK'));
+        Log::info('=== MULAI FREEMODEL AI ANALYSIS ===');
+        Log::info('Freemodel API key terbaca: ' . ($apiKey ? 'YA' : 'TIDAK'));
 
         if (!$apiKey) {
-            Log::warning('Gemini API key kosong. Menggunakan fallback message.');
+            Log::warning('Freemodel API key kosong. Menggunakan fallback message.');
             return $this->fallbackMessage($anak, $game, $sesi);
         }
 
@@ -47,51 +49,39 @@ Response time: {$sesi->response_time} detik
 ";
 
         try {
-            Log::info('Mengirim request ke Gemini...');
+            Log::info('Mengirim request ke Freemodel...');
 
-            $response = Http::timeout(30)
-               ->post(
-    'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' . $apiKey,
-                    [
-                        'contents' => [
-                            [
-                                'parts' => [
-                                    [
-                                        'text' => $prompt
-                                    ]
-                                ]
-                            ]
-                        ],
-                        'generationConfig' => [
-                            'temperature' => 0.7,
-                            'maxOutputTokens' => 250,
-                        ],
-                    ]
-                );
+            $response = Http::withToken($apiKey)
+                ->timeout(30)
+                ->post($baseUrl . '/v1/responses', [
+                    'model' => $model,
+                    'input' => $prompt,
+                    'max_output_tokens' => 250,
+                ]);
 
-            Log::info('Gemini status: ' . $response->status());
-            Log::info('Gemini body: ' . $response->body());
+            Log::info('Freemodel status: ' . $response->status());
+            Log::info('Freemodel body: ' . $response->body());
 
             if (!$response->successful()) {
-                Log::warning('Gemini gagal. Menggunakan fallback message.');
+                Log::warning('Freemodel gagal. Menggunakan fallback message.');
                 return $this->fallbackMessage($anak, $game, $sesi);
             }
 
-            $aiText = $response->json('candidates.0.content.parts.0.text');
+            $aiText = $response->json('output.0.content.0.text');
 
             if (!$aiText) {
-                Log::warning('Response Gemini berhasil, tapi teks AI kosong. Menggunakan fallback message.');
+                Log::warning('Response Freemodel berhasil, tapi teks AI kosong. Menggunakan fallback message.');
                 return $this->fallbackMessage($anak, $game, $sesi);
             }
 
-            Log::info('Gemini berhasil membuat catatan.');
-            Log::info('Gemini message: ' . $aiText);
-            Log::info('=== SELESAI GEMINI AI ANALYSIS ===');
+            Log::info('Freemodel berhasil membuat catatan.');
+            Log::info('Freemodel message: ' . $aiText);
+            Log::info('=== SELESAI FREEMODEL AI ANALYSIS ===');
 
             return $aiText;
 
         } catch (\Exception $e) {
-            Log::error('Gemini exception: ' . $e->getMessage());
+            Log::error('Freemodel exception: ' . $e->getMessage());
             Log::warning('Terjadi exception. Menggunakan fallback message.');
 
             return $this->fallbackMessage($anak, $game, $sesi);
