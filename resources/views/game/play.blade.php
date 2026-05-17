@@ -381,41 +381,27 @@
 </div>
 
 <div class="game-area" id="gameArea">
-  <div class="phase-indicator">Fase <span id="phaseIndicator">1</span></div>
+    <div class="phase-indicator">Fase <span id="phaseIndicator">1</span></div>
 
-  @if ($game->slug == 'tap-si-merah')
-    <p class="game-title">Tap si Merah</p>
-    <p class="game-desc">Klik hanya lingkaran merah. Jangan klik warna lain!</p>
-    <div class="circles-wrap" id="tapContainer"></div>
+    @if ($game->slug == 'tap-si-merah')
+        @include('game.partials.tap-si-merah')
 
-  @elseif ($game->slug == 'antar-ke-rumah')
-    <p class="game-title">Antar ke Rumah</p>
-    <p class="game-desc">Seret kotak ke rumah dengan warna yang sama.</p>
-    <div class="drag-scene" id="dragScene">
-      <div class="drag-item-wrap">
-        <div class="drag-item" id="dragItem" draggable="true"></div>
-        <span class="drag-label" id="dragLabel"></span>
-      </div>
-      <div class="drag-instruction" id="dragInstruction"></div>
-      <div class="drop-zones" id="dropZones"></div>
-    </div>
+    @elseif ($game->slug == 'antar-ke-rumah')
+        @include('game.partials.antar-ke-rumah')
 
-  @elseif ($game->slug == 'pasang-kartu')
-    <p class="game-title">Pasang Kartu</p>
-    <p class="game-desc">Cari pasangan kartu yang sama.</p>
-    <div class="card-grid" id="cardContainer"></div>
+    @elseif ($game->slug == 'pasang-kartu')
+        @include('game.partials.pasang-kartu')
 
-  @elseif ($game->slug == 'urutkan-angka')
-    <p class="game-title">Urutkan Angka</p>
-    <p class="game-desc">Klik angka secara berurutan dari kecil ke besar.</p>
-    <div class="number-grid" id="numberContainer"></div>
+    @elseif ($game->slug == 'urutkan-angka')
+        @include('game.partials.urutkan-angka')
 
-  @elseif ($game->slug == 'tangkap-warna')
-    <p class="game-title">Tangkap Warna</p>
-    <p class="color-instruction" id="colorInstruction">Menunggu...</p>
-    <div class="circles-wrap" id="colorContainer"></div>
-  @endif
+    @elseif ($game->slug == 'tangkap-warna')
+        @include('game.partials.tangkap-warna')
 
+    @else
+        <p class="game-title">Game tidak ditemukan</p>
+        <p class="game-desc">Permainan belum tersedia.</p>
+    @endif
 </div>
 
 <form id="resultForm" action="{{ route('game.simpan') }}" method="POST">
@@ -571,296 +557,30 @@
   }
 
   function restartCurrentGame() {
-    if (gameSlug === 'tap-si-merah') initTapSiMerah();
-    if (gameSlug === 'antar-ke-rumah') renderAntarRound();
+    if (gameSlug === 'tap-si-merah') {
+        initTapSiMerah();
+    }
+
+    if (gameSlug === 'antar-ke-rumah') {
+        renderAntarRound();
+    }
+
     if (gameSlug === 'pasang-kartu') {
-      document.getElementById('cardContainer').innerHTML = '';
-      initPasangKartu();
+        document.getElementById('cardContainer').innerHTML = '';
+        initPasangKartu();
     }
+
     if (gameSlug === 'urutkan-angka') {
-      document.getElementById('numberContainer').innerHTML = '';
-      initUrutkanAngka();
-    }
-    if (gameSlug === 'tangkap-warna') initTangkapWarna();
-  }
-
-  // ─────────────────────────────────────────────
-  // GAME 1: TAP SI MERAH
-  // ─────────────────────────────────────────────
-  function initTapSiMerah() {
-    const container = document.getElementById('tapContainer');
-
-    function renderCircles() {
-      container.innerHTML = '';
-      let colors = [];
-      if (phase === 1)      colors = shuffle(['red', 'gray', 'gray']);
-      else if (phase === 2) colors = shuffle(['red', 'gray', 'blue', 'green']);
-      else                  colors = shuffle(['red', 'gray', 'blue', 'green', 'yellow', 'gray']);
-
-      colors.forEach(color => {
-        const circle = document.createElement('div');
-        circle.className = 'circle ' + color;
-        circle.onclick = function () {
-          if (isFinished) return;
-          if (color === 'red') {
-            addCorrect(10);
-            showStatus('Benar! +10', 'phase-up');
-          } else {
-            addWrong();
-            showStatus('Bukan merah! -2', 'phase-down');
-          }
-          renderCircles();
-        };
-        container.appendChild(circle);
-      });
+        document.getElementById('numberContainer').innerHTML = '';
+        initUrutkanAngka();
     }
 
-    renderCircles();
-  }
-
-  // ─────────────────────────────────────────────
-  // GAME 2: ANTAR KE RUMAH
-  // ─────────────────────────────────────────────
-  const antarColorDefs = [
-    { name: 'Merah',  bg: '#e24b4a', border: '#a32d2d', icon: '🏠' },
-    { name: 'Biru',   bg: '#378add', border: '#185fa5', icon: '🏡' },
-    { name: 'Hijau',  bg: '#639922', border: '#3b6d11', icon: '🏘️' },
-    { name: 'Kuning', bg: '#ef9f27', border: '#854f0b', icon: '🏚️' },
-  ];
-
-  let antarTarget = null;
-  let antarLocked = false;
-
-  function getAntarColors() {
-    if (phase === 1) return antarColorDefs.slice(0, 2);
-    if (phase === 2) return antarColorDefs.slice(0, 3);
-    return antarColorDefs.slice(0, 4);
-  }
-
-  function renderAntarRound() {
-    if (isFinished) return;
-    antarLocked = false;
-
-    const active = shuffle(getAntarColors());
-    antarTarget  = active[Math.floor(Math.random() * active.length)];
-
-    const dragItem    = document.getElementById('dragItem');
-    const dragLabel   = document.getElementById('dragLabel');
-    const dragInstr   = document.getElementById('dragInstruction');
-    const dropZones   = document.getElementById('dropZones');
-
-    // Update kotak drag sesuai target
-    dragItem.style.background  = antarTarget.bg;
-    dragItem.style.borderColor = antarTarget.border;
-    dragItem.innerText         = '';
-    dragLabel.innerText        = antarTarget.name;
-    dragInstr.innerText        = 'Seret kotak ' + antarTarget.name + ' ke rumah ' + antarTarget.name + '!';
-
-    // Rebuild drop zones (posisi diacak tiap ronde)
-    dropZones.innerHTML = '';
-    active.forEach(col => {
-      const zone = document.createElement('div');
-      zone.className      = 'drop-zone';
-      zone.dataset.color  = col.name;
-      zone.style.borderColor = col.border;
-      zone.style.color       = col.border;
-      zone.innerHTML = '<div class="zone-icon">' + col.icon + '</div><span>' + col.name + '</span>';
-
-      zone.addEventListener('dragover', e => {
-        e.preventDefault();
-        if (!antarLocked) zone.classList.add('drag-over');
-      });
-      zone.addEventListener('dragleave', () => {
-        zone.classList.remove('drag-over');
-      });
-      zone.addEventListener('drop', e => {
-        e.preventDefault();
-        zone.classList.remove('drag-over');
-        if (isFinished || antarLocked) return;
-
-        const dropped = e.dataTransfer.getData('antarTarget');
-        if (dropped !== antarTarget.name) return; // stale drag, abaikan
-
-        antarLocked = true;
-
-        if (dropped === zone.dataset.color) {
-          zone.classList.add('flash-ok');
-          addCorrect(15);
-          showStatus('Benar! +15', 'phase-up');
-        } else {
-          zone.classList.add('flash-err');
-          addWrong();
-          showStatus('Salah rumah! -2', 'phase-down');
-        }
-
-        setTimeout(() => {
-          zone.classList.remove('flash-ok', 'flash-err');
-          // hanya render ronde baru jika fase tidak berubah (updatePhase sudah handle restart)
-          if (!phaseLock) renderAntarRound();
-        }, 500);
-      });
-
-      dropZones.appendChild(zone);
-    });
-  }
-
-  function initAntarKeRumah() {
-    const dragItem = document.getElementById('dragItem');
-
-    dragItem.addEventListener('dragstart', e => {
-      if (!antarTarget) return;
-      e.dataTransfer.setData('antarTarget', antarTarget.name);
-    });
-
-    renderAntarRound();
-  }
-
-  // ─────────────────────────────────────────────
-  // GAME 3: PASANG KARTU
-  // ─────────────────────────────────────────────
-  function initPasangKartu() {
-    const container = document.getElementById('cardContainer');
-    let icons = [];
-    if (phase === 1)      icons = shuffle(['☀️', '☀️', '⭐', '⭐']);
-    else if (phase === 2) icons = shuffle(['☀️', '☀️', '⭐', '⭐', '🍎', '🍎']);
-    else                  icons = shuffle(['☀️', '☀️', '⭐', '⭐', '🍎', '🍎', '🌙', '🌙']);
-
-    let openedCards = [];
-    let matchedCards = [];
-
-    icons.forEach((icon, index) => {
-      const card = document.createElement('div');
-      card.className = 'card';
-      card.dataset.icon = icon;
-      card.dataset.index = index;
-      card.innerText = '?';
-
-      card.onclick = function () {
-        if (isFinished) return;
-        if (matchedCards.includes(index)) return;
-        if (openedCards.length >= 2) return;
-        if (openedCards.find(item => item.index == index)) return;
-
-        card.innerText = icon;
-        openedCards.push({ index, icon, element: card });
-
-        if (openedCards.length === 2) {
-          setTimeout(() => {
-            if (openedCards[0].icon === openedCards[1].icon) {
-              addCorrect(20);
-              showStatus('Pasangan ditemukan! +20', 'phase-up');
-              openedCards[0].element.classList.add('matched');
-              openedCards[1].element.classList.add('matched');
-              matchedCards.push(openedCards[0].index, openedCards[1].index);
-            } else {
-              addWrong();
-              showStatus('Tidak cocok! -2', 'phase-down');
-              openedCards[0].element.innerText = '?';
-              openedCards[1].element.innerText = '?';
-            }
-            openedCards = [];
-            if (matchedCards.length === icons.length) {
-              setTimeout(() => {
-                container.innerHTML = '';
-                initPasangKartu();
-              }, 700);
-            }
-          }, 600);
-        }
-      };
-
-      container.appendChild(card);
-    });
-  }
-
-  // ─────────────────────────────────────────────
-  // GAME 4: URUTKAN ANGKA
-  // ─────────────────────────────────────────────
-  function initUrutkanAngka() {
-    const container = document.getElementById('numberContainer');
-    let maxNumber = 5;
-    if (phase === 1)      maxNumber = 3;
-    else if (phase === 2) maxNumber = 5;
-    else                  maxNumber = 7;
-
-    const numbers = shuffle(Array.from({ length: maxNumber }, (_, i) => i + 1));
-    let nextNumber = 1;
-
-    numbers.forEach(number => {
-      const tile = document.createElement('div');
-      tile.className = 'number-tile';
-      tile.innerText = number;
-
-      tile.onclick = function () {
-        if (isFinished) return;
-        if (number === nextNumber) {
-          addCorrect(10);
-          showStatus('Benar! +10', 'phase-up');
-          tile.style.opacity = '0';
-          tile.style.pointerEvents = 'none';
-          nextNumber++;
-          if (nextNumber > maxNumber) {
-            setTimeout(() => {
-              container.innerHTML = '';
-              initUrutkanAngka();
-            }, 700);
-          }
-        } else {
-          addWrong();
-          tile.style.background = '#fcebeb';
-          setTimeout(() => { tile.style.background = ''; }, 400);
-          showStatus('Bukan urutan berikutnya!', 'phase-down');
-        }
-      };
-
-      container.appendChild(tile);
-    });
-  }
-
-  // ─────────────────────────────────────────────
-  // GAME 5: TANGKAP WARNA
-  // ─────────────────────────────────────────────
-  function initTangkapWarna() {
-    const instruction = document.getElementById('colorInstruction');
-    const container   = document.getElementById('colorContainer');
-
-    const colorList = [
-      { name: 'Merah',  class: 'red'   },
-      { name: 'Biru',   class: 'blue'  },
-      { name: 'Hijau',  class: 'green' },
-      { name: 'Kuning', class: 'yellow'}
-    ];
-
-    function renderColorGame() {
-      container.innerHTML = '';
-      let options = [];
-      if (phase === 1)      options = shuffle(colorList.slice(0, 2));
-      else if (phase === 2) options = shuffle(colorList.slice(0, 3));
-      else                  options = shuffle([...colorList]);
-
-      const target = options[Math.floor(Math.random() * options.length)];
-      instruction.innerText = 'Tangkap warna: ' + target.name;
-
-      options.forEach(color => {
-        const circle = document.createElement('div');
-        circle.className = 'circle ' + color.class;
-        circle.onclick = function () {
-          if (isFinished) return;
-          if (color.class === target.class) {
-            addCorrect(10);
-            showStatus('Benar! +10', 'phase-up');
-          } else {
-            addWrong();
-            showStatus('Warna salah! -2', 'phase-down');
-          }
-          renderColorGame();
-        };
-        container.appendChild(circle);
-      });
+    if (gameSlug === 'tangkap-warna') {
+        initTangkapWarna();
     }
+}
 
-    renderColorGame();
-  }
+  
 
   // ─────────────────────────────────────────────
   // INIT
