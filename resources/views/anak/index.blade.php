@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <title>Pilih Anak - FocusPlay</title>
@@ -47,7 +48,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 10px 30px rgba(63,70,65,.08);
+            box-shadow: 0 10px 30px rgba(63, 70, 65, .08);
             margin-bottom: 42px;
         }
 
@@ -103,7 +104,7 @@
 
         .btn:hover {
             transform: translateY(-3px);
-            box-shadow: 0 8px 0 rgba(63,70,65,.14);
+            box-shadow: 0 8px 0 rgba(63, 70, 65, .14);
         }
 
         .hero {
@@ -162,8 +163,8 @@
             padding: 26px;
             text-decoration: none;
             color: var(--dark);
-            box-shadow: 10px 12px 0 rgba(63,70,65,.16);
-            border: 1px solid rgba(63,70,65,.08);
+            box-shadow: 10px 12px 0 rgba(63, 70, 65, .16);
+            border: 1px solid rgba(63, 70, 65, .08);
             transition: .25s ease;
             min-height: 220px;
             display: flex;
@@ -173,7 +174,7 @@
 
         .child-card:hover {
             transform: translateY(-8px);
-            box-shadow: 12px 16px 0 rgba(63,70,65,.18);
+            box-shadow: 12px 16px 0 rgba(63, 70, 65, .18);
         }
 
         .avatar {
@@ -222,7 +223,7 @@
             border-radius: 32px;
             padding: 42px;
             text-align: center;
-            box-shadow: 10px 12px 0 rgba(63,70,65,.14);
+            box-shadow: 10px 12px 0 rgba(63, 70, 65, .14);
         }
 
         .empty-box .icon {
@@ -287,65 +288,66 @@
         }
     </style>
 </head>
+
 <body>
 
-<div class="page">
+    <div class="page">
 
-    <div class="topbar">
-        <div class="brand">
-            <img src="{{ asset('images/logo.png') }}" alt="Logo FocusPlay">
-            <span>FocusPlay</span>
+        <div class="topbar">
+            <div class="brand">
+                <img src="{{ asset('images/logo.png') }}" alt="Logo FocusPlay">
+                <span>FocusPlay</span>
+            </div>
+
+            <div class="nav-actions">
+                <a href="{{ route('dashboard') }}" class="btn btn-sage">Dashboard Orang Tua</a>
+                <a href="{{ route('anak.create') }}" class="btn btn-dark">+ Tambah Anak</a>
+
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn btn-outline">Logout</button>
+                </form>
+            </div>
         </div>
 
-        <div class="nav-actions">
-            <a href="{{ route('dashboard') }}" class="btn btn-sage">Dashboard Orang Tua</a>
-            <a href="{{ route('anak.create') }}" class="btn btn-dark">+ Tambah Anak</a>
-
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button type="submit" class="btn btn-outline">Logout</button>
-            </form>
-        </div>
-    </div>
-
-    @if (session('success'))
+        @if (session('success'))
         <div class="success-alert">
             {{ session('success') }}
         </div>
-    @endif
+        @endif
 
-    <section class="hero">
-        <span class="badge">Pilih Profil Anak</span>
+        <section class="hero">
+            <span class="badge">Pilih Profil Anak</span>
 
-        <h1>Siapa yang akan <span>bermain hari ini?</span></h1>
+            <h1>Siapa yang akan <span>bermain hari ini?</span></h1>
 
-        <p>
-            Pilih profil anak terlebih dahulu agar hasil permainan, skor, durasi, akurasi,
-            dan perkembangan sesi dapat tersimpan di dashboard orang tua.
-        </p>
-    </section>
+            <p>
+                Pilih profil anak terlebih dahulu agar hasil permainan, skor, durasi, akurasi,
+                dan perkembangan sesi dapat tersimpan di dashboard orang tua.
+            </p>
+        </section>
 
-    @forelse ($anaks as $anak)
+        @forelse ($anaks as $anak)
         @if ($loop->first)
-            <div class="child-grid">
+        <div class="child-grid">
+            @endif
+
+            <a href="{{ route('anak.bermain', $anak->id) }}" class="child-card">
+                <div>
+                    <div class="avatar">😊</div>
+                    <h3>{{ $anak->nama }}</h3>
+                    <p>Usia: {{ $anak->usia ?? '-' }} tahun</p>
+                </div>
+
+                <div class="play-label">
+                    Mulai Bermain
+                </div>
+            </a>
+
+            @if ($loop->last)
+        </div>
         @endif
-
-        <a href="{{ route('anak.bermain', $anak->id) }}" class="child-card">
-            <div>
-                <div class="avatar">😊</div>
-                <h3>{{ $anak->nama }}</h3>
-                <p>Usia: {{ $anak->usia ?? '-' }} tahun</p>
-            </div>
-
-            <div class="play-label">
-                Mulai Bermain
-            </div>
-        </a>
-
-        @if ($loop->last)
-            </div>
-        @endif
-    @empty
+        @empty
         <div class="empty-box">
             <div class="icon">👧</div>
             <h3>Belum ada profil anak</h3>
@@ -355,9 +357,10 @@
             </p>
             <a href="{{ route('anak.create') }}" class="btn btn-dark">+ Tambah Anak</a>
         </div>
-    @endforelse
+        @endforelse
 
-</div>
+    </div>
 
 </body>
+
 </html>

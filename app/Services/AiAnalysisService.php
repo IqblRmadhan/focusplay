@@ -79,7 +79,6 @@ Response time: {$sesi->response_time} detik
             Log::info('=== SELESAI FREEMODEL AI ANALYSIS ===');
 
             return $aiText;
-
         } catch (\Exception $e) {
             Log::error('Freemodel exception: ' . $e->getMessage());
             Log::warning('Terjadi exception. Menggunakan fallback message.');

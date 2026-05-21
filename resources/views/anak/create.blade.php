@@ -265,8 +265,7 @@
             @csrf
 
             <div class="form-group">
-                <label for="nama">Nama Anak</label>
-                <input type="text" id="nama" name="nama" placeholder="Contoh: Aira" required>
+                <lFnput type="text" id="nama" name="nama" placeholder="Contoh: Aira" required>
                 <p class="hint">Nama akan tampil pada halaman pilih anak.</p>
             </div>
 

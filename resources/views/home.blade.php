@@ -1,21 +1,28 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FocusPlay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --dark: #3f4641;
-            --cream: #f8f4ea;
-            --sage: #c9d8ca;
-            --sage-dark: #9daf9f;
-            --yellow: #efc86f;
-            --peach: #e8b58d;
-            --text: #3f4641;
-            --muted: #6c756f;
-            --white: #fffdf7;
+            --dark: #25313c;
+            --cream: #fff7e8;
+            --sage: #bce7ee;
+            --sage-dark: #6d8b92;
+            --yellow: #ffdd00;
+            --peach: #ff9658;
+            --text: #25313c;
+            --muted: #667085;
+            --white: #ffffff;
+            --accent-green: #4b7f52;
+            --accent-blue: #2157d8;
+            --accent-purple: #7b2cff;
+            --accent-pink: #ffd8ec;
         }
 
         * {
@@ -29,9 +36,15 @@
         }
 
         body {
-            font-family: "Segoe UI", Arial, sans-serif;
-            background: var(--cream);
+            font-family: 'Nunito', 'Segoe UI', Arial, sans-serif;
+            background: #4b260f;
             color: var(--text);
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
         }
 
         a {
@@ -42,26 +55,50 @@
         .page {
             width: 100%;
             min-height: 100vh;
-            margin: 0;
-            background: var(--cream);
-            border-radius: 0;
+            background: #4b260f;
             overflow: hidden;
-            box-shadow: none;
             position: relative;
         }
 
+        /* HERO BACKGROUND */
+        .hero-bg-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: clamp(720px, 100vh, 920px);
+            min-height: 720px;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            background: #9ee7ff;
+        }
+
+        .hero-bg-layer img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        /* NAVBAR */
         .navbar {
             width: 82%;
+            max-width: 1180px;
             margin: 28px auto 0;
             padding: 14px 24px;
-            background: rgba(255, 255, 255, 0.82);
+            background: rgba(255, 255, 255, 0.74);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border-radius: 999px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
-            position: relative;
-            z-index: 10;
+            box-shadow: 0 10px 30px rgba(37, 49, 60, 0.13);
+            position: sticky;
+            top: 18px;
+            z-index: 100;
+            transition: 0.3s ease;
         }
 
         .nav-left,
@@ -70,17 +107,19 @@
             gap: 24px;
             align-items: center;
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 900;
+            font-family: 'Nunito', sans-serif;
         }
 
         .nav-left a,
         .nav-right a {
             transition: 0.25s ease;
+            letter-spacing: 0.2px;
         }
 
         .nav-left a:hover,
         .nav-right a:hover {
-            color: var(--sage-dark);
+            color: var(--accent-blue);
             transform: translateY(-2px);
         }
 
@@ -88,8 +127,8 @@
             width: auto;
             min-width: 150px;
             height: 64px;
-            background: var(--white);
-            border: 2px solid #e4dfd4;
+            background: rgba(255, 255, 255, 0.82);
+            border: 2px solid rgba(33, 87, 216, 0.12);
             border-radius: 999px;
             display: flex;
             align-items: center;
@@ -100,8 +139,8 @@
             top: 50%;
             transform: translate(-50%, -50%);
             padding: 8px 18px 8px 10px;
-            overflow: hidden;
             transition: 0.25s ease;
+            box-shadow: 0 8px 20px rgba(37, 49, 60, 0.08);
         }
 
         .brand:hover {
@@ -116,204 +155,352 @@
         }
 
         .brand span {
-            font-size: 16px;
-            font-weight: 800;
+            font-size: 17px;
+            font-weight: 900;
             color: var(--dark);
             white-space: nowrap;
+            font-family: 'Baloo 2', cursive;
             letter-spacing: -0.3px;
         }
 
-        .btn-outline,
-        .btn-primary,
-        .btn-link,
-        .card a {
-            transition: 0.25s ease;
-        }
-
+        /* BUTTONS */
         .btn-outline {
-            padding: 10px 22px;
-            border: 1.6px solid var(--dark);
+            padding: 10px 24px;
+            border: 2px solid var(--accent-blue);
+            color: var(--accent-blue);
+            background: rgba(255, 255, 255, 0.7);
             border-radius: 999px;
-            font-weight: 700;
+            font-weight: 900;
+            font-family: 'Nunito', sans-serif;
+            transition: 0.25s ease;
+            letter-spacing: 0.2px;
         }
 
         .btn-outline:hover {
-            background: var(--dark);
-            color: white;
+            background: var(--accent-blue);
+            color: white !important;
             transform: translateY(-3px);
-            box-shadow: 0 8px 0 rgba(0, 0, 0, 0.14);
+            box-shadow: 0 8px 20px rgba(33, 87, 216, 0.25);
         }
 
-        .btn-outline:active,
-        .btn-primary:active,
-        .card a:active {
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-green) 0%, #315f39 100%);
+            color: white;
+            padding: 16px 46px;
+            border-radius: 999px;
+            font-weight: 900;
+            font-family: 'Nunito', sans-serif;
+            box-shadow: 0 8px 0 rgba(47, 92, 52, 0.28), 0 12px 30px rgba(63, 70, 65, 0.18);
+            display: inline-block;
+            letter-spacing: 0.3px;
+            transition: 0.25s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 0 rgba(47, 92, 52, 0.25), 0 18px 36px rgba(63, 70, 65, 0.2);
+            background: linear-gradient(135deg, #5d9263 0%, #315f39 100%);
+        }
+
+        .btn-primary:active {
             transform: translateY(2px);
-            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
+            box-shadow: 0 3px 0 rgba(47, 92, 52, 0.3);
         }
 
+        .btn-buatakun {
+            background: linear-gradient(135deg, var(--yellow) 0%, var(--peach) 100%);
+            color: var(--dark);
+            padding: 16px 36px;
+            border-radius: 999px;
+            font-weight: 900;
+            font-family: 'Nunito', sans-serif;
+            box-shadow: 0 8px 0 rgba(255, 150, 88, 0.28), 0 12px 30px rgba(63, 70, 65, 0.14);
+            display: inline-block;
+            transition: 0.25s ease;
+        }
+
+        .btn-buatakun:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 0 rgba(255, 150, 88, 0.25), 0 18px 36px rgba(63, 70, 65, 0.16);
+        }
+
+        .btn-link {
+            padding: 16px 12px;
+            font-weight: 900;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            display: inline-block;
+            transition: 0.25s ease;
+            font-family: 'Nunito', sans-serif;
+            color: var(--accent-blue);
+        }
+
+        .btn-link:hover {
+            transform: translateY(-3px);
+            color: var(--accent-purple);
+        }
+
+        /* HAMBURGER */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 12px;
+            transition: 0.2s ease;
+            background: none;
+            border: none;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2.5px;
+            background: var(--dark);
+            border-radius: 4px;
+            transition: 0.3s ease;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(7.5px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-7.5px) rotate(-45deg);
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(21, 144, 111, 0.97), rgba(33, 87, 216, 0.97));
+            backdrop-filter: blur(16px);
+            z-index: 999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+            opacity: 1;
+        }
+
+        .mobile-menu a {
+            color: white;
+            font-size: 24px;
+            font-weight: 900;
+            font-family: 'Baloo 2', cursive;
+            transition: 0.2s ease;
+            letter-spacing: -0.3px;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--yellow);
+            transform: scale(1.05);
+        }
+
+        .mobile-menu .close-btn {
+            position: absolute;
+            top: 28px;
+            right: 28px;
+            color: white;
+            font-size: 32px;
+            font-weight: 300;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        /* HERO */
         .hero {
-            min-height: 100vh;
-            padding: 90px 40px 120px;
+            min-height: calc(100vh - 110px);
+            padding: 125px 40px 130px;
             position: relative;
             text-align: center;
             overflow: hidden;
+            z-index: 2;
+            background: transparent;
+        }
+
+        .hero .badge,
+        .hero h1,
+        .hero p,
+        .hero-actions {
+            position: relative;
+            z-index: 5;
         }
 
         .badge {
             display: inline-block;
-            padding: 8px 18px;
-            border: 1px solid #cfc8ba;
+            padding: 9px 22px;
+            border: 2px solid rgba(33, 87, 216, 0.15);
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.65);
+            background: rgba(255, 255, 255, 0.78);
             font-size: 13px;
             margin-bottom: 24px;
+            font-weight: 900;
+            font-family: 'Nunito', sans-serif;
+            letter-spacing: 0.3px;
+            color: var(--accent-blue);
+            box-shadow: 0 8px 22px rgba(37, 49, 60, 0.08);
         }
 
         .hero h1 {
-            font-size: clamp(34px, 5vw, 64px);
+            font-size: clamp(34px, 5vw, 66px);
             line-height: 1.1;
-            font-weight: 500;
+            font-weight: 700;
             max-width: 820px;
             margin: 0 auto 18px;
-            letter-spacing: -1px;
+            letter-spacing: -1.5px;
+            font-family: 'Baloo 2', cursive;
+            color: var(--dark);
+            text-shadow: 0 2px 12px rgba(255, 255, 255, 0.55);
         }
 
         .hero h1 span {
-            font-weight: 800;
+            font-weight: 900;
+            color: var(--accent-blue);
         }
 
         .hero p {
-            max-width: 620px;
+            max-width: 650px;
             margin: 0 auto;
-            color: var(--muted);
-            font-size: 16px;
-            line-height: 1.7;
+            color: #334b5b;
+            font-size: 17px;
+            line-height: 1.8;
+            font-weight: 900;
+            text-shadow: 0 2px 12px rgba(255, 255, 255, 0.55);
         }
 
         .hero-actions {
             display: flex;
             justify-content: center;
-            gap: 18px;
-            margin-top: 34px;
+            gap: 16px;
+            margin-top: 36px;
             flex-wrap: wrap;
         }
 
-        .btn-primary {
-            background: var(--dark);
-            color: white;
-            padding: 15px 30px;
-            border-radius: 999px;
-            font-weight: 700;
-            box-shadow: 0 8px 0 rgba(0, 0, 0, 0.15);
-            display: inline-block;
+        /* DIVIDER HERO KE SUPPORT */
+        .hero-support-divider {
+            position: relative;
+            z-index: 6;
+            height: 82px;
+            margin-top: -82px;
+            overflow: hidden;
+            background: transparent;
         }
 
-        .btn-primary:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 0 rgba(0, 0, 0, 0.14);
-            background: #2f3531;
-        }
-
-        .btn-buatakun {
-            background: var(--sage);
-            color:  rgba(0, 0, 0, 0.73);
-            padding: 15px 30px;
-            border-radius: 999px;
-            font-weight: 700;
-            box-shadow: 0 8px 0 var(--cream);
-            display: inline-block;
-        }
-
-        .btn-buatakun:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 0 var(--cream);
-            background: var(--sage-dark);
-        }
-
-        
-
-        .btn-link {
-            padding: 15px 12px;
-            font-weight: 700;
-            text-decoration: underline;
-            display: inline-block;
-        }
-
-        .btn-link:hover {
-            transform: translateY(-3px);
-            color: var(--sage-dark);
-        }
-
-        .kid-left,
-        .kid-right {
+        .hero-support-divider::after {
+            content: "";
             position: absolute;
-            bottom: 0px;
-            z-index: 2;
-            width: 400px;
-            max-width: 32%;
+            left: -5%;
+            right: -5%;
+            bottom: 0;
+            height: 52px;
+            border-radius: 45px 45px 0 0;
+            background:
+                linear-gradient(rgba(255, 255, 255, 0.12), rgba(111, 66, 29, 0.08)),
+                repeating-linear-gradient(90deg,
+                    #c97933 0px,
+                    #c97933 95px,
+                    #b8692b 95px,
+                    #b8692b 100px,
+                    #d98b43 100px,
+                    #d98b43 190px);
+            box-shadow:
+                0 -8px 20px rgba(38, 84, 54, 0.14),
+                inset 0 5px 0 rgba(255, 255, 255, 0.18),
+                inset 0 -8px 0 rgba(111, 66, 29, 0.16);
         }
 
-        .kid-left {
-            left: 0px;
-        }
-
-        .kid-right {
-            right: 0px;
-        }
-
-        .dashed-line {
+        .hero-support-divider::before {
+            content: "";
             position: absolute;
-            left: 27%;
-            bottom: 150px;
-            width: 46%;
-            height: 110px;
-            border-bottom: 2px dashed #7a827c;
-            border-radius: 50%;
-            opacity: 0.5;
+            left: -4%;
+            right: -4%;
+            bottom: 38px;
+            height: 46px;
+            background:
+                radial-gradient(circle at 6% 100%, #1f9b55 0 38px, transparent 39px),
+                radial-gradient(circle at 16% 100%, #54c65d 0 34px, transparent 35px),
+                radial-gradient(circle at 28% 100%, #2fad57 0 42px, transparent 43px),
+                radial-gradient(circle at 42% 100%, #70d85e 0 32px, transparent 33px),
+                radial-gradient(circle at 55% 100%, #1f9b55 0 40px, transparent 41px),
+                radial-gradient(circle at 70% 100%, #54c65d 0 35px, transparent 36px),
+                radial-gradient(circle at 84% 100%, #2fad57 0 42px, transparent 43px),
+                radial-gradient(circle at 96% 100%, #70d85e 0 36px, transparent 37px);
         }
 
-        .wave {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: -1px;
-            height: 120px;
-            z-index: 4;
-        }
-
-        .wave svg {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-
-        .wave path {
-            fill: var(--sage);
-        }
-
+        /* SUPPORT / GAMES */
         .support {
-            background: var(--sage);
-            padding: 80px 48px 70px;
             position: relative;
             text-align: center;
+            padding: 120px 48px 115px;
+            z-index: 5;
+            overflow: hidden;
+            background-color: #f7d6a8;
+            background-image: url("{{ asset('images/support-room-bg.webp') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .support::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom,
+                    rgba(255, 248, 232, 0.10) 0%,
+                    rgba(255, 248, 232, 0.04) 45%,
+                    rgba(255, 236, 195, 0.18) 100%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .support>* {
+            position: relative;
+            z-index: 2;
+        }
+
+        .support .badge {
+            background: rgba(255, 255, 255, 0.86);
+            color: #c97b2a;
+            border: 2px solid rgba(201, 123, 42, 0.18);
+            box-shadow: 0 8px 22px rgba(113, 73, 38, 0.10);
         }
 
         .support h2 {
-            font-size: clamp(28px, 4vw, 44px);
+            font-size: clamp(28px, 4vw, 46px);
             line-height: 1.2;
-            font-weight: 500;
+            font-weight: 700;
             margin-bottom: 12px;
+            font-family: 'Baloo 2', cursive;
+            letter-spacing: -0.5px;
+            color: #7a4c22;
+            text-shadow: 0 2px 10px rgba(255, 255, 255, 0.55);
         }
 
         .support h2 span {
-            font-weight: 800;
+            font-weight: 900;
+            color: #ff8a3d;
         }
 
-        .support > p {
-            color: var(--muted);
-            max-width: 620px;
+        .support>p {
+            color: #7b5b42;
+            max-width: 650px;
             margin: 0 auto 50px;
-            line-height: 1.7;
+            line-height: 1.8;
+            font-weight: 800;
+            text-shadow: 0 2px 10px rgba(255, 255, 255, 0.35);
         }
 
         .cards {
@@ -324,484 +511,674 @@
             margin: 0 auto;
         }
 
-        .card {
-            background: var(--white);
-            border-radius: 32px;
-            padding: 16px 16px 22px;
-            text-align: left;
-            box-shadow: 8px 10px 0 rgba(63, 70, 65, 0.24);
-            border: 1px solid rgba(63, 70, 65, 0.08);
-            transition: 0.25s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-8px);
-            box-shadow: 10px 14px 0 rgba(63, 70, 65, 0.22);
-        }
-
         .game-cards {
             grid-template-columns: repeat(5, 1fr);
             max-width: 1180px;
             gap: 20px;
+            padding-bottom: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.94);
+            border-radius: 32px;
+            padding: 16px 16px 22px;
+            text-align: left;
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            transition: 0.25s ease;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 12px 28px rgba(121, 80, 42, 0.12);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 30px rgba(121, 80, 42, 0.18);
+        }
+
+        .card:nth-child(1) {
+            background: linear-gradient(180deg, #fff8f2 0%, #ffe8e1 100%);
+            box-shadow: 8px 10px 0 rgba(255, 99, 88, 0.20);
+        }
+
+        .card:nth-child(2) {
+            background: linear-gradient(180deg, #f8fff3 0%, #eaf9df 100%);
+            box-shadow: 8px 10px 0 rgba(96, 182, 89, 0.20);
+        }
+
+        .card:nth-child(3) {
+            background: linear-gradient(180deg, #fffaf0 0%, #ffeec9 100%);
+            box-shadow: 8px 10px 0 rgba(255, 187, 62, 0.22);
+        }
+
+        .card:nth-child(4) {
+            background: linear-gradient(180deg, #f3fbff 0%, #dff3ff 100%);
+            box-shadow: 8px 10px 0 rgba(66, 169, 232, 0.20);
+        }
+
+        .card:nth-child(5) {
+            background: linear-gradient(180deg, #fff6fd 0%, #ffe0f1 100%);
+            box-shadow: 8px 10px 0 rgba(237, 110, 182, 0.22);
         }
 
         .game-card {
             padding: 14px 14px 20px;
         }
 
+        .card img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            height: auto;
+            min-height: 0;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 24px;
+            margin-bottom: 18px;
+        }
+
         .game-card img {
-            height: 150px;
-            background: #f4efe3;
+            aspect-ratio: 1 / 1;
+            height: auto;
+            background: rgba(255, 255, 255, 0.75);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .card h3,
+        .game-card h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            font-family: 'Baloo 2', cursive;
+            font-weight: 900;
+            color: #7a4c22;
         }
 
         .game-card h3 {
             font-size: 18px;
         }
 
+        .card p,
+        .game-card p {
+            color: #7b5b42;
+            font-size: 14px;
+            line-height: 1.65;
+            font-weight: 700;
+        }
+
         .game-card p {
             font-size: 13px;
-            min-height: 105px;
-        }
-
-        .game-card a {
-            margin-top: 14px;
-        }
-
-        .card img {
-            width: 100%;
-            height: 190px;
-            object-fit: cover;
-            border-radius: 24px;
-            margin-bottom: 18px;
-        }
-
-        .card h3 {
-            font-size: 20px;
-            margin-bottom: 8px;
-        }
-
-        .card p {
-            color: var(--muted);
-            font-size: 14px;
-            line-height: 1.6;
-            min-height: 68px;
+            min-height: 100px;
         }
 
         .card a {
             display: block;
             margin-top: 18px;
-            background: var(--dark);
+            background: linear-gradient(135deg, #ff9b4a 0%, #ff7446 100%);
             color: white;
             text-align: center;
             padding: 12px;
             border-radius: 999px;
-            font-weight: 700;
+            font-weight: 900;
+            font-family: 'Nunito', sans-serif;
+            transition: 0.25s ease;
+            box-shadow: 0 8px 18px rgba(255, 132, 73, 0.22);
         }
 
         .card a:hover {
-            background: #2f3531;
+            background: linear-gradient(135deg, #ff7f50 0%, #ff5f75 100%);
             transform: translateY(-3px);
         }
 
-        .about {
-    background: var(--dark);
-    color: white;
-    padding: 90px 70px;
-    display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: 64px;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-}
+        /* DIVIDER SUPPORT KE FEATURES */
+        .support-feature-divider {
+            position: relative;
+            z-index: 8;
+            height: 72px;
+            margin-top: -1px;
+            margin-bottom: -1px;
+            overflow: hidden;
+            background: #5b2f14;
+            pointer-events: none;
+        }
 
+        .support-feature-divider::before {
+            content: "";
+            position: absolute;
+            left: -8%;
+            right: -8%;
+            top: 0;
+            height: 72px;
+            border-radius: 0 0 38px 38px;
+            background:
+                linear-gradient(to bottom,
+                    rgba(255, 214, 139, 0.34) 0%,
+                    rgba(200, 116, 48, 0.10) 42%,
+                    rgba(81, 41, 17, 0.28) 100%),
+                repeating-linear-gradient(90deg,
+                    #c97933 0px,
+                    #c97933 92px,
+                    #d88a43 92px,
+                    #d88a43 184px,
+                    #b8652a 184px,
+                    #b8652a 190px);
+            box-shadow:
+                inset 0 6px 0 rgba(255, 221, 155, 0.25),
+                inset 0 -9px 0 rgba(82, 41, 18, 0.28),
+                0 8px 16px rgba(34, 17, 7, 0.24);
+        }
 
-.about-img {
-    position: relative;
-    z-index: 2;
-}
+        .support-feature-divider::after {
+            content: "";
+            position: absolute;
+            left: -8%;
+            right: -8%;
+            bottom: 0;
+            height: 8px;
+            background: #4b260f;
+        }
 
-.about-img img {
-    width: 100%;
-    max-height: 500px;
-    object-fit: cover;
-    border-radius: 90px 90px 36px 36px;
-    display: block;
-}
-
-.about-content {
-    position: relative;
-    z-index: 2;
-}
-
-
-.about h2 {
-    font-size: clamp(34px, 4.6vw, 58px);
-    line-height: 1.1;
-    margin-bottom: 28px;
-    font-weight: 600;
-    letter-spacing: 1px;
-}
-
-.about h2 span {
-    color: #e7c57d;
-    font-weight: 800;
-}
-
-.about-box {
-    background: var(--white);
-    color: var(--dark);
-    border-radius: 28px;
-    padding: 34px 42px;
-    max-width: 720px;
-    box-shadow: 0 12px 0 rgba(0, 0, 0, 0.18);
-    margin-bottom: 28px;
-}
-
-.about-box p {
-    color: var(--text);
-    font-size: 18px;
-    line-height: 1.9;
-    margin-bottom: 0;
-}
-
-
+/* FEATURES */
         .features {
-            background: var(--cream);
-            padding: 70px 48px;
+            position: relative;
+            z-index: 5;
+            margin-top: -1px;
             text-align: center;
+            padding: 120px 48px 105px;
+            overflow: hidden;
+            margin-top: -1px;
+
+            background-color: #4b260f;
+            background-image: url("{{ asset('images/feature-underground-bg.webp') }}");
+            background-size: cover;
+            background-position: center top;
+            background-repeat: no-repeat;
+        }
+
+        .features::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 50% 20%, rgba(255, 177, 71, 0.24), transparent 36%),
+                linear-gradient(to bottom,
+                    rgba(35, 16, 6, 0.30) 0%,
+                    rgba(82, 43, 18, 0.16) 45%,
+                    rgba(28, 13, 6, 0.44) 100%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .features>* {
+            position: relative;
+            z-index: 2;
         }
 
         .features h2 {
-            font-size: clamp(28px, 4vw, 42px);
-            font-weight: 500;
+            font-size: clamp(28px, 4vw, 46px);
+            font-weight: 700;
             margin-bottom: 14px;
+            font-family: 'Baloo 2', cursive;
+            letter-spacing: -0.5px;
+            color: #fff6ea;
+            text-shadow: 0 3px 12px rgba(0, 0, 0, 0.22);
         }
 
         .features h2 span {
-            font-weight: 800;
+            font-weight: 900;
+            color: #ffd24d;
         }
 
-        .features > p {
-            color: var(--muted);
-            max-width: 700px;
-            margin: 0 auto 42px;
-            line-height: 1.7;
+        .features>p {
+            color: rgba(255, 245, 235, 0.92);
+            max-width: 680px;
+            margin: 0 auto 52px;
+            line-height: 1.8;
+            font-weight: 700;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
         }
 
         .feature-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
+            gap: 22px;
+            max-width: 1100px;
+            margin: 0 auto;
         }
 
         .feature-item {
-            padding: 28px 20px;
-            border-radius: 26px;
-            background: #f1ddb8;
-            box-shadow: 6px 8px 0 rgba(63, 70, 65, 0.18);
+            padding: 36px 26px 32px;
+            border-radius: 32px;
             text-align: left;
-            min-height: 160px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s ease;
+            border: 2px solid rgba(255, 242, 218, 0.42);
+            backdrop-filter: blur(7px);
+            -webkit-backdrop-filter: blur(7px);
+            box-shadow:
+                0 18px 34px rgba(20, 10, 4, 0.28),
+                inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        }
+
+        .feature-item:hover {
+            transform: translateY(-10px);
+            box-shadow:
+                0 26px 50px rgba(18, 10, 5, 0.36),
+                inset 0 1px 0 rgba(255, 255, 255, 0.50);
+        }
+
+        .feature-item:nth-child(1) {
+            background:
+                radial-gradient(circle at 22% 0%, rgba(255, 220, 143, 0.36), transparent 34%),
+                linear-gradient(145deg, rgba(128, 72, 31, 0.96) 0%, rgba(206, 135, 67, 0.94) 100%);
+            box-shadow: 8px 10px 0 rgba(65, 31, 12, 0.36), 0 18px 34px rgba(20, 10, 4, 0.28);
         }
 
         .feature-item:nth-child(2) {
-            background: #d6e2d7;
+            background:
+                radial-gradient(circle at 22% 0%, rgba(255, 213, 135, 0.28), transparent 34%),
+                linear-gradient(145deg, rgba(94, 55, 30, 0.96) 0%, rgba(157, 101, 55, 0.94) 100%);
+            box-shadow: 8px 10px 0 rgba(48, 25, 12, 0.38), 0 18px 34px rgba(20, 10, 4, 0.28);
         }
 
         .feature-item:nth-child(3) {
-            background: #efbf96;
+            background:
+                radial-gradient(circle at 22% 0%, rgba(255, 222, 161, 0.28), transparent 34%),
+                linear-gradient(145deg, rgba(146, 79, 35, 0.96) 0%, rgba(223, 143, 72, 0.94) 100%);
+            box-shadow: 8px 10px 0 rgba(74, 35, 14, 0.36), 0 18px 34px rgba(20, 10, 4, 0.28);
         }
 
         .feature-item:nth-child(4) {
-            background: #dfe8ef;
+            background:
+                radial-gradient(circle at 22% 0%, rgba(255, 216, 150, 0.26), transparent 34%),
+                linear-gradient(145deg, rgba(111, 65, 37, 0.96) 0%, rgba(188, 121, 69, 0.94) 100%);
+            box-shadow: 8px 10px 0 rgba(55, 29, 14, 0.38), 0 18px 34px rgba(20, 10, 4, 0.28);
         }
 
-        .feature-item .icon {
-            width: 44px;
-            height: 44px;
-            background: var(--dark);
-            color: white;
-            border-radius: 50%;
+        .feature-num {
+            font-size: 72px;
+            font-weight: 900;
+            font-family: 'Baloo 2', cursive;
+            line-height: 1;
+            opacity: 0.18;
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            color: #fff0cf;
+            pointer-events: none;
+        }
+
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            background: rgba(255, 245, 226, 0.96);
+            color: #6a3717;
+            border-radius: 18px;
             display: grid;
             place-items: center;
-            margin-bottom: 18px;
-            font-weight: 800;
+            margin-bottom: 20px;
+            font-size: 20px;
+            box-shadow:
+                0 7px 18px rgba(35, 17, 7, 0.24),
+                inset 0 -4px 0 rgba(106, 55, 23, 0.10);
         }
 
         .feature-item h3 {
-            font-size: 17px;
-            margin-bottom: 8px;
+            font-size: 19px;
+            margin-bottom: 10px;
+            font-family: 'Baloo 2', cursive;
+            font-weight: 900;
+            color: #fff3df;
+            text-shadow: 0 2px 7px rgba(35, 16, 6, 0.28);
         }
 
         .feature-item p {
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 1.6;
+            color: #ffe6c3;
+            font-size: 14px;
+            line-height: 1.65;
+            font-weight: 800;
+            text-shadow: 0 1px 5px rgba(35, 16, 6, 0.18);
         }
 
-        .faq {
-    background:
-        radial-gradient(circle at 15% 18%, rgba(255, 209, 102, 0.35), transparent 26%),
-        radial-gradient(circle at 88% 12%, rgba(255, 180, 162, 0.35), transparent 28%),
-        var(--cream);
-    padding: 90px 70px 110px;
+        /* DIVIDER FEATURES KE FAQ - GARIS TANAH (TANPA ASLI) */
+.features-faq-divider {
     position: relative;
+    z-index: 8;
+    height: 100px;
+    margin-top: -1px;
     overflow: hidden;
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom, 
+        #5c2d10 0%, 
+        #4a230c 30%, 
+        #3d1c08 60%, 
+        #2a1305 100%
+    );
 }
 
-.faq::before {
-    content: "?";
+.features-faq-divider::before {
+    content: "";
     position: absolute;
-    right: 55px;
-    top: 28px;
-    font-size: 160px;
-    font-weight: 900;
-    color: rgba(47, 62, 70, 0.06);
-    line-height: 1;
+    left: -10%;
+    right: -10%;
+    top: 0;
+    height: 70px;
+    background:
+        radial-gradient(ellipse 18px 12px at 8% 25%, #7a4520 0%, transparent 100%),
+        radial-gradient(ellipse 14px 10px at 15% 45%, #5d3218 0%, transparent 100%),
+        radial-gradient(ellipse 22px 14px at 22% 20%, #8a5530 0%, transparent 100%),
+        radial-gradient(ellipse 11px 8px at 28% 55%, #6b3d1c 0%, transparent 100%),
+        radial-gradient(ellipse 16px 11px at 35% 30%, #794820 0%, transparent 100%),
+        radial-gradient(ellipse 20px 13px at 42% 50%, #5a2d14 0%, transparent 100%),
+        radial-gradient(ellipse 13px 9px at 50% 22%, #8c6028 0%, transparent 100%),
+        radial-gradient(ellipse 17px 12px at 58% 48%, #6e421c 0%, transparent 100%),
+        radial-gradient(ellipse 15px 10px at 65% 35%, #7a4a22 0%, transparent 100%),
+        radial-gradient(ellipse 19px 13px at 72% 55%, #5c2e16 0%, transparent 100%),
+        radial-gradient(ellipse 12px 8px at 80% 28%, #906530 0%, transparent 100%),
+        radial-gradient(ellipse 18px 11px at 88% 45%, #684018 0%, transparent 100%),
+        radial-gradient(ellipse 14px 9px at 95% 20%, #7a4820 0%, transparent 100%);
+    filter: drop-shadow(0 4px 6px rgba(20, 10, 4, 0.4));
 }
 
-.faq-header {
-    text-align: center;
-    max-width: 780px;
-    margin: 0 auto 46px;
-    position: relative;
-    z-index: 2;
+.features-faq-divider::after {
+    content: "";
+    position: absolute;
+    left: -5%;
+    right: -5%;
+    bottom: -30px;
+    height: 60px;
+    background:
+        radial-gradient(ellipse 28px 18px at 3% 10%, #4a2010 0%, transparent 100%),
+        radial-gradient(ellipse 22px 14px at 12% 0%, #5c2d14 0%, transparent 100%),
+        radial-gradient(ellipse 30px 20px at 20% 15%, #3d1810 0%, transparent 100%),
+        radial-gradient(ellipse 25px 16px at 30% 5%, #5a2812 0%, transparent 100%),
+        radial-gradient(ellipse 32px 22px at 40% 12%, #4d220e 0%, transparent 100%),
+        radial-gradient(ellipse 20px 12px at 48% 0%, #6a3418 0%, transparent 100%),
+        radial-gradient(ellipse 26px 18px at 58% 10%, #3f1a0c 0%, transparent 100%),
+        radial-gradient(ellipse 24px 15px at 66% 0%, #5c2c16 0%, transparent 100%),
+        radial-gradient(ellipse 28px 20px at 76% 8%, #48220e 0%, transparent 100%),
+        radial-gradient(ellipse 22px 14px at 84% 0%, #6a3016 0%, transparent 100%),
+        radial-gradient(ellipse 30px 18px at 92% 12%, #4a2010 0%, transparent 100%),
+        radial-gradient(ellipse 18px 10px at 98% 0%, #5c2c14 0%, transparent 100%);
+    filter: drop-shadow(0 -3px 8px rgba(15, 8, 4, 0.35));
+    transform: scaleY(-1);
 }
 
-.faq-label {
-    display: inline-block;
-    padding: 9px 18px;
-    border-radius: 999px;
-    background: var(--white);
-    border: 1px solid rgba(47, 62, 70, 0.12);
-    color: var(--sage-dark);
-    font-size: 13px;
-    font-weight: 800;
-    margin-bottom: 18px;
-    box-shadow: 0 8px 20px rgba(47, 62, 70, 0.06);
-}
+        /* FAQ */
+        .faq {
+            position: relative;
+            overflow: hidden;
+            z-index: 5;
+            padding: 115px 70px 120px;
+            background-color: #22104e;
+            background-image: url("{{ asset('images/faq-crystal-bg.webp') }}");
+            background-size: cover;
+            background-position: center top;
+            background-repeat: no-repeat;
+        }
 
-.faq h2 {
-    font-size: clamp(34px, 4.6vw, 56px);
-    line-height: 1.08;
-    font-weight: 600;
-    margin-bottom: 16px;
-    letter-spacing: -1px;
-}
+  
 
-.faq h2 span {
-    color: var(--sage-dark);
-    font-weight: 900;
-}
+        .faq-header {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 52px;
+            position: relative;
+            z-index: 2;
+        }
 
-.faq-header p {
-    color: var(--muted);
-    font-size: 16px;
-    line-height: 1.8;
-}
+        .faq .badge {
+            background: rgba(245, 244, 255, 0.90);
+            color: #4b49ff;
+            border: 2px solid rgba(120, 141, 255, 0.34);
+            box-shadow: 0 10px 28px rgba(21, 15, 54, 0.28);
+        }
 
-.faq-layout {
-    max-width: 1120px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 330px 1fr;
-    gap: 28px;
-    align-items: start;
-    position: relative;
-    z-index: 2;
-}
+        .faq h2 {
+            font-size: clamp(30px, 4.5vw, 52px);
+            line-height: 1.1;
+            font-weight: 700;
+            margin-bottom: 16px;
+            font-family: 'Baloo 2', cursive;
+            letter-spacing: -0.5px;
+            color: #f8f5ff;
+            text-shadow: 0 4px 16px rgba(9, 6, 24, 0.52);
+        }
 
-.faq-side {
-    background: var(--dark);
-    color: white;
-    border-radius: 32px;
-    padding: 28px;
-    box-shadow: 12px 14px 0 rgba(47, 62, 70, 0.16);
-    position: sticky;
-    top: 24px;
-}
+        .faq h2 span {
+            color: #82d9ff;
+            font-weight: 900;
+            text-shadow: 0 0 18px rgba(93, 202, 255, 0.38);
+        }
 
-.faq-side h3 {
-    font-size: 24px;
-    line-height: 1.2;
-    margin-bottom: 12px;
-}
+        .faq-header p {
+            color: rgba(245, 244, 255, 0.92);
+            font-size: 16px;
+            line-height: 1.8;
+            font-weight: 800;
+            text-shadow: 0 2px 10px rgba(9, 6, 24, 0.42);
+        }
 
-.faq-side p {
-    color: rgba(255, 255, 255, 0.78);
-    line-height: 1.7;
-    font-size: 14px;
-    margin-bottom: 24px;
-}
+        .faq-list {
+            display: grid;
+            gap: 16px;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
 
-.faq-tabs {
-    display: grid;
-    gap: 12px;
-}
+        .faq-card {
+            background:
+                radial-gradient(circle at 8% 0%, rgba(129, 223, 255, 0.34), transparent 28%),
+                linear-gradient(135deg, rgba(50, 54, 145, 0.92) 0%, rgba(96, 54, 166, 0.92) 52%, rgba(35, 157, 198, 0.88) 100%);
+            border-radius: 26px;
+            border: 2px solid rgba(204, 229, 255, 0.44);
+            box-shadow:
+                8px 10px 0 rgba(35, 17, 82, 0.36),
+                0 18px 34px rgba(8, 6, 28, 0.28),
+                inset 0 1px 0 rgba(255, 255, 255, 0.32);
+            overflow: hidden;
+            transition: 0.25s ease;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
 
-.faq-tab {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 16px;
-    border-radius: 18px;
-    background: rgba(255, 255, 255, 0.08);
-    color: white;
-    font-weight: 700;
-    font-size: 14px;
-    transition: 0.25s ease;
-}
+        .faq-card:nth-child(2) {
+            background:
+                radial-gradient(circle at 8% 0%, rgba(160, 119, 255, 0.38), transparent 28%),
+                linear-gradient(135deg, rgba(58, 52, 155, 0.92) 0%, rgba(116, 62, 183, 0.92) 54%, rgba(31, 143, 204, 0.88) 100%);
+        }
 
-.faq-tab:hover {
-    background: rgba(255, 255, 255, 0.16);
-    transform: translateX(6px);
-}
+        .faq-card:nth-child(3) {
+            background:
+                radial-gradient(circle at 8% 0%, rgba(100, 226, 255, 0.38), transparent 28%),
+                linear-gradient(135deg, rgba(30, 94, 168, 0.92) 0%, rgba(81, 67, 182, 0.92) 55%, rgba(118, 59, 183, 0.88) 100%);
+        }
 
-.faq-tab.active {
-    background: var(--white);
-    color: var(--dark);
-}
+        .faq-card:nth-child(4) {
+            background:
+                radial-gradient(circle at 8% 0%, rgba(202, 120, 255, 0.38), transparent 28%),
+                linear-gradient(135deg, rgba(73, 46, 151, 0.92) 0%, rgba(126, 57, 176, 0.92) 55%, rgba(28, 140, 198, 0.88) 100%);
+        }
 
-.faq-tab span {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    background: var(--yellow);
-    color: var(--dark);
-    font-weight: 900;
-    flex-shrink: 0;
-}
+        .faq-card:hover {
+            transform: translateY(-5px);
+            box-shadow:
+                10px 14px 0 rgba(35, 17, 82, 0.32),
+                0 24px 44px rgba(8, 6, 28, 0.34),
+                inset 0 1px 0 rgba(255, 255, 255, 0.38);
+        }
 
-.faq-list {
-    display: grid;
-    gap: 16px;
-}
+        .faq-card summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 24px 26px;
+            display: grid;
+            grid-template-columns: 48px 1fr 38px;
+            align-items: center;
+            gap: 18px;
+            font-weight: 900;
+            color: #ffffff;
+            font-family: 'Nunito', sans-serif;
+        }
 
-.faq-card {
-    background: var(--white);
-    border-radius: 24px;
-    border: 1px solid rgba(47, 62, 70, 0.09);
-    box-shadow: 0 14px 35px rgba(47, 62, 70, 0.08);
-    overflow: hidden;
-    transition: 0.25s ease;
-}
+        .faq-card summary::-webkit-details-marker {
+            display: none;
+        }
 
-.faq-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 18px 42px rgba(47, 62, 70, 0.12);
-}
+        .faq-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            background: rgba(242, 248, 255, 0.94);
+            color: #5c3cff;
+            font-size: 20px;
+            box-shadow:
+                0 8px 18px rgba(11, 8, 40, 0.26),
+                inset 0 -4px 0 rgba(82, 92, 255, 0.12);
+        }
 
-.faq-card summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 24px 26px;
-    display: grid;
-    grid-template-columns: 48px 1fr 38px;
-    align-items: center;
-    gap: 18px;
-    font-weight: 800;
-    color: var(--text);
-}
+        .faq-question {
+            display: block;
+        }
 
-.faq-card summary::-webkit-details-marker {
-    display: none;
-}
+        .faq-question small {
+            display: block;
+            color: #aeeeff;
+            font-size: 11px;
+            font-weight: 900;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
 
-.faq-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 16px;
-    display: grid;
-    place-items: center;
-    background: var(--sage);
-    color: var(--dark);
-    font-size: 20px;
-    box-shadow: inset 0 -4px 0 rgba(47, 62, 70, 0.08);
-}
+        .faq-plus {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: rgba(235, 245, 255, 0.94);
+            color: #5c3cff;
+            font-size: 24px;
+            font-weight: 900;
+            transition: 0.25s ease;
+            box-shadow: 0 6px 16px rgba(11, 8, 40, 0.20);
+        }
 
-.faq-question {
-    display: block;
-}
+        .faq-card[open] .faq-plus {
+            transform: rotate(45deg);
+            background: #82d9ff;
+            color: #22104e;
+        }
 
-.faq-question small {
-    display: block;
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 5px;
-}
+        .faq-answer {
+            padding: 0 26px 26px 92px;
+            color: rgba(244, 250, 255, 0.92);
+            line-height: 1.85;
+            font-size: 15px;
+            font-weight: 750;
+            text-shadow: 0 1px 5px rgba(11, 8, 40, 0.22);
+        }
 
-.faq-plus {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    background: var(--cream);
-    color: var(--dark);
-    font-size: 24px;
-    font-weight: 900;
-    transition: 0.25s ease;
-}
+        .faq-answer strong {
+            color: #ffffff;
+        }
 
-.faq-card[open] .faq-plus {
-    transform: rotate(45deg);
-    background: var(--yellow);
-}
+        
 
-.faq-answer {
-    padding: 0 26px 26px 92px;
-    color: var(--muted);
-    line-height: 1.8;
-    font-size: 15px;
-}
-
-.faq-answer strong {
-    color: var(--text);
-}
-
-.faq-note {
-    margin-top: 24px;
-    padding: 22px 24px;
-    border-radius: 24px;
-    background: linear-gradient(135deg, var(--sage), #eafff1);
-    border: 1px solid rgba(47, 62, 70, 0.08);
-    color: var(--text);
-    line-height: 1.7;
-    box-shadow: 8px 10px 0 rgba(47, 62, 70, 0.12);
-}
-
-.faq-note strong {
-    display: block;
-    margin-bottom: 6px;
-}
+        /* FOOTER */
         .footer {
-            background: var(--dark);
+            position: relative;
+            z-index: 5;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 18% 0%, rgba(130, 217, 255, 0.12), transparent 30%),
+                radial-gradient(circle at 82% 100%, rgba(123, 44, 255, 0.18), transparent 34%),
+                linear-gradient(135deg, #25313c 0%, #18232d 55%, #111a23 100%);
             color: white;
-            padding: 30px 48px;
+            padding: 38px 48px;
             text-align: center;
             font-size: 14px;
+            font-weight: 800;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: inset 0 10px 26px rgba(0, 0, 0, 0.20);
         }
 
+        .footer::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: min(760px, 92%);
+            height: 1px;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, transparent, rgba(130, 217, 255, 0.85), rgba(123, 44, 255, 0.75), transparent);
+        }
+
+        .footer p {
+            position: relative;
+            z-index: 2;
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        /* RESPONSIVE DESKTOP KECIL */
+        @media (max-width: 1100px) {
+            .navbar {
+                width: 90%;
+                margin-top: 24px;
+            }
+
+            .hero {
+                min-height: 720px;
+                padding: 125px 32px 120px;
+            }
+
+            .hero-bg-layer {
+                height: 760px;
+                min-height: 760px;
+            }
+
+            .hero h1 {
+                max-width: 720px;
+                font-size: clamp(34px, 6vw, 54px);
+            }
+
+            .hero p {
+                max-width: 620px;
+            }
+
+            .game-cards {
+                grid-template-columns: repeat(3, 1fr);
+                max-width: 900px;
+            }
+        }
+
+        /* RESPONSIVE TABLET */
         @media (max-width: 900px) {
             .navbar {
-                width: 92%;
-                padding: 14px 18px;
+                width: 90%;
+                margin-top: 20px;
+                padding: 14px 22px;
+                border-radius: 32px;
+                top: 14px;
+            }
+
+            .nav-left,
+            .nav-right {
+                display: none;
             }
 
             .brand {
                 position: static;
                 transform: none;
-                width: auto;
-                min-width: auto;
                 height: 54px;
-                padding: 7px 14px 7px 8px;
-                border-radius: 999px;
-                background: var(--white);
-                border: 2px solid #e4dfd4;
-                order: -1;
+                min-width: auto;
+                padding: 7px 16px 7px 8px;
             }
 
             .brand:hover {
@@ -814,115 +1191,199 @@
             }
 
             .brand span {
-                font-size: 15px;
+                font-size: 16px;
             }
 
-            .kid-left,
-            .kid-right,
-            .dashed-line {
-                display: none;
+            .hamburger {
+                display: flex;
             }
 
             .hero {
-                padding: 80px 24px 120px;
-                min-height: auto;
+                min-height: 720px;
+                padding: 120px 24px 120px;
             }
 
-            .cards,
-            .feature-grid,
-            .about {
-                grid-template-columns: 1fr;
-            }
-            .game-cards {
-                grid-template-columns: repeat(2, 1fr);
+            .hero-bg-layer {
+                height: 760px;
+                min-height: 760px;
             }
 
-            .about,
-            .support,
-            .features,
-           .faq {
-    padding: 70px 24px 90px;
-}
-
-.faq-layout {
-    grid-template-columns: 1fr;
-}
-
-.faq-side {
-    position: relative;
-    top: 0;
-}
-
-.faq-tabs {
-    grid-template-columns: repeat(2, 1fr);
-}
-
-.faq-card summary {
-    grid-template-columns: 44px 1fr 34px;
-    padding: 20px;
-}
-
-.faq-icon {
-    width: 44px;
-    height: 44px;
-}
-
-.faq-answer {
-    padding: 0 20px 22px 82px;
-}
-
-            
-        }
-
-        @media (max-width: 620px) {
-            .page {
-                margin: 0;
+            .hero-bg-layer img {
                 width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center top;
             }
 
-            .game-cards {
-                grid-template-columns: 1fr;
+            .hero h1 {
+                font-size: clamp(34px, 6vw, 52px);
+                max-width: 640px;
             }
 
-            .navbar {
-                width: 94%;
-                flex-direction: column;
-                gap: 14px;
-                border-radius: 28px;
-                padding: 16px;
+            .hero p {
+                font-size: 16px;
+                max-width: 560px;
             }
 
-            .brand {
-                width: 100%;
-                justify-content: center;
-                height: 56px;
+            .hero-support-divider {
+                height: 70px;
+                margin-top: -70px;
             }
 
-            .brand img {
-                width: 40px;
+            .hero-support-divider::after {
+                height: 46px;
+            }
+
+            .hero-support-divider::before {
+                bottom: 34px;
                 height: 40px;
             }
 
-            .brand span {
-                font-size: 17px;
+            .support {
+                padding: 105px 24px 95px;
+                background-image: url("{{ asset('images/support-room-bg-mobile.webp') }}");
+                background-size: cover;
+                background-position: center top;
             }
 
-            .nav-left,
-            .nav-right {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .game-cards {
+                grid-template-columns: repeat(2, 1fr);
+                max-width: 680px;
+                gap: 18px;
+            }
+
+            .support-feature-divider {
+                height: 64px;
+            }
+
+            .support-feature-divider::before {
+                height: 56px;
+                border-radius: 0 0 30px 30px;
+            }
+
+            .features {
+                padding: 105px 24px 90px;
+                background-image: url("{{ asset('images/feature-underground-bg-mobile.webp') }}");
+                background-size: cover;
+                background-position: center top;
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .faq {
+                padding: 70px 24px 90px;
+            }
+
+            .faq-card summary {
+                grid-template-columns: 44px 1fr 34px;
+                padding: 20px;
+            }
+
+            .faq-icon {
+                width: 44px;
+                height: 44px;
+            }
+
+            .faq-answer {
+                padding: 0 20px 22px 80px;
+            }
+
+            .features-faq-divider {
+                height: 78px;
+            }
+
+            .faq {
+                padding: 92px 24px 96px;
+                background-image: url("{{ asset('images/faq-crystal-bg-mobile.webp') }}");
+                background-size: cover;
+                background-position: center top;
+            }
+        }
+
+
+        /* FIX AREA TABLET KECIL: mencegah gambar hilang/terpotong pada rentang 621px-900px */
+        @media (min-width: 621px) and (max-width: 900px) {
+            .hero-bg-layer {
+                height: 800px;
+                min-height: 800px;
+            }
+
+            .hero-bg-layer img {
+                object-position: center top;
+            }
+
+            .support,
+            .features,
+            .faq {
+                background-attachment: scroll;
+                background-size: cover;
+            }
+
+            .support {
+                background-position: center top;
+            }
+
+            .features {
+                background-position: center top;
+            }
+
+            .faq {
+                background-position: center top;
+            }
+        }
+
+        /* RESPONSIVE HP */
+        @media (max-width: 620px) {
+            .navbar {
+                width: 92%;
+                margin-top: 14px;
+                padding: 14px 18px;
+                border-radius: 24px;
+                top: 10px;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .hero {
+                min-height: 820px;
+                padding: 105px 22px 120px;
+            }
+
+            .hero-bg-layer {
+                height: 900px;
+                min-height: 900px;
+            }
+
+            .hero-bg-layer img {
                 width: 100%;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 14px;
+                height: 100%;
+                object-fit: cover;
+                object-position: center top;
             }
 
-            .nav-left a,
-            .nav-right a {
-                font-size: 13px;
+            .hero h1 {
+                font-size: clamp(32px, 10vw, 44px);
+                max-width: 360px;
+                margin-bottom: 18px;
+            }
+
+            .hero p {
+                font-size: 15px;
+                line-height: 1.75;
+                max-width: 340px;
             }
 
             .hero-actions {
                 flex-direction: column;
                 align-items: center;
+                margin-top: 32px;
             }
 
             .btn-primary,
@@ -932,338 +1393,618 @@
                 text-align: center;
             }
 
+            .hero-support-divider {
+                height: 62px;
+                margin-top: -62px;
+            }
+
+            .hero-support-divider::after {
+                height: 40px;
+                border-radius: 32px 32px 0 0;
+            }
+
+            .hero-support-divider::before {
+                bottom: 30px;
+                height: 34px;
+            }
+
+            .support {
+                padding: 92px 14px 85px;
+                background-image: url("{{ asset('images/support-room-bg-mobile.webp') }}");
+                background-size: cover;
+                background-position: center top;
+            }
+
+            .support h2 {
+                font-size: 30px;
+                max-width: 340px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .support>p {
+                font-size: 14px;
+                line-height: 1.75;
+                max-width: 340px;
+                margin-bottom: 34px;
+            }
+
+            .game-cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                max-width: 390px;
+                gap: 14px;
+                padding-bottom: 12px;
+            }
+
+            .game-card {
+                border-radius: 22px;
+                padding: 10px 10px 14px;
+            }
+
+            .game-card img {
+                aspect-ratio: 1 / 1;
+                height: auto;
+                border-radius: 18px;
+                margin-bottom: 12px;
+            }
+
+            .game-card h3 {
+                font-size: 15px;
+                line-height: 1.1;
+                margin-bottom: 6px;
+            }
+
+            .game-card p {
+                font-size: 11px;
+                line-height: 1.45;
+                min-height: auto;
+            }
+
+            .card {
+                box-shadow: 5px 6px 0 rgba(121, 80, 42, 0.16);
+            }
+
+            .features {
+                padding: 108px 14px 82px;
+                background-image: url("{{ asset('images/feature-underground-bg-mobile.webp') }}");
+                background-size: cover;
+                background-position: center 28px;
+            }
+
+            .features h2 {
+                font-size: 30px;
+                max-width: 340px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .features>p {
+                font-size: 14px;
+                line-height: 1.75;
+                max-width: 340px;
+                margin-bottom: 34px;
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px;
+                max-width: 390px;
+            }
+
+            .feature-item {
+                padding: 20px 14px 18px;
+                border-radius: 24px;
+            }
+
+            .feature-icon {
+                width: 42px;
+                height: 42px;
+                border-radius: 14px;
+                margin-bottom: 14px;
+                font-size: 17px;
+            }
+
+            .feature-item h3 {
+                font-size: 15px;
+                line-height: 1.15;
+            }
+
+            .feature-item p {
+                font-size: 11.5px;
+                line-height: 1.45;
+            }
+
+            .feature-num {
+                font-size: 48px;
+                top: 9px;
+                right: 12px;
+            }
+
+            .support-feature-divider {
+                height: 62px;
+            }
+
+            .support-feature-divider::before {
+                height: 54px;
+                border-radius: 0 0 26px 26px;
+            }
+
+            .faq-answer {
+                padding: 0 18px 22px 74px;
+                font-size: 13px;
+                line-height: 1.7;
+            }
+
+            .features-faq-divider {
+                height: 66px;
+            }
+
+            .features-faq-divider::after {
+                height: 42px;
+                bottom: -14px;
+            }
+
             .faq {
-    padding: 70px 24px 90px;
-}
+                padding: 82px 14px 88px;
+                background-image: url("{{ asset('images/faq-crystal-bg-mobile.webp') }}");
+                background-size: cover;
+                background-position: center top;
+            }
 
-.faq-layout {
-    grid-template-columns: 1fr;
-}
+            .faq h2 {
+                font-size: 30px;
+                max-width: 340px;
+                margin-left: auto;
+                margin-right: auto;
+            }
 
-.faq-side {
-    position: relative;
-    top: 0;
-}
+            .faq-header p {
+                font-size: 14px;
+                line-height: 1.75;
+                max-width: 340px;
+                margin-left: auto;
+                margin-right: auto;
+            }
 
-.faq-tabs {
-    grid-template-columns: repeat(2, 1fr);
-}
+            .faq-list {
+                max-width: 390px;
+                gap: 14px;
+            }
 
-.faq-card summary {
-    grid-template-columns: 44px 1fr 34px;
-    padding: 20px;
-}
+            .faq-card {
+                border-radius: 22px;
+                box-shadow:
+                    5px 7px 0 rgba(35, 17, 82, 0.32),
+                    0 14px 26px rgba(8, 6, 28, 0.26);
+            }
 
-.faq-icon {
-    width: 44px;
-    height: 44px;
-}
+            .faq-card summary {
+                grid-template-columns: 42px 1fr 32px;
+                gap: 12px;
+                padding: 18px 16px;
+                font-size: 13px;
+                line-height: 1.35;
+            }
 
-.faq-answer {
-    padding: 0 20px 22px 82px;
-}
+            .faq-icon {
+                width: 42px;
+                height: 42px;
+                border-radius: 14px;
+                font-size: 17px;
+            }
+
+            .faq-plus {
+                width: 32px;
+                height: 32px;
+                font-size: 21px;
+            }
+
+            .faq-question small {
+                font-size: 9px;
+            }
+
+
+            .footer {
+                padding: 32px 20px;
+                font-size: 12px;
+            }
+        }
+
+        /* HP KECIL */
+        @media (max-width: 430px) {
+            .hero {
+                min-height: 800px;
+                padding: 95px 18px 110px;
+            }
+
+            .hero-bg-layer {
+                height: 860px;
+                min-height: 860px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .hero p {
+                font-size: 14px;
+                max-width: 320px;
+            }
+
+            .badge {
+                font-size: 12px;
+                padding: 8px 16px;
+            }
+
+            .brand span {
+                font-size: 15px;
+            }
+
+            .support {
+                padding: 85px 12px 80px;
+            }
+
+            .game-cards {
+                max-width: 360px;
+                gap: 12px;
+            }
+
+            .game-card img {
+                height: auto;
+            }
+
+            .game-card h3 {
+                font-size: 14px;
+            }
+
+            .game-card p {
+                font-size: 10.5px;
+            }
+
+            .features {
+                padding: 104px 12px 76px;
+                background-position: center 26px;
+            }
+
+            .feature-grid {
+                max-width: 360px;
+                gap: 12px;
+            }
+
+            .feature-item {
+                padding: 18px 12px 16px;
+            }
+
+            .feature-item h3 {
+                font-size: 14px;
+            }
+
+            .feature-item p {
+                font-size: 10.5px;
+            }
+
+            .faq {
+                padding: 78px 12px 82px;
+                background-position: center top;
+            }
+
+            .faq-list {
+                max-width: 360px;
+            }
+
+            .faq-card summary {
+                padding: 16px 14px;
+                grid-template-columns: 40px 1fr 30px;
+            }
+
+            .faq-answer {
+                padding: 0 16px 20px 70px;
+                font-size: 12.5px;
+            }
+        }
+
+        /* SCROLL REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
     </style>
 </head>
+
 <body>
 
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="close-btn" id="closeMenu">✕</span>
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#fitur" onclick="closeMenu()">Fitur</a>
+        <a href="#faq" onclick="closeMenu()">FAQ</a>
+        <a href="{{ route('login') }}" onclick="closeMenu()">Login</a>
+        <a href="{{ route('register') }}" onclick="closeMenu()" style="background:var(--yellow); color:#333; padding:14px 36px; border-radius:999px; margin-top:8px;">Daftar</a>
+    </div>
+
     <main class="page">
+
+        <picture class="hero-bg-layer">
+            <source
+                media="(max-width: 900px)"
+                srcset="{{ asset('images/hero-bg-mobile.webp') }}">
+            <img
+                src="{{ asset('images/hero-bg-desktop.webp') }}"
+                alt="Background FocusPlay">
+        </picture>
 
         <nav class="navbar">
             <div class="nav-left">
                 <a href="#home">Home</a>
-                <a href="#tentang">Tentang</a>
                 <a href="#fitur">Fitur</a>
+                <a href="#faq">FAQ</a>
             </div>
 
             <a href="" class="brand">
-                <img src="{{ asset('images/logo.png') }}" alt="Logo FocusPlay">
+                <img src="{{ asset('images/logo.webp') }}" alt="Logo FocusPlay">
                 <span>FocusPlay</span>
             </a>
 
             <div class="nav-right">
-                <a href="#faq">FAQ</a>
                 <a href="{{ route('login') }}">Login</a>
                 <a class="btn-outline" href="{{ route('register') }}">Daftar</a>
             </div>
+
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
         </nav>
 
+        <!-- ─── HERO ─── -->
         <section class="hero" id="home">
-     
-
-            <img class="kid-left" src="{{ asset('images/karakter-1.png') }}">
-            <img class="kid-right" src="{{ asset('images/karakter-2.png') }}">
-
-            <div class="dashed-line"></div>
 
             <span class="badge">Media Latihan Atensi dan Motorik Halus</span>
 
-            <h1>
-                Bermain dengan <span>Fokus</span>, Belajar dengan <span>Nyaman</span>
+            <h1 class="reveal">
+                Bermain dengan <span>Fokus</span>,<br>Belajar dengan <span>Nyaman</span>
             </h1>
 
-            <p>
-                FocusPlay adalah website intervensi digital berbasis gamifikasi untuk membantu
+            <p class="reveal" style="transition-delay:0.1s">
+                FocusPlay adalah website intervensi digital berbasis game based learning untuk membantu
                 melatih atensi, motorik halus, dan kontrol impuls anak melalui permainan sederhana
                 yang adaptif dan ramah pengguna.
             </p>
 
-            <div class="hero-actions">
-                <a href="{{ route('register') }}" class="btn-primary">Mulai Sekarang</a>
-                <a href="#fitur" class="btn-link">Lihat Fitur</a>
+            <div class="hero-actions reveal" style="transition-delay:0.2s">
+                <a href="{{ route('register') }}" class="btn-primary">Mulai Sekarang →</a>
+
             </div>
 
-            <div class="wave">
-                <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
-                    <path d="M0,70 C160,130 320,10 480,70 C640,130 800,10 960,70 C1120,130 1280,10 1440,70 L1440,140 L0,140 Z"></path>
-                </svg>
-            </div>
+
         </section>
-
+        <div class="hero-support-divider"></div>
+        <!-- ─── SUPPORT / GAMES ─── -->
         <section class="support" id="fitur">
-        <span class="badge">Mini Game FocusPlay</span>
+            <span class="badge">Mini Game FocusPlay</span>
 
-        <h2>Permainan yang Tersedia di <br><span>FocusPlay</span></h2>
+            <h2 class="reveal">Permainan yang Tersedia di <br><span>FocusPlay</span></h2>
 
-        <p>
-            FocusPlay menyediakan beberapa permainan sederhana yang dirancang untuk membantu
-            melatih atensi, motorik halus, konsentrasi, dan kontrol impuls anak melalui aktivitas
-            bermain yang ringan dan adaptif.
-        </p>
-
-        <div class="cards game-cards">
-            <div class="card game-card">
-                <img src="{{ asset('images/games/game-tap-merah.png') }}" alt="Game Tap si Merah">
-                <h3>Tap si Merah</h3>
-                <p>
-                    Anak diminta memilih lingkaran merah dan menghindari warna pengecoh. Game ini
-                    membantu melatih fokus, atensi visual, dan kecepatan respons.
-                </p>
-            </div>
-
-            <div class="card game-card">
-                <img src="{{ asset('images/games/game-antar-rumah.png') }}" alt="Game Antar ke Rumah">
-                <h3>Antar ke Rumah</h3>
-                <p>
-                    Anak menyeret objek ke tempat yang sesuai. Game ini membantu melatih koordinasi
-                    mata dan tangan serta kemampuan mencocokkan warna atau bentuk.
-                </p>
-            </div>
-
-            <div class="card game-card">
-                <img src="{{ asset('images/games/game-pasang-kartu.png') }}" alt="Game Pasang Kartu">
-                <h3>Pasang Kartu</h3>
-                <p>
-                    Anak membuka kartu dan mencari pasangan gambar yang sama. Game ini membantu
-                    melatih daya ingat visual, konsentrasi, dan ketelitian.
-                </p>
-            </div>
-
-            <div class="card game-card">
-                <img src="{{ asset('images/games/game-urut-angka.png') }}" alt="Game Urutkan Angka">
-                <h3>Urutkan Angka</h3>
-                <p>
-                    Anak memilih angka sesuai urutan yang benar. Game ini membantu melatih logika
-                    sederhana, fokus bertahap, dan pengenalan urutan angka.
-                </p>
-            </div>
-
-            <div class="card game-card">
-                <img src="{{ asset('images/games/game-tangkap-warna.png') }}" alt="Game Tangkap Warna">
-                <h3>Tangkap Warna</h3>
-                <p>
-                    Anak memilih warna sesuai instruksi yang muncul. Game ini membantu melatih
-                    kemampuan mengikuti instruksi dan perhatian visual.
-                </p>
-
-            </div>
-        </div>
-    </section>
-
-    <section class="about" id="tentang">
-    <div class="about-img">
-        <img src="{{ asset('images/pendamping.png') }}" alt="Pendamping FocusPlay">
-    </div>
-
-    <div class="about-content">
-        <h2>Halo, Ini <span>FocusPlay</span></h2>
-
-        <div class="about-box">
-            <p>
-                FocusPlay adalah media interaktif berbasis permainan yang dirancang untuk
-                membantu melatih atensi, motorik halus, dan kontrol impuls anak. Melalui
-                permainan sederhana yang adaptif, orang tua atau pendamping dapat memantau
-                perkembangan anak berdasarkan durasi bermain, akurasi, skor, fase akhir,
-                dan riwayat sesi.
+            <p class="reveal">
+                FocusPlay menyediakan beberapa permainan sederhana yang dirancang untuk membantu
+                melatih atensi, motorik halus, konsentrasi, dan kontrol impuls anak.
             </p>
-        </div>
-    </div>
-</section>
+
+            <div class="cards game-cards">
+                <div class="card game-card reveal">
+                    <img src="{{ asset('images/games/game-tap-merah.png') }}" alt="Game Tap si Merah">
+                    <h3>Tap si Merah</h3>
+                    <p>Anak memilih lingkaran merah dan menghindari warna pengecoh. Melatih fokus, atensi visual, dan kecepatan respons.</p>
+                </div>
+                <div class="card game-card reveal" style="transition-delay:0.07s">
+                    <img src="{{ asset('images/games/game-antar-rumah.png') }}" alt="Game Antar ke Rumah">
+                    <h3>Antar ke Rumah</h3>
+                    <p>Anak menyeret objek ke tempat yang sesuai. Melatih koordinasi mata dan tangan serta kemampuan mencocokkan warna atau bentuk.</p>
+                </div>
+                <div class="card game-card reveal" style="transition-delay:0.14s">
+                    <img src="{{ asset('images/games/game-pasang-kartu.png') }}" alt="Game Pasang Kartu">
+                    <h3>Pasang Kartu</h3>
+                    <p>Anak membuka kartu dan mencari pasangan gambar yang sama. Melatih daya ingat visual, konsentrasi, dan ketelitian.</p>
+                </div>
+                <div class="card game-card reveal" style="transition-delay:0.21s">
+                    <img src="{{ asset('images/games/game-urut-angka.png') }}" alt="Game Urutkan Angka">
+                    <h3>Urutkan Angka</h3>
+                    <p>Anak memilih angka sesuai urutan yang benar. Melatih logika sederhana, fokus bertahap, dan pengenalan urutan angka.</p>
+                </div>
+                <div class="card game-card reveal" style="transition-delay:0.28s">
+                    <img src="{{ asset('images/games/game-tangkap-warna.png') }}" alt="Game Tangkap Warna">
+                    <h3>Tangkap Warna</h3>
+                    <p>Anak memilih warna sesuai instruksi yang muncul. Melatih kemampuan mengikuti instruksi dan perhatian visual.</p>
+                </div>
+            </div>
+
+
+        </section>
+        <div class="support-feature-divider"></div>
+        <!-- ─── FEATURES ─── -->
         <section class="features">
-            <h2>Fitur Utama <span>FocusPlay</span></h2>
-            <p>
+
+            <span class="badge">Kenapa FocusPlay?</span>
+            <h2 class="reveal">Fitur Utama <span>FocusPlay</span></h2>
+            <p class="reveal">
                 Fitur dibuat sederhana agar mudah digunakan oleh pendamping dan tidak membebani
                 anak dengan tampilan yang terlalu rumit.
             </p>
 
             <div class="feature-grid">
-                <div class="feature-item">
-                    <div class="icon">1</div>
+                <div class="feature-item reveal">
+                    <div class="feature-num">1</div>
+                    <div class="feature-icon">👤</div>
                     <h3>Profil Anak</h3>
-                    <p>Orang tua dapat menambahkan dan memilih profil anak sebelum memulai permainan.</p>
+                    <p>Orang tua dapat menambahkan dan memilih profil anak sebelum memulai permainan, sehingga data tersimpan terpisah.</p>
                 </div>
-
-                <div class="feature-item">
-                    <div class="icon">2</div>
+                <div class="feature-item reveal" style="transition-delay:0.08s">
+                    <div class="feature-num">2</div>
+                    <div class="feature-icon">🎮</div>
                     <h3>Mini Game Adaptif</h3>
-                    <p>Game dapat naik fase jika anak benar berturut-turut dan turun jika sering salah.</p>
+                    <p>Game naik fase jika anak benar berturut-turut dan turun jika sering salah — menyesuaikan kemampuan anak secara otomatis.</p>
                 </div>
-
-                <div class="feature-item">
-                    <div class="icon">3</div>
+                <div class="feature-item reveal" style="transition-delay:0.16s">
+                    <div class="feature-num">3</div>
+                    <div class="feature-icon">📋</div>
                     <h3>Riwayat Sesi</h3>
-                    <p>Setiap hasil bermain tersimpan, termasuk durasi, skor, akurasi, dan fase akhir.</p>
+                    <p>Setiap hasil bermain tersimpan otomatis, termasuk durasi, skor, akurasi, dan fase akhir yang dicapai anak.</p>
                 </div>
-
-                <div class="feature-item">
-                    <div class="icon">4</div>
+                <div class="feature-item reveal" style="transition-delay:0.24s">
+                    <div class="feature-num">4</div>
+                    <div class="feature-icon">🧠</div>
                     <h3>Catatan AI</h3>
-                    <p>AI memberikan apresiasi dan saran sederhana berdasarkan hasil permainan anak.</p>
+                    <p>AI memberikan apresiasi dan saran sederhana berdasarkan hasil permainan sebagai panduan pendampingan orang tua.</p>
                 </div>
             </div>
         </section>
 
-       <section class="faq" id="faq">
-    <div class="faq-header">
-        <span class="faq-label">Pusat Bantuan FocusPlay</span>
-        <h2>Pertanyaan yang <span>Sering Ditanyakan</span></h2>
-        <p>
-            Temukan penjelasan singkat tentang cara kerja FocusPlay, permainan adaptif,
-            dashboard orang tua, dan batasan penggunaan sistem.
-        </p>
-    </div>
+        <div class="features-faq-divider"></div>
 
-    <div class="faq-layout">
-        <aside class="faq-side">
-            <h3>Butuh panduan cepat?</h3>
-            <p>
-                FocusPlay dibuat agar anak dapat belajar melalui permainan, sementara orang tua
-                dapat memantau hasil sesi secara sederhana.
-            </p>
-
-            <div class="faq-tabs">
-                <a href="#faq" class="faq-tab active">
-                    <span>1</span>
-                    Umum
-                </a>
-                <a href="#faq" class="faq-tab">
-                    <span>2</span>
-                    Game
-                </a>
-                <a href="#faq" class="faq-tab">
-                    <span>3</span>
-                    Dashboard
-                </a>
-                <a href="#faq" class="faq-tab">
-                    <span>4</span>
-                    Keamanan
-                </a>
+        <!-- ─── FAQ ─── -->
+        <section class="faq" id="faq">
+            <div class="faq-header">
+                <span class="badge">Pusat Bantuan FocusPlay</span>
+                <h2 class="reveal">Pertanyaan yang <span>Sering Ditanyakan</span></h2>
+                <p class="reveal">
+                    Temukan penjelasan singkat tentang cara kerja FocusPlay, permainan adaptif,
+                    dashboard orang tua, dan batasan penggunaan sistem.
+                </p>
             </div>
-        </aside>
 
-        <div class="faq-list">
-            <details class="faq-card" open>
-                <summary>
-                    <span class="faq-icon">?</span>
-                    <span class="faq-question">
-                        <small>Umum</small>
-                        Apa itu FocusPlay?
-                    </span>
-                    <span class="faq-plus">+</span>
-                </summary>
-                <div class="faq-answer">
-                    FocusPlay adalah <strong>media interaktif berbasis game</strong> untuk membantu
-                    latihan atensi, motorik halus, dan kontrol impuls anak melalui permainan yang
-                    sederhana, menyenangkan, dan adaptif.
-                </div>
-            </details>
+            <div class="faq-list">
+                <details class="faq-card reveal" open>
+                    <summary>
+                        <span class="faq-icon">❓</span>
+                        <span class="faq-question">
+                            <small>Umum</small>
+                            Apa itu FocusPlay?
+                        </span>
+                        <span class="faq-plus">+</span>
+                    </summary>
+                    <div class="faq-answer">
+                        FocusPlay adalah <strong>media interaktif berbasis game</strong> untuk membantu
+                        latihan atensi, motorik halus, dan kontrol impuls anak melalui permainan yang
+                        sederhana, menyenangkan, dan adaptif.
+                    </div>
+                </details>
 
-            <details class="faq-card">
-                <summary>
-                    <span class="faq-icon">🎮</span>
-                    <span class="faq-question">
-                        <small>Game Adaptif</small>
-                        Bagaimana cara kerja fase permainan?
-                    </span>
-                    <span class="faq-plus">+</span>
-                </summary>
-                <div class="faq-answer">
-                    Permainan dimulai dari fase awal yang mudah. Jika anak menjawab benar beberapa
-                    kali berturut-turut, fase dapat naik. Jika anak salah beberapa kali berturut-turut,
-                    fase dapat turun agar permainan tetap nyaman.
-                </div>
-            </details>
+                <details class="faq-card reveal" style="transition-delay:0.06s">
+                    <summary>
+                        <span class="faq-icon">🎮</span>
+                        <span class="faq-question">
+                            <small>Game Adaptif</small>
+                            Bagaimana cara kerja fase permainan?
+                        </span>
+                        <span class="faq-plus">+</span>
+                    </summary>
+                    <div class="faq-answer">
+                        Permainan dimulai dari fase awal yang mudah. Jika anak menjawab benar beberapa kali
+                        berturut-turut, fase naik. Jika anak salah beberapa kali berturut-turut, fase turun
+                        agar permainan tetap nyaman.
+                    </div>
+                </details>
 
-            <details class="faq-card">
-                <summary>
-                    <span class="faq-icon">📊</span>
-                    <span class="faq-question">
-                        <small>Dashboard Orang Tua</small>
-                        Data apa saja yang dapat dilihat orang tua?
-                    </span>
-                    <span class="faq-plus">+</span>
-                </summary>
-                <div class="faq-answer">
-                    Orang tua dapat melihat durasi bermain, skor, akurasi, fase akhir, response time,
-                    riwayat sesi, serta catatan AI sederhana sebagai bahan pendampingan.
-                </div>
-            </details>
+                <details class="faq-card reveal" style="transition-delay:0.12s">
+                    <summary>
+                        <span class="faq-icon">📊</span>
+                        <span class="faq-question">
+                            <small>Dashboard Orang Tua</small>
+                            Data apa saja yang dapat dilihat orang tua?
+                        </span>
+                        <span class="faq-plus">+</span>
+                    </summary>
+                    <div class="faq-answer">
+                        Orang tua dapat melihat durasi bermain, skor, akurasi, fase akhir, response time,
+                        riwayat sesi, serta catatan AI sederhana sebagai bahan pendampingan.
+                    </div>
+                </details>
 
-            <details class="faq-card">
-                <summary>
-                    <span class="faq-icon">🧠</span>
-                    <span class="faq-question">
-                        <small>Batasan Sistem</small>
-                        Apakah FocusPlay mendiagnosis ADHD?
-                    </span>
-                    <span class="faq-plus">+</span>
-                </summary>
-                <div class="faq-answer">
-                    Tidak. FocusPlay <strong>bukan alat diagnosis</strong>. Sistem ini hanya membantu
-                    menampilkan hasil permainan dan catatan pendampingan. Diagnosis tetap harus dilakukan
-                    oleh tenaga profesional yang berwenang.
-                </div>
-            </details>
+                <details class="faq-card reveal" style="transition-delay:0.18s">
+                    <summary>
+                        <span class="faq-icon">🧠</span>
+                        <span class="faq-question">
+                            <small>Batasan Sistem</small>
+                            Apakah FocusPlay mendiagnosis ADHD?
+                        </span>
+                        <span class="faq-plus">+</span>
+                    </summary>
+                    <div class="faq-answer">
+                        Tidak. FocusPlay <strong>bukan alat diagnosis</strong>. Sistem ini hanya membantu
+                        menampilkan hasil permainan dan catatan pendampingan. Diagnosis tetap harus dilakukan
+                        oleh tenaga profesional yang berwenang.
+                    </div>
+                </details>
 
-            <details class="faq-card">
-                <summary>
-                    <span class="faq-icon">👨‍👩‍👧</span>
-                    <span class="faq-question">
-                        <small>Pendampingan</small>
-                        Bagaimana orang tua memakai hasil permainan?
-                    </span>
-                    <span class="faq-plus">+</span>
-                </summary>
-                <div class="faq-answer">
-                    Hasil permainan dapat digunakan untuk melihat pola sederhana, seperti apakah anak
-                    lebih stabil dengan durasi pendek, apakah akurasi meningkat, atau apakah anak perlu
-                    jeda sebelum sesi berikutnya.
-                </div>
-            </details>
-
-            <div class="faq-note">
-                <strong>Catatan penting</strong>
-                FocusPlay digunakan sebagai media latihan dan pemantauan ringan. Gunakan hasil permainan
-                sebagai bahan observasi, bukan sebagai kesimpulan medis.
+                <details class="faq-card reveal" style="transition-delay:0.24s">
+                    <summary>
+                        <span class="faq-icon">👨‍👩‍👧</span>
+                        <span class="faq-question">
+                            <small>Pendampingan</small>
+                            Bagaimana orang tua memakai hasil permainan?
+                        </span>
+                        <span class="faq-plus">+</span>
+                    </summary>
+                    <div class="faq-answer">
+                        Orang tua dapat memakai hasil permainan sebagai gambaran perkembangan latihan,
+                        lalu mendampingi anak dengan aktivitas yang singkat, konsisten, dan tetap menyenangkan.
+                    </div>
+                </details>
             </div>
-        </div>
-    </div>
-</section>
+        </section>
+
         <footer class="footer">
             <p>© {{ date('Y') }} FocusPlay — Media latihan atensi dan motorik halus anak.</p>
         </footer>
 
     </main>
 
+    <script>
+        // Hamburger menu
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMenuBtn = document.getElementById('closeMenu');
+
+        if (hamburger && mobileMenu) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('open');
+                mobileMenu.classList.toggle('open');
+                document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+            });
+        }
+
+        if (closeMenuBtn) {
+            closeMenuBtn.addEventListener('click', closeMenu);
+        }
+
+        function closeMenu() {
+            if (hamburger) hamburger.classList.remove('open');
+            if (mobileMenu) mobileMenu.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // Scroll reveal
+        const revealEls = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    observer.unobserve(e.target);
+                }
+            });
+        }, {
+            threshold: 0.12
+        });
+
+        revealEls.forEach(el => observer.observe(el));
+    </script>
+
 </body>
+
 </html>

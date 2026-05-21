@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <title>Daftar - FocusPlay</title>
@@ -89,14 +90,14 @@
         }
 
         .auth-hero p {
-            color: rgba(255,255,255,.78);
+            color: rgba(255, 255, 255, .78);
             line-height: 1.8;
             margin-top: 18px;
             max-width: 390px;
         }
 
         .hero-note {
-            background: rgba(255,255,255,.08);
+            background: rgba(255, 255, 255, .08);
             padding: 18px;
             border-radius: 22px;
             font-size: 14px;
@@ -246,7 +247,7 @@
             padding: 16px 18px;
             border-radius: 20px;
             background: var(--white);
-            box-shadow: 0 16px 40px rgba(63,70,65,.18);
+            box-shadow: 0 16px 40px rgba(63, 70, 65, .18);
             display: flex;
             gap: 12px;
             align-items: flex-start;
@@ -335,202 +336,206 @@
         }
     </style>
 </head>
+
 <body>
 
-<div class="toast" id="toast">
-    <div class="toast-icon" id="toastIcon">!</div>
-    <div>
-        <div class="toast-title" id="toastTitle">Pesan</div>
-        <div class="toast-message" id="toastMessage">Isi pesan</div>
-    </div>
-</div>
-
-<div class="auth-wrapper">
-    <section class="auth-hero">
+    <div class="toast" id="toast">
+        <div class="toast-icon" id="toastIcon">!</div>
         <div>
-            <div class="brand">
-                <img src="{{ asset('images/logo.png') }}" alt="Logo FocusPlay">
-                <span>FocusPlay</span>
+            <div class="toast-title" id="toastTitle">Pesan</div>
+            <div class="toast-message" id="toastMessage">Isi pesan</div>
+        </div>
+    </div>
+
+    <div class="auth-wrapper">
+        <section class="auth-hero">
+            <div>
+                <div class="brand">
+                    <img src="{{ asset('images/logo.png') }}" alt="Logo FocusPlay">
+                    <span>FocusPlay</span>
+                </div>
+
+                <h1>Buat akun untuk mulai <span>mendampingi anak</span>.</h1>
+
+                <p>
+                    Daftarkan akun pendamping, tambahkan profil anak, lalu mulai sesi permainan
+                    adaptif yang ringan dan nyaman.
+                </p>
             </div>
 
-            <h1>Buat akun untuk mulai <span>mendampingi anak</span>.</h1>
+            <div class="hero-note">
+                Setelah daftar, kamu bisa masuk ke dashboard untuk mengelola profil anak dan melihat riwayat sesi bermain.
+            </div>
+        </section>
 
-            <p>
-                Daftarkan akun pendamping, tambahkan profil anak, lalu mulai sesi permainan
-                adaptif yang ringan dan nyaman.
+        <section class="auth-card">
+            <span class="badge">Akun Baru</span>
+
+            <h2>Daftar Akun</h2>
+
+            <p class="subtitle">
+                Buat akun menggunakan Google atau email aktif.
             </p>
-        </div>
 
-        <div class="hero-note">
-            Setelah daftar, kamu bisa masuk ke dashboard untuk mengelola profil anak dan melihat riwayat sesi bermain.
-        </div>
-    </section>
+            <button id="googleRegister" class="btn btn-google">
+                Daftar dengan Google
+            </button>
 
-    <section class="auth-card">
-        <span class="badge">Akun Baru</span>
+            <div class="divider">atau daftar dengan email</div>
 
-        <h2>Daftar Akun</h2>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Masukkan email">
+            </div>
 
-        <p class="subtitle">
-            Buat akun menggunakan Google atau email aktif.
-        </p>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Minimal 6 karakter">
+            </div>
 
-        <button id="googleRegister" class="btn btn-google">
-            Daftar dengan Google
-        </button>
+            <p class="password-note">
+                Gunakan password minimal 6 karakter agar akun dapat dibuat.
+            </p>
 
-        <div class="divider">atau daftar dengan email</div>
+            <button id="emailRegister" class="btn btn-primary">
+                Daftar
+            </button>
 
-        <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" placeholder="Masukkan email">
-        </div>
+            <p class="login-text">
+                Sudah punya akun?
+                <a href="{{ route('login') }}">Login di sini</a>
+            </p>
+        </section>
+    </div>
 
-        <div class="form-group">
-            <label for="password">Password</label>
-            <input type="password" id="password" placeholder="Minimal 6 karakter">
-        </div>
+    <script type="module">
+        import {
+            initializeApp
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getAuth,
+            GoogleAuthProvider,
+            signInWithPopup,
+            createUserWithEmailAndPassword
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-        <p class="password-note">
-            Gunakan password minimal 6 karakter agar akun dapat dibuat.
-        </p>
-
-        <button id="emailRegister" class="btn btn-primary">
-            Daftar
-        </button>
-
-        <p class="login-text">
-            Sudah punya akun?
-            <a href="{{ route('login') }}">Login di sini</a>
-        </p>
-    </section>
-</div>
-
-<script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-        getAuth,
-        GoogleAuthProvider,
-        signInWithPopup,
-        createUserWithEmailAndPassword
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-    const firebaseConfig = {
-        apiKey: "AIzaSyCq_090cRj2jM2e8lTSY-yhh28BkCzfCCQ",
-        authDomain: "focusplay-20eb1.firebaseapp.com",
-        projectId: "focusplay-20eb1",
-        storageBucket: "focusplay-20eb1.firebasestorage.app",
-        messagingSenderId: "931044958006",
-        appId: "1:931044958006:web:863a84a4319634a2b65d97"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const provider = new GoogleAuthProvider();
-
-    const googleBtn = document.getElementById('googleRegister');
-    const emailBtn = document.getElementById('emailRegister');
-
-    function showToast(type, title, message) {
-        const toast = document.getElementById('toast');
-        const toastIcon = document.getElementById('toastIcon');
-        const toastTitle = document.getElementById('toastTitle');
-        const toastMessage = document.getElementById('toastMessage');
-
-        toast.className = `toast ${type} show`;
-        toastIcon.innerText = type === 'success' ? '✓' : '!';
-        toastTitle.innerText = title;
-        toastMessage.innerText = message;
-
-        setTimeout(() => {
-            toast.classList.remove('show');
-        }, 3500);
-    }
-
-    function setLoading(button, isLoading, defaultText) {
-        button.disabled = isLoading;
-        button.innerText = isLoading ? 'Memproses...' : defaultText;
-    }
-
-    function firebaseErrorMessage(errorCode) {
-        const messages = {
-            'auth/email-already-in-use': 'Email ini sudah terdaftar. Silakan login.',
-            'auth/invalid-email': 'Format email tidak valid.',
-            'auth/weak-password': 'Password terlalu lemah. Gunakan minimal 6 karakter.',
-            'auth/popup-closed-by-user': 'Pendaftaran Google dibatalkan.',
-            'auth/network-request-failed': 'Koneksi internet bermasalah.',
-            'auth/too-many-requests': 'Terlalu banyak percobaan. Coba lagi nanti.'
+        const firebaseConfig = {
+            apiKey: "AIzaSyCq_090cRj2jM2e8lTSY-yhh28BkCzfCCQ",
+            authDomain: "focusplay-20eb1.firebaseapp.com",
+            projectId: "focusplay-20eb1",
+            storageBucket: "focusplay-20eb1.firebasestorage.app",
+            messagingSenderId: "931044958006",
+            appId: "1:931044958006:web:863a84a4319634a2b65d97"
         };
 
-        return messages[errorCode] || 'Terjadi kesalahan saat daftar. Coba lagi.';
-    }
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const provider = new GoogleAuthProvider();
 
-    async function sendTokenToLaravel(user) {
-        const idToken = await user.getIdToken();
+        const googleBtn = document.getElementById('googleRegister');
+        const emailBtn = document.getElementById('emailRegister');
 
-        const response = await fetch("{{ route('firebase.login') }}", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content
-            },
-            body: JSON.stringify({
-                idToken: idToken
-            })
-        });
+        function showToast(type, title, message) {
+            const toast = document.getElementById('toast');
+            const toastIcon = document.getElementById('toastIcon');
+            const toastTitle = document.getElementById('toastTitle');
+            const toastMessage = document.getElementById('toastMessage');
 
-        const data = await response.json();
-
-        if (data.success) {
-            showToast('success', 'Pendaftaran berhasil', 'Akun berhasil dibuat. Kamu akan diarahkan ke dashboard.');
+            toast.className = `toast ${type} show`;
+            toastIcon.innerText = type === 'success' ? '✓' : '!';
+            toastTitle.innerText = title;
+            toastMessage.innerText = message;
 
             setTimeout(() => {
-                window.location.href = data.redirect;
-            }, 1000);
-        } else {
-            showToast('error', 'Pendaftaran gagal', data.message || 'Akun belum bisa diproses.');
-        }
-    }
-
-    googleBtn.addEventListener('click', async function () {
-        try {
-            setLoading(googleBtn, true, 'Daftar dengan Google');
-
-            const result = await signInWithPopup(auth, provider);
-            await sendTokenToLaravel(result.user);
-        } catch (error) {
-            showToast('error', 'Daftar Google gagal', firebaseErrorMessage(error.code));
-        } finally {
-            setLoading(googleBtn, false, 'Daftar dengan Google');
-        }
-    });
-
-    emailBtn.addEventListener('click', async function () {
-        const email = document.getElementById('email').value.trim();
-        const password = document.getElementById('password').value.trim();
-
-        if (!email || !password) {
-            showToast('error', 'Data belum lengkap', 'Email dan password wajib diisi.');
-            return;
+                toast.classList.remove('show');
+            }, 3500);
         }
 
-        if (password.length < 6) {
-            showToast('error', 'Password terlalu pendek', 'Gunakan password minimal 6 karakter.');
-            return;
+        function setLoading(button, isLoading, defaultText) {
+            button.disabled = isLoading;
+            button.innerText = isLoading ? 'Memproses...' : defaultText;
         }
 
-        try {
-            setLoading(emailBtn, true, 'Daftar');
+        function firebaseErrorMessage(errorCode) {
+            const messages = {
+                'auth/email-already-in-use': 'Email ini sudah terdaftar. Silakan login.',
+                'auth/invalid-email': 'Format email tidak valid.',
+                'auth/weak-password': 'Password terlalu lemah. Gunakan minimal 6 karakter.',
+                'auth/popup-closed-by-user': 'Pendaftaran Google dibatalkan.',
+                'auth/network-request-failed': 'Koneksi internet bermasalah.',
+                'auth/too-many-requests': 'Terlalu banyak percobaan. Coba lagi nanti.'
+            };
 
-            const result = await createUserWithEmailAndPassword(auth, email, password);
-            await sendTokenToLaravel(result.user);
-        } catch (error) {
-            showToast('error', 'Pendaftaran gagal', firebaseErrorMessage(error.code));
-        } finally {
-            setLoading(emailBtn, false, 'Daftar');
+            return messages[errorCode] || 'Terjadi kesalahan saat daftar. Coba lagi.';
         }
-    });
-</script>
+
+        async function sendTokenToLaravel(user) {
+            const idToken = await user.getIdToken();
+
+            const response = await fetch("{{ route('firebase.login') }}", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content
+                },
+                body: JSON.stringify({
+                    idToken: idToken
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                showToast('success', 'Pendaftaran berhasil', 'Akun berhasil dibuat. Kamu akan diarahkan ke dashboard.');
+
+                setTimeout(() => {
+                    window.location.href = data.redirect;
+                }, 1000);
+            } else {
+                showToast('error', 'Pendaftaran gagal', data.message || 'Akun belum bisa diproses.');
+            }
+        }
+
+        googleBtn.addEventListener('click', async function() {
+            try {
+                setLoading(googleBtn, true, 'Daftar dengan Google');
+
+                const result = await signInWithPopup(auth, provider);
+                await sendTokenToLaravel(result.user);
+            } catch (error) {
+                showToast('error', 'Daftar Google gagal', firebaseErrorMessage(error.code));
+            } finally {
+                setLoading(googleBtn, false, 'Daftar dengan Google');
+            }
+        });
+
+        emailBtn.addEventListener('click', async function() {
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            if (!email || !password) {
+                showToast('error', 'Data belum lengkap', 'Email dan password wajib diisi.');
+                return;
+            }
+
+            if (password.length < 6) {
+                showToast('error', 'Password terlalu pendek', 'Gunakan password minimal 6 karakter.');
+                return;
+            }
+
+            try {
+                setLoading(emailBtn, true, 'Daftar');
+
+                const result = await createUserWithEmailAndPassword(auth, email, password);
+                await sendTokenToLaravel(result.user);
+            } catch (error) {
+                showToast('error', 'Pendaftaran gagal', firebaseErrorMessage(error.code));
+            } finally {
+                setLoading(emailBtn, false, 'Daftar');
+            }
+        });
+    </script>
 
 </body>
+
 </html>
