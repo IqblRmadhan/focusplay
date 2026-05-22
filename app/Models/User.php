@@ -17,7 +17,6 @@ class User extends Authenticatable
     'firebase_uid',
     'provider',
     'role',
-    'parent_pin',
 ];
 
     protected $hidden = [

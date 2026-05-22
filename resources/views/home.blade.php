@@ -276,48 +276,80 @@
         }
 
         .mobile-menu {
-            display: none;
+            display: block;
             position: fixed;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(21, 144, 111, 0.97), rgba(33, 87, 216, 0.97));
+            top: 92px;
+            right: max(24px, calc((100vw - 1180px) / 2));
+            width: 260px;
+            padding: 18px;
+            background: rgba(255, 248, 235, 0.96);
             backdrop-filter: blur(16px);
-            z-index: 999;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 28px;
+            -webkit-backdrop-filter: blur(16px);
+            z-index: 9999;
+            border-radius: 26px;
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 18px 40px rgba(37, 49, 60, 0.22);
             opacity: 0;
-            transition: opacity 0.3s ease;
+            visibility: hidden;
+            transform: translateY(-12px) scale(0.96);
+            transform-origin: top right;
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
         }
 
         .mobile-menu.open {
-            display: flex;
             opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
         }
 
         .mobile-menu a {
-            color: white;
-            font-size: 24px;
+            color: var(--dark);
+            font-size: 16px;
             font-weight: 900;
-            font-family: 'Baloo 2', cursive;
+            font-family: 'Nunito', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 13px 14px;
+            border-radius: 18px;
             transition: 0.2s ease;
-            letter-spacing: -0.3px;
         }
 
         .mobile-menu a:hover {
-            color: var(--yellow);
-            transform: scale(1.05);
+            color: var(--accent-blue);
+            background: rgba(33, 87, 216, 0.08);
+            transform: translateX(4px);
+        }
+
+        .mobile-menu a.btn-mobile-daftar {
+            justify-content: center;
+            margin-top: 10px;
+            background: linear-gradient(135deg, var(--yellow) 0%, var(--peach) 100%);
+            color: var(--dark);
+            box-shadow: 0 8px 18px rgba(255, 150, 88, 0.20);
+        }
+
+        .mobile-menu a.btn-mobile-daftar:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, var(--yellow) 0%, var(--peach) 100%);
+            color: var(--dark);
         }
 
         .mobile-menu .close-btn {
+            display: none;
+        }
+
+        .mobile-menu::before {
+            content: "";
             position: absolute;
-            top: 28px;
-            right: 28px;
-            color: white;
-            font-size: 32px;
-            font-weight: 300;
-            cursor: pointer;
-            line-height: 1;
+            top: -10px;
+            right: 24px;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 248, 235, 0.96);
+            transform: rotate(45deg);
+            border-left: 2px solid rgba(255, 255, 255, 0.85);
+            border-top: 2px solid rgba(255, 255, 255, 0.85);
         }
 
         /* HERO */
@@ -968,14 +1000,14 @@
 
         .faq-card {
             background:
-                radial-gradient(circle at 8% 0%, rgba(129, 223, 255, 0.34), transparent 28%),
-                linear-gradient(135deg, rgba(50, 54, 145, 0.92) 0%, rgba(96, 54, 166, 0.92) 52%, rgba(35, 157, 198, 0.88) 100%);
+                radial-gradient(circle at 8% 0%, rgba(255, 224, 176, 0.20), transparent 30%),
+                linear-gradient(135deg, rgba(92, 52, 26, 0.96) 0%, rgba(126, 74, 38, 0.95) 55%, rgba(82, 43, 22, 0.96) 100%);
             border-radius: 26px;
-            border: 2px solid rgba(204, 229, 255, 0.44);
+            border: 2px solid rgba(130, 217, 255, 0.72);
             box-shadow:
-                8px 10px 0 rgba(35, 17, 82, 0.36),
-                0 18px 34px rgba(8, 6, 28, 0.28),
-                inset 0 1px 0 rgba(255, 255, 255, 0.32);
+                8px 10px 0 rgba(45, 22, 10, 0.34),
+                0 18px 34px rgba(8, 6, 28, 0.24),
+                inset 0 1px 0 rgba(255, 255, 255, 0.28);
             overflow: hidden;
             transition: 0.25s ease;
             backdrop-filter: blur(8px);
@@ -983,21 +1015,28 @@
         }
 
         .faq-card:nth-child(2) {
+            border-color: rgba(153, 117, 255, 0.76);
             background:
-                radial-gradient(circle at 8% 0%, rgba(160, 119, 255, 0.38), transparent 28%),
-                linear-gradient(135deg, rgba(58, 52, 155, 0.92) 0%, rgba(116, 62, 183, 0.92) 54%, rgba(31, 143, 204, 0.88) 100%);
+                radial-gradient(circle at 8% 0%, rgba(255, 224, 176, 0.18), transparent 30%),
+                linear-gradient(135deg, rgba(82, 47, 25, 0.96) 0%, rgba(118, 70, 39, 0.95) 55%, rgba(72, 39, 22, 0.96) 100%);
         }
 
         .faq-card:nth-child(3) {
+            border-color: rgba(100, 226, 255, 0.76);
             background:
-                radial-gradient(circle at 8% 0%, rgba(100, 226, 255, 0.38), transparent 28%),
-                linear-gradient(135deg, rgba(30, 94, 168, 0.92) 0%, rgba(81, 67, 182, 0.92) 55%, rgba(118, 59, 183, 0.88) 100%);
+                radial-gradient(circle at 8% 0%, rgba(255, 224, 176, 0.18), transparent 30%),
+                linear-gradient(135deg, rgba(96, 55, 27, 0.96) 0%, rgba(135, 82, 42, 0.95) 55%, rgba(77, 40, 20, 0.96) 100%);
         }
 
         .faq-card:nth-child(4) {
+            border-color: rgba(202, 120, 255, 0.76);
             background:
-                radial-gradient(circle at 8% 0%, rgba(202, 120, 255, 0.38), transparent 28%),
-                linear-gradient(135deg, rgba(73, 46, 151, 0.92) 0%, rgba(126, 57, 176, 0.92) 55%, rgba(28, 140, 198, 0.88) 100%);
+                radial-gradient(circle at 8% 0%, rgba(255, 224, 176, 0.18), transparent 30%),
+                linear-gradient(135deg, rgba(88, 50, 26, 0.96) 0%, rgba(122, 72, 38, 0.95) 55%, rgba(69, 37, 21, 0.96) 100%);
+        }
+
+        .faq-card:nth-child(5) {
+            border-color: rgba(130, 217, 255, 0.76);
         }
 
         .faq-card:hover {
@@ -1032,7 +1071,7 @@
             display: grid;
             place-items: center;
             background: rgba(242, 248, 255, 0.94);
-            color: #5c3cff;
+            color: #7a4c22;
             font-size: 20px;
             box-shadow:
                 0 8px 18px rgba(11, 8, 40, 0.26),
@@ -1045,7 +1084,7 @@
 
         .faq-question small {
             display: block;
-            color: #aeeeff;
+            color: #ffd8a8;
             font-size: 11px;
             font-weight: 900;
             margin-bottom: 5px;
@@ -1060,7 +1099,7 @@
             display: grid;
             place-items: center;
             background: rgba(235, 245, 255, 0.94);
-            color: #5c3cff;
+            color: #7a4c22;
             font-size: 24px;
             font-weight: 900;
             transition: 0.25s ease;
@@ -1069,8 +1108,8 @@
 
         .faq-card[open] .faq-plus {
             transform: rotate(45deg);
-            background: #82d9ff;
-            color: #22104e;
+            background: #ffd8a8;
+            color: #4b260f;
         }
 
         .faq-answer {
@@ -1196,6 +1235,12 @@
 
             .hamburger {
                 display: flex;
+            }
+
+            .mobile-menu {
+                top: 88px;
+                right: 5%;
+                width: min(280px, 90vw);
             }
 
             .hero {
@@ -1349,6 +1394,14 @@
                 flex-direction: row;
                 align-items: center;
                 justify-content: space-between;
+            }
+
+
+            .mobile-menu {
+                top: 78px;
+                right: 4%;
+                width: min(270px, 92vw);
+                border-radius: 22px;
             }
 
             .hero {
@@ -1726,7 +1779,7 @@
         <a href="#fitur" onclick="closeMenu()">Fitur</a>
         <a href="#faq" onclick="closeMenu()">FAQ</a>
         <a href="{{ route('login') }}" onclick="closeMenu()">Login</a>
-        <a href="{{ route('register') }}" onclick="closeMenu()" style="background:var(--yellow); color:#333; padding:14px 36px; border-radius:999px; margin-top:8px;">Daftar</a>
+        <a href="{{ route('register') }}" class="btn-mobile-daftar" onclick="closeMenu()">Daftar</a>
     </div>
 
     <main class="page">
@@ -1975,7 +2028,7 @@
             hamburger.addEventListener('click', () => {
                 hamburger.classList.toggle('open');
                 mobileMenu.classList.toggle('open');
-                document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+                document.body.style.overflow = '';
             });
         }
 
@@ -1988,6 +2041,20 @@
             if (mobileMenu) mobileMenu.classList.remove('open');
             document.body.style.overflow = '';
         }
+
+        document.addEventListener('click', (event) => {
+            if (!mobileMenu || !hamburger) return;
+            const klikDiMenu = mobileMenu.contains(event.target);
+            const klikHamburger = hamburger.contains(event.target);
+
+            if (!klikDiMenu && !klikHamburger && mobileMenu.classList.contains('open')) {
+                closeMenu();
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') closeMenu();
+        });
 
         // Scroll reveal
         const revealEls = document.querySelectorAll('.reveal');

@@ -68,7 +68,6 @@ class AuthController extends Controller
     {
          Auth::logout();
 
-    $request->session()->forget('parent_pin_verified');
     $request->session()->invalidate();
     $request->session()->regenerateToken();
 
