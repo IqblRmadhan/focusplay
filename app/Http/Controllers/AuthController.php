@@ -21,6 +21,16 @@ class AuthController extends Controller
         return view('auth.register');
     }
 
+    public function pilihPeran()
+    {
+        $anaks = Auth::user()
+            ->anaks()
+            ->orderBy('nama')
+            ->get();
+
+        return view('auth.pilih-peran', compact('anaks'));
+    }
+
     public function firebaseLogin(Request $request)
     {
         $request->validate([
@@ -53,7 +63,7 @@ class AuthController extends Controller
 
             return response()->json([
                 'success' => true,
-                'redirect' => route('anak.index'),
+                'redirect' => route('pilih-peran'),
             ]);
 
         } catch (\Exception $e) {

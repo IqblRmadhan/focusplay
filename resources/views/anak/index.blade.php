@@ -59,7 +59,7 @@
             inset: 0;
             z-index: -3;
             background-color: #f7d6a8;
-            background-image: url("{{ asset('images/support-room-bg.webp') }}");
+            background-image: url("{{ asset('images/hero-bg-desktop.webp') }}");
             background-size: cover;
             background-position: center top;
             background-repeat: no-repeat;
@@ -386,6 +386,28 @@
             box-shadow: 0 10px 24px rgba(47, 92, 52, 0.10);
         }
 
+        .page-back {
+            display: inline-flex;
+            align-items: center;
+            width: max-content;
+            margin-bottom: 20px;
+            padding: 11px 18px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.88);
+            border: 2px solid rgba(201, 123, 42, 0.16);
+            color: #7a4c22;
+            font-size: 13px;
+            font-weight: 900;
+            box-shadow: 0 8px 22px rgba(113, 73, 38, 0.10);
+            transition: 0.25s ease;
+        }
+
+        .page-back:hover {
+            transform: translateY(-2px);
+            color: var(--accent-blue);
+            border-color: rgba(33, 87, 216, 0.20);
+        }
+
         .child-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -453,10 +475,14 @@
             width: 76px;
             height: 76px;
             border-radius: 26px;
-            background: linear-gradient(135deg, #ffe8e1, #ffb6a6);
+            background-color: #ffe8e1;
+            background-image: var(--avatar-url, linear-gradient(135deg, #ffe8e1, #ffb6a6));
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
             display: grid;
             place-items: center;
-            font-size: 34px;
+            font-size: 0;
             margin-bottom: 18px;
             box-shadow: inset 0 -5px 0 rgba(122, 76, 34, 0.08);
             position: relative;
@@ -607,7 +633,7 @@
             }
 
             .page-bg {
-                background-image: url("{{ asset('images/support-room-bg-mobile.webp') }}");
+                background-image: url("{{ asset('images/hero-bg-mobile.webp') }}");
                 background-size: cover;
                 background-position: center top;
             }
@@ -698,9 +724,7 @@
 
     <nav class="navbar">
         <div class="nav-left">
-            <a href="{{ route('home') }}#home">Home</a>
             <a href="{{ route('dashboard') }}">Dashboard</a>
-            <a href="{{ route('anak.create') }}">Tambah Anak</a>
         </div>
 
         <a href="{{ route('home') }}" class="brand">
@@ -709,7 +733,6 @@
         </a>
 
         <div class="nav-right">
-            <a href="{{ route('dashboard') }}">Dashboard</a>
             <a class="btn-outline" href="{{ route('anak.create') }}">Tambah Anak</a>
             <form action="{{ route('logout') }}" method="POST" class="logout-form">
                 @csrf
@@ -723,7 +746,6 @@
     </nav>
 
     <div class="mobile-menu" id="mobileMenu">
-        <a href="{{ route('home') }}#home">Home</a>
         <a href="{{ route('dashboard') }}">Dashboard Orang Tua</a>
         <a href="{{ route('anak.create') }}" class="mobile-highlight">+ Tambah Anak</a>
         <form action="{{ route('logout') }}" method="POST">
@@ -734,6 +756,8 @@
 
     <main class="page">
         <div class="container">
+            <a href="{{ route('pilih-peran') }}" class="page-back">&larr; Kembali</a>
+
             @if (session('success'))
             <div class="success-alert">
                 {{ session('success') }}
@@ -756,7 +780,8 @@
             <div class="child-grid">
                 @endif
 
-                <a href="{{ route('anak.bermain', $anak->id) }}" class="child-card">
+                <a href="{{ route('anak.bermain', $anak->id) }}" class="child-card"
+                    style="--avatar-url: url('{{ asset('images/karakter/' . ($anak->karakter ?: 'karakter_biru.png')) }}')">
                     <div>
                         <div class="avatar">😊</div>
                         <h3>{{ $anak->nama }}</h3>

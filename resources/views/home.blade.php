@@ -11,18 +11,12 @@
     <style>
         :root {
             --dark: #25313c;
-            --cream: #fff7e8;
-            --sage: #bce7ee;
-            --sage-dark: #6d8b92;
             --yellow: #ffdd00;
             --peach: #ff9658;
             --text: #25313c;
-            --muted: #667085;
-            --white: #ffffff;
             --accent-green: #4b7f52;
             --accent-blue: #2157d8;
             --accent-purple: #7b2cff;
-            --accent-pink: #ffd8ec;
         }
 
         * {
@@ -56,8 +50,9 @@
             width: 100%;
             min-height: 100vh;
             background: #4b260f;
-            overflow: hidden;
+            overflow-x: clip;
             position: relative;
+            display: flow-root;
         }
 
         /* HERO BACKGROUND */
@@ -207,39 +202,6 @@
             box-shadow: 0 3px 0 rgba(47, 92, 52, 0.3);
         }
 
-        .btn-buatakun {
-            background: linear-gradient(135deg, var(--yellow) 0%, var(--peach) 100%);
-            color: var(--dark);
-            padding: 16px 36px;
-            border-radius: 999px;
-            font-weight: 900;
-            font-family: 'Nunito', sans-serif;
-            box-shadow: 0 8px 0 rgba(255, 150, 88, 0.28), 0 12px 30px rgba(63, 70, 65, 0.14);
-            display: inline-block;
-            transition: 0.25s ease;
-        }
-
-        .btn-buatakun:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 0 rgba(255, 150, 88, 0.25), 0 18px 36px rgba(63, 70, 65, 0.16);
-        }
-
-        .btn-link {
-            padding: 16px 12px;
-            font-weight: 900;
-            text-decoration: underline;
-            text-underline-offset: 4px;
-            display: inline-block;
-            transition: 0.25s ease;
-            font-family: 'Nunito', sans-serif;
-            color: var(--accent-blue);
-        }
-
-        .btn-link:hover {
-            transform: translateY(-3px);
-            color: var(--accent-purple);
-        }
-
         /* HAMBURGER */
         .hamburger {
             display: none;
@@ -325,7 +287,7 @@
             justify-content: center;
             margin-top: 10px;
             background: linear-gradient(135deg, var(--yellow) 0%, var(--peach) 100%);
-            color: var(--dark);
+            color: #fff;
             box-shadow: 0 8px 18px rgba(255, 150, 88, 0.20);
         }
 
@@ -714,7 +676,6 @@
             text-align: center;
             padding: 120px 48px 105px;
             overflow: hidden;
-            margin-top: -1px;
 
             background-color: #4b260f;
             background-image: url("{{ asset('images/feature-underground-bg.webp') }}");
@@ -1253,13 +1214,6 @@
                 min-height: 760px;
             }
 
-            .hero-bg-layer img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                object-position: center top;
-            }
-
             .hero h1 {
                 font-size: clamp(34px, 6vw, 52px);
                 max-width: 640px;
@@ -1287,7 +1241,6 @@
             .support {
                 padding: 105px 24px 95px;
                 background-image: url("{{ asset('images/support-room-bg-mobile.webp') }}");
-                background-size: cover;
                 background-position: center top;
             }
 
@@ -1313,16 +1266,10 @@
             .features {
                 padding: 105px 24px 90px;
                 background-image: url("{{ asset('images/feature-underground-bg-mobile.webp') }}");
-                background-size: cover;
-                background-position: center top;
             }
 
             .feature-grid {
                 grid-template-columns: repeat(2, 1fr);
-            }
-
-            .faq {
-                padding: 70px 24px 90px;
             }
 
             .faq-card summary {
@@ -1346,8 +1293,6 @@
             .faq {
                 padding: 92px 24px 96px;
                 background-image: url("{{ asset('images/faq-crystal-bg-mobile.webp') }}");
-                background-size: cover;
-                background-position: center top;
             }
         }
 
@@ -1359,28 +1304,6 @@
                 min-height: 800px;
             }
 
-            .hero-bg-layer img {
-                object-position: center top;
-            }
-
-            .support,
-            .features,
-            .faq {
-                background-attachment: scroll;
-                background-size: cover;
-            }
-
-            .support {
-                background-position: center top;
-            }
-
-            .features {
-                background-position: center top;
-            }
-
-            .faq {
-                background-position: center top;
-            }
         }
 
         /* RESPONSIVE HP */
@@ -1414,13 +1337,6 @@
                 min-height: 900px;
             }
 
-            .hero-bg-layer img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                object-position: center top;
-            }
-
             .hero h1 {
                 font-size: clamp(32px, 10vw, 44px);
                 max-width: 360px;
@@ -1439,8 +1355,7 @@
                 margin-top: 32px;
             }
 
-            .btn-primary,
-            .btn-link {
+            .btn-primary {
                 width: 100%;
                 max-width: 260px;
                 text-align: center;
@@ -1464,21 +1379,30 @@
             .support {
                 padding: 92px 14px 85px;
                 background-image: url("{{ asset('images/support-room-bg-mobile.webp') }}");
-                background-size: cover;
                 background-position: center top;
             }
 
-            .support h2 {
+            .support h2,
+            .features h2,
+            .faq h2 {
                 font-size: 30px;
                 max-width: 340px;
                 margin-left: auto;
                 margin-right: auto;
             }
 
-            .support>p {
+            .support>p,
+            .features>p,
+            .faq-header p {
                 font-size: 14px;
                 line-height: 1.75;
                 max-width: 340px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .support>p,
+            .features>p {
                 margin-bottom: 34px;
             }
 
@@ -1520,22 +1444,7 @@
             .features {
                 padding: 108px 14px 82px;
                 background-image: url("{{ asset('images/feature-underground-bg-mobile.webp') }}");
-                background-size: cover;
                 background-position: center 28px;
-            }
-
-            .features h2 {
-                font-size: 30px;
-                max-width: 340px;
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .features>p {
-                font-size: 14px;
-                line-height: 1.75;
-                max-width: 340px;
-                margin-bottom: 34px;
             }
 
             .feature-grid {
@@ -1600,23 +1509,6 @@
             .faq {
                 padding: 82px 14px 88px;
                 background-image: url("{{ asset('images/faq-crystal-bg-mobile.webp') }}");
-                background-size: cover;
-                background-position: center top;
-            }
-
-            .faq h2 {
-                font-size: 30px;
-                max-width: 340px;
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .faq-header p {
-                font-size: 14px;
-                line-height: 1.75;
-                max-width: 340px;
-                margin-left: auto;
-                margin-right: auto;
             }
 
             .faq-list {
@@ -1778,8 +1670,12 @@
         <a href="#home" onclick="closeMenu()">Home</a>
         <a href="#fitur" onclick="closeMenu()">Fitur</a>
         <a href="#faq" onclick="closeMenu()">FAQ</a>
-        <a href="{{ route('login') }}" onclick="closeMenu()">Login</a>
-        <a href="{{ route('register') }}" class="btn-mobile-daftar" onclick="closeMenu()">Daftar</a>
+        @auth
+            <a href="{{ route('pilih-peran') }}" class="btn-mobile-daftar" onclick="closeMenu()">Lanjutkan</a>
+        @else
+            <a href="{{ route('login') }}" onclick="closeMenu()">Login</a>
+            <a href="{{ route('register') }}" class="btn-mobile-daftar" onclick="closeMenu()">Daftar</a>
+        @endauth
     </div>
 
     <main class="page">
@@ -1806,8 +1702,12 @@
             </a>
 
             <div class="nav-right">
-                <a href="{{ route('login') }}">Login</a>
-                <a class="btn-outline" href="{{ route('register') }}">Daftar</a>
+                @auth
+                    <a class="btn-outline" href="{{ route('pilih-peran') }}">Lanjutkan</a>
+                @else
+                    <a href="{{ route('login') }}">Login</a>
+                    <a class="btn-outline" href="{{ route('register') }}">Daftar</a>
+                @endauth
             </div>
 
             <button class="hamburger" id="hamburger" aria-label="Menu">
@@ -1831,7 +1731,11 @@
             </p>
 
             <div class="hero-actions reveal" style="transition-delay:0.2s">
-                <a href="{{ route('register') }}" class="btn-primary">Mulai Sekarang →</a>
+                @auth
+                    <a href="{{ route('pilih-peran') }}" class="btn-primary">Mulai Sekarang →</a>
+                @else
+                    <a href="{{ route('register') }}" class="btn-primary">Mulai Sekarang →</a>
+                @endauth
 
             </div>
 

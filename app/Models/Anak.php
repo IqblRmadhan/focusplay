@@ -13,6 +13,7 @@ class Anak extends Model
         'user_id',
         'nama',
         'usia',
+        'karakter',
     ];
 
     public function user()

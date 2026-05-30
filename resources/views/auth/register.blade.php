@@ -13,19 +13,13 @@
     <style>
         :root {
             --dark: #25313c;
-            --cream: #fff7e8;
             --yellow: #ffdd00;
             --peach: #ff9658;
             --accent-green: #4b7f52;
             --accent-blue: #2157d8;
-            --accent-purple: #7b2cff;
             --text: #25313c;
-            --muted: #667085;
-            --white: #ffffff;
             --danger: #d96b6b;
             --success: #6fae75;
-            --brown: #7a4c22;
-            --soft-brown: #fff1dd;
         }
 
         * {
@@ -84,40 +78,6 @@
                     rgba(255, 247, 232, 0.32) 46%,
                     rgba(247, 214, 168, 0.72) 100%);
             z-index: 1;
-        }
-
-        .floating-cloud {
-            position: fixed;
-            z-index: -2;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.48);
-            filter: blur(1px);
-            animation: floatCloud 7s ease-in-out infinite;
-        }
-
-        .cloud-1 {
-            width: 180px;
-            height: 58px;
-            left: 8%;
-            top: 22%;
-        }
-
-        .cloud-2 {
-            width: 230px;
-            height: 72px;
-            right: 7%;
-            top: 30%;
-            animation-delay: 1.4s;
-        }
-
-        @keyframes floatCloud {
-            0%, 100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-12px);
-            }
         }
 
         /* NAVBAR - DISAMAKAN DENGAN LANDING PAGE */
@@ -748,8 +708,6 @@
 
             .auth-bg {
                 background-image: url("{{ asset('images/hero-bg-mobile.webp') }}");
-                background-size: cover;
-                background-position: center top;
             }
 
             .auth-container {
@@ -795,7 +753,6 @@
 
             .auth-bg {
                 background-size: auto 100%;
-                background-position: center top;
             }
 
             .auth-container {
@@ -855,7 +812,6 @@
 
             .auth-bg {
                 background-size: auto 92%;
-                background-position: center top;
             }
 
             .auth-hero {
@@ -884,8 +840,6 @@
 
 <body>
     <div class="auth-bg"></div>
-    <div class="floating-cloud cloud-1"></div>
-    <div class="floating-cloud cloud-2"></div>
 
     <div class="toast" id="toast">
         <div class="toast-icon" id="toastIcon">!</div>

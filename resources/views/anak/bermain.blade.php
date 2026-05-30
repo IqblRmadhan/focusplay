@@ -8,7 +8,7 @@
 
 <body>
 
-    <a href="{{ route('anak.index') }}">Kembali</a>
+    <a href="{{ route('pilih-peran') }}">Kembali</a>
 
     <h2>Halo, {{ $anak->nama }}</h2>
     <p>Pilih permainan yang ingin dimainkan.</p>

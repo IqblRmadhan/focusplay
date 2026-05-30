@@ -17,6 +17,8 @@ Route::post('/auth/firebase', [AuthController::class, 'firebaseLogin'])->name('f
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::middleware('auth')->group(function () {
+    Route::get('/pilih-peran', [AuthController::class, 'pilihPeran'])->name('pilih-peran');
+
     Route::get('/pilih-anak', [AnakController::class, 'index'])->name('anak.index');
     Route::get('/anak/tambah', [AnakController::class, 'create'])->name('anak.create');
     Route::post('/anak/simpan', [AnakController::class, 'store'])->name('anak.store');

@@ -36,28 +36,28 @@ class GameController extends Controller
 
     public function simpanHasil(Request $request)
     {
-$request->validate([
-    'anak_id' => 'required|exists:anaks,id',
-    'game_id' => 'required|exists:games,id',
-    'durasi' => 'required|integer',
-    'skor' => 'required|integer',
-    'akurasi' => 'required|numeric',
-    'fase' => 'required|integer',
-    'response_time' => 'nullable|numeric',
-]);
+        $request->validate([
+            'anak_id' => 'required|exists:anaks,id',
+            'game_id' => 'required|exists:games,id',
+            'durasi' => 'required|integer',
+            'skor' => 'required|integer',
+            'akurasi' => 'required|numeric',
+            'fase' => 'required|integer',
+            'response_time' => 'nullable|numeric',
+        ]);
         $anak = Anak::where('user_id', Auth::id())
             ->where('id', $request->anak_id)
             ->firstOrFail();
 
         $sesi = GameSession::create([
-    'anak_id' => $anak->id,
-    'game_id' => $request->game_id,
-    'durasi' => $request->durasi,
-    'skor' => $request->skor,
-    'akurasi' => $request->akurasi,
-    'fase' => $request->fase,
-    'response_time' => $request->response_time,
-]);
+            'anak_id' => $anak->id,
+            'game_id' => $request->game_id,
+            'durasi' => $request->durasi,
+            'skor' => $request->skor,
+            'akurasi' => $request->akurasi,
+            'fase' => $request->fase,
+            'response_time' => $request->response_time,
+        ]);
 
         $sesi->load('game');
 
@@ -105,4 +105,4 @@ $request->validate([
 
         return view('game.play', compact('anak', 'game', 'setting'));
     }
-    }
+}

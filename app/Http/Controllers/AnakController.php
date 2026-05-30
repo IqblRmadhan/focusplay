@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use App\Models\Anak;
 use App\Models\Game;
 
@@ -17,20 +20,27 @@ class AnakController extends Controller
 
     public function create()
         {
-            return view('anak.create');
+            $karakterOptions = $this->karakterOptions();
+
+            return view('anak.create', compact('karakterOptions'));
         }
 
     public function store(Request $request)
         {
+            $karakterOptions = $this->karakterOptions();
+            $karakterFiles = $karakterOptions->pluck('file')->all();
+
             $request->validate([
                 'nama' => 'required|string|max:255',
                 'usia' => 'nullable|integer',
+                'karakter' => ['nullable', Rule::in($karakterFiles)],
             ]);
 
             Anak::create([
                 'user_id' => Auth::id(),
                 'nama' => $request->nama,
                 'usia' => $request->usia,
+                'karakter' => $request->karakter ?: ($karakterFiles[0] ?? null),
             ]);
 
             return redirect()->route('anak.index');
@@ -57,5 +67,25 @@ class AnakController extends Controller
 
             return redirect()->route('anak.index')
                 ->with('success', 'Profil anak berhasil dihapus.');
+        }
+
+    private function karakterOptions()
+        {
+            $path = public_path('images/karakter');
+
+            if (! File::isDirectory($path)) {
+                return collect();
+            }
+
+            return collect(File::files($path))
+                ->filter(fn ($file) => in_array(strtolower($file->getExtension()), ['jpg', 'jpeg', 'png', 'webp']))
+                ->sortBy(fn ($file) => $file->getFilename())
+                ->values()
+                ->map(fn ($file) => [
+                    'file' => $file->getFilename(),
+                    'label' => Str::of($file->getFilenameWithoutExtension())
+                        ->replace(['karakter_', '_', '-'], ['', ' ', ' '])
+                        ->title(),
+                ]);
         }
 }
