@@ -164,9 +164,21 @@
 
         .btn-play {
             width: 100%;
-            color: var(--dark);
-            background: linear-gradient(135deg, var(--yellow), var(--peach));
-            box-shadow: 0 8px 0 rgba(255, 150, 88, 0.22), 0 16px 26px rgba(121, 80, 42, 0.12);
+            color: #fff !important;
+            background: linear-gradient(135deg, #5fa832, #2e7d32);
+            box-shadow: 0 8px 0 rgba(45, 125, 45, 0.28), 0 16px 26px rgba(20, 80, 35, 0.18);
+        }
+
+        .btn-play:hover {
+            color: #ffffff !important;
+            background: linear-gradient(135deg, #2157d8, #4fd0bb) !important;
+            box-shadow: 0 11px 0 rgba(33, 87, 216, 0.24), 0 20px 34px rgba(37, 49, 60, 0.22) !important;
+            letter-spacing: 0.2px;
+        }
+
+        .btn-play:active {
+            transform: translateY(1px);
+            box-shadow: 0 5px 0 rgba(255, 136, 69, 0.22), 0 12px 22px rgba(121, 80, 42, 0.16);
         }
 
         .page {
@@ -275,7 +287,7 @@
         }
 
         .game-card {
-            min-height: 440px;
+            min-height: 430px;
             border-radius: 32px;
             background: var(--paper);
             border: 2px solid rgba(255, 255, 255, 0.82);
@@ -292,7 +304,7 @@
         }
 
         .game-head {
-            padding: 22px 22px 12px;
+            padding: 16px 22px 0;
         }
 
         .game-head h2 {
@@ -301,27 +313,12 @@
             font-size: clamp(25px, 2.4vw, 30px);
             line-height: 1.05;
             font-weight: 900;
-            margin-bottom: 10px;
-        }
-
-        .game-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .chip {
-            padding: 7px 11px;
-            border-radius: 999px;
-            background: #edf6ff;
-            color: var(--blue);
-            font-size: 12px;
-            font-weight: 900;
+            margin-bottom: 8px;
         }
 
         .game-thumb {
             height: clamp(165px, 16vw, 200px);
-            margin: 0 22px;
+            margin: 22px 22px 0;
             border-radius: 24px;
             overflow: hidden;
             padding: clamp(14px, 1.6vw, 18px);
@@ -342,7 +339,7 @@
 
         .game-body {
             flex: 1;
-            padding: 22px;
+            padding: 0 22px 22px;
             display: flex;
             flex-direction: column;
         }
@@ -521,6 +518,10 @@
                 padding-inline: 18px;
             }
 
+            .game-body {
+                padding-bottom: 18px;
+            }
+
             .game-body p {
                 min-height: 0;
             }
@@ -570,10 +571,6 @@
                 font-size: 26px;
             }
 
-            .game-head {
-                padding-top: 19px;
-            }
-
             .game-head h2 {
                 font-size: 25px;
             }
@@ -591,12 +588,6 @@
             'antar-si-domba' => 'images/games/game-antar-rumah.png',
             'pasang-kartu' => 'images/games/game-pasang-kartu.png',
             'urutkan-angka' => 'images/games/game-urut-angka.png',
-        ];
-
-        $gameFocus = [
-            'antar-si-domba' => ['Warna', 'Koordinasi'],
-            'pasang-kartu' => ['Memori', 'Konsentrasi'],
-            'urutkan-angka' => ['Logika', 'Urutan'],
         ];
 
         $avatar = $anak->karakter ?: 'karakter_biru.png';
@@ -646,20 +637,14 @@
                 @endif
 
                 <article class="game-card">
-                    <div class="game-head">
-                        <h2>{{ $game->nama_game }}</h2>
-
-                        <div class="game-meta">
-                            @foreach (($gameFocus[$game->slug] ?? ['Fokus', 'Latihan']) as $focus)
-                                <span class="chip">{{ $focus }}</span>
-                            @endforeach
-                        </div>
-                    </div>
-
                     <div class="game-thumb">
                         <img
                             src="{{ asset($gameImages[$game->slug] ?? 'images/games/game-antar-rumah.png') }}"
                             alt="{{ $game->nama_game }}">
+                    </div>
+
+                    <div class="game-head">
+                        <h2>{{ $game->nama_game }}</h2>
                     </div>
 
                     <div class="game-body">
