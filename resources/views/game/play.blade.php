@@ -3,6 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>Main {{ $game->nama_game }} - FocusPlay</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,14 +26,16 @@
     }
 
     body.antar-si-domba-page {
-      background: #fff;
+      --antar-page-zoom: 1;
+      background: #fff url("{{ asset('images/hero-bg-desktop.webp') }}") center / cover no-repeat fixed;
       padding: 0;
       display: flex;
       justify-content: center;
-      align-items: flex-start;
+      align-items: center;
+      width: 100vw;
+      height: 100dvh;
       min-height: 100dvh;
-      overflow-x: hidden;
-      overflow-y: auto;
+      overflow: hidden;
     }
 
     .header {
@@ -534,14 +537,14 @@
     }
 
     .antar-si-domba-page .game-area {
-      width: min(100vw, 430px);
-      height: auto;
+      width: min(100vw, 56.25dvh, calc(430px / var(--antar-page-zoom)));
+      height: min(100dvh, 177.7778vw, calc(764.44px / var(--antar-page-zoom)));
       min-height: 0;
       margin: 0 auto;
       padding: 0;
       border: 0;
       border-radius: 0;
-      background: #fff;
+      background: transparent;
       overflow: hidden;
       aspect-ratio: 9 / 16;
     }
@@ -572,7 +575,7 @@
       background-size: 100% 100%;
       background-repeat: no-repeat;
       font-family: "Nunito", var(--font-sans, Arial, sans-serif);
-      font-size: min(4.7vw, 20px);
+      font-size: min(4vw, calc(13px / var(--antar-page-zoom)));
       font-weight: 900;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
     }
@@ -731,7 +734,7 @@
 
     .sheep-home {
       width: 100%;
-      max-width: 108px;
+      max-width: calc(108px / var(--antar-page-zoom));
       aspect-ratio: 1;
       display: grid;
       place-items: center;
@@ -767,8 +770,8 @@
       position: absolute;
       left: 50%;
       top: 43%;
-      width: 25%;
-      max-width: 108px;
+      width: calc(25% / var(--antar-page-zoom));
+      max-width: calc(108px / var(--antar-page-zoom));
       aspect-ratio: 1;
       border: 0;
       background: transparent;
@@ -942,6 +945,18 @@
 
     let toastTimeout;
 
+    function syncAntarPageZoom() {
+      if (gameSlug !== 'antar-si-domba') return;
+
+      const viewportZoom = window.visualViewport?.scale || 1;
+      const windowZoom = window.outerWidth && window.innerWidth
+        ? window.outerWidth / window.innerWidth
+        : 1;
+      const zoom = Math.min(2, Math.max(0.5, Math.abs(viewportZoom - 1) > 0.01 ? viewportZoom : windowZoom));
+
+      document.body.style.setProperty('--antar-page-zoom', zoom.toFixed(3));
+    }
+
     function showStatus(message, type = '') {
       clearTimeout(toastTimeout);
       toastEl.textContent = message;
@@ -1064,6 +1079,12 @@
       resultOverlay.setAttribute('aria-hidden', 'false');
     }
 
+    function exitCurrentGame() {
+      isFinished = true;
+      clearInterval(timer);
+      window.location.href = "{{ route('game.show', ['slug' => $game->slug, 'anak_id' => $anak->id]) }}";
+    }
+
     function submitResult() {
       if (!resultReady) return;
 
@@ -1096,6 +1117,10 @@
     // ─────────────────────────────────────────────
     // INIT
     // ─────────────────────────────────────────────
+    syncAntarPageZoom();
+    window.addEventListener('resize', syncAntarPageZoom);
+    window.visualViewport?.addEventListener('resize', syncAntarPageZoom);
+
     if (gameSlug === 'antar-si-domba') initAntarSiDomba();
     if (gameSlug === 'pasang-kartu') initPasangKartu();
     if (gameSlug === 'urutkan-angka') initUrutkanAngka();

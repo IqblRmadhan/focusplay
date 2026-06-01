@@ -22,7 +22,7 @@
         <div class="sheep-menu-panel" role="dialog" aria-label="Menu game">
             <button class="sheep-menu-action sheep-menu-continue" id="sheepContinueButton" type="button" aria-label="Lanjutkan"></button>
             <button class="sheep-menu-action sheep-menu-about" id="sheepAboutButton" type="button" aria-label="Tentang"></button>
-            <button class="sheep-menu-action sheep-menu-exit" type="button" aria-label="Keluar" onclick="finishGame()"></button>
+            <button class="sheep-menu-action sheep-menu-exit" type="button" aria-label="Keluar" onclick="exitCurrentGame()"></button>
         </div>
     </div>
 
@@ -80,8 +80,8 @@
         const x = minX + Math.random() * Math.max(1, maxX - minX);
         const y = minY + Math.random() * Math.max(1, maxY - minY);
 
-        sheep.style.left = x + 'px';
-        sheep.style.top = y + 'px';
+        sheep.style.left = (x / stageRect.width * 100) + '%';
+        sheep.style.top = (y / stageRect.height * 100) + '%';
         sheep.style.transform = 'translate(-50%, -50%)';
     }
 
@@ -208,8 +208,8 @@
             const y = Math.max(sheepRect.height / 2, Math.min(stageRect.height - sheepRect.height / 2, nextTop));
             const hoverHome = getHomeUnderPointer(e.clientX, e.clientY);
 
-            sheep.style.left = x + 'px';
-            sheep.style.top = y + 'px';
+            sheep.style.left = (x / stageRect.width * 100) + '%';
+            sheep.style.top = (y / stageRect.height * 100) + '%';
             sheep.style.transform = 'translate(-50%, -50%)';
 
             document.querySelectorAll('.sheep-home').forEach(home => {
