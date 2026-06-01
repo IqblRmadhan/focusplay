@@ -18,6 +18,8 @@
             --accent-green: #4b7f52;
             --accent-blue: #2157d8;
             --accent-purple: #7b2cff;
+            --hero-ink: #17406f;
+            --hero-soft: #2f6fb1;
             --text: #25313c;
             --muted: #667085;
             --white: #ffffff;
@@ -326,19 +328,20 @@
             text-align: center;
             margin-bottom: 34px;
             position: relative;
+            z-index: 2;
         }
 
         .badge {
             display: inline-block;
             padding: 9px 22px;
-            border: 2px solid rgba(201, 123, 42, 0.18);
+            border: 2px solid rgba(33, 87, 216, 0.18);
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.86);
             font-size: 13px;
             margin-bottom: 18px;
             font-weight: 900;
-            color: #c97b2a;
-            box-shadow: 0 8px 22px rgba(113, 73, 38, 0.10);
+            color: var(--accent-blue);
+            box-shadow: 0 8px 22px rgba(33, 87, 216, 0.10);
         }
 
         .hero h1 {
@@ -348,19 +351,19 @@
             font-family: 'Baloo 2', cursive;
             letter-spacing: -1px;
             margin-bottom: 14px;
-            color: #7a4c22;
+            color: var(--hero-ink);
             text-shadow: 0 2px 12px rgba(255, 255, 255, 0.58);
         }
 
         .hero h1 span {
-            color: #ff8a3d;
+            color: var(--accent-blue);
             font-weight: 900;
         }
 
         .hero p {
             max-width: 690px;
             margin: 0 auto;
-            color: #7b5b42;
+            color: var(--hero-soft);
             line-height: 1.8;
             font-weight: 800;
             text-shadow: 0 2px 10px rgba(255, 255, 255, 0.38);
@@ -379,18 +382,21 @@
         }
 
         .page-back {
-            display: inline-flex;
+            display: flex;
             align-items: center;
             width: max-content;
             margin-bottom: 20px;
             padding: 11px 18px;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.88);
-            border: 2px solid rgba(201, 123, 42, 0.16);
-            color: #7a4c22;
+            background: rgba(255, 255, 255, 0.94);
+            border: 2px solid rgba(33, 87, 216, 0.18);
+            color: var(--hero-ink);
             font-size: 13px;
             font-weight: 900;
-            box-shadow: 0 8px 22px rgba(113, 73, 38, 0.10);
+            box-shadow: 0 8px 22px rgba(33, 87, 216, 0.12);
+            position: sticky;
+            top: 124px;
+            z-index: 50;
             transition: 0.25s ease;
         }
 
@@ -599,6 +605,10 @@
                 padding-top: 112px;
             }
 
+            .page-back {
+                top: 100px;
+            }
+
             .page-bg {
                 background-image: url("{{ asset('images/hero-bg-mobile.webp') }}");
                 background-size: cover;
@@ -621,6 +631,10 @@
             .mobile-menu {
                 top: 82px;
                 right: 4%;
+            }
+
+            .page-back {
+                top: 88px;
             }
 
             .hero h1 {
