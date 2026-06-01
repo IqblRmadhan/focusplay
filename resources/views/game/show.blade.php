@@ -20,16 +20,12 @@
 
     <h3>Instruksi</h3>
 
-    @if ($game->slug == 'tap-si-merah')
-    <p>Klik lingkaran merah secepat mungkin. Jangan klik warna lain.</p>
-    @elseif ($game->slug == 'antar-ke-rumah')
-    <p>Seret objek ke rumah atau tempat yang sesuai.</p>
+    @if ($game->slug == 'antar-si-domba')
+    <p>Seret domba ke rumah dengan warna yang sesuai.</p>
     @elseif ($game->slug == 'pasang-kartu')
     <p>Buka kartu dan cari pasangan gambar yang sama.</p>
     @elseif ($game->slug == 'urutkan-angka')
     <p>Susun angka dari yang paling kecil sampai yang paling besar.</p>
-    @elseif ($game->slug == 'tangkap-warna')
-    <p>Pilih warna sesuai instruksi yang muncul di layar.</p>
     @else
     <p>Ikuti instruksi permainan dengan baik.</p>
     @endif
@@ -43,6 +39,7 @@
         Mulai
     </a>
 
+    @include('layout.footer')
 </body>
 
 </html>

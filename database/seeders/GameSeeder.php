@@ -9,16 +9,17 @@ class GameSeeder extends Seeder
 {
     public function run(): void
     {
+        Game::where('slug', 'antar-ke-rumah')->update([
+            'nama_game' => 'Antar si Domba',
+            'slug' => 'antar-si-domba',
+            'deskripsi' => 'Seret domba ke rumah dengan warna yang sesuai untuk melatih koordinasi visual.',
+        ]);
+
         $games = [
             [
-                'nama_game' => 'Tap si Merah',
-                'slug' => 'tap-si-merah',
-                'deskripsi' => 'Klik lingkaran merah untuk melatih fokus dan kecepatan respons.',
-            ],
-            [
-                'nama_game' => 'Antar ke Rumah',
-                'slug' => 'antar-ke-rumah',
-                'deskripsi' => 'Seret objek ke tempat yang sesuai untuk melatih koordinasi visual.',
+                'nama_game' => 'Antar si Domba',
+                'slug' => 'antar-si-domba',
+                'deskripsi' => 'Seret domba ke rumah dengan warna yang sesuai untuk melatih koordinasi visual.',
             ],
             [
                 'nama_game' => 'Pasang Kartu',
@@ -29,11 +30,6 @@ class GameSeeder extends Seeder
                 'nama_game' => 'Urutkan Angka',
                 'slug' => 'urutkan-angka',
                 'deskripsi' => 'Susun angka secara berurutan untuk melatih logika sederhana.',
-            ],
-            [
-                'nama_game' => 'Tangkap Warna',
-                'slug' => 'tangkap-warna',
-                'deskripsi' => 'Pilih warna sesuai instruksi untuk melatih perhatian visual.',
             ],
         ];
 

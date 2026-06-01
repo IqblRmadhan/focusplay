@@ -52,7 +52,11 @@ class AnakController extends Controller
                 ->where('id', $id)
                 ->firstOrFail();
 
-            $games = Game::all();
+            $games = Game::whereIn('slug', [
+                'antar-si-domba',
+                'pasang-kartu',
+                'urutkan-angka',
+            ])->get();
 
             return view('anak.bermain', compact('anak', 'games'));
         }

@@ -9,16 +9,23 @@ use App\Models\Game;
 use App\Models\GameSession;
 use App\Models\GameSetting;
 use App\Services\AiAnalysisService;
+use Illuminate\Validation\Rule;
 
 class GameController extends Controller
 {
+    private const ACTIVE_GAME_SLUGS = [
+        'antar-si-domba',
+        'pasang-kartu',
+        'urutkan-angka',
+    ];
+
     public function index(Request $request)
     {
         $anak = Anak::where('user_id', Auth::id())
             ->where('id', $request->anak_id)
             ->firstOrFail();
 
-        $games = Game::all();
+        $games = Game::whereIn('slug', self::ACTIVE_GAME_SLUGS)->get();
 
         return view('game.index', compact('anak', 'games'));
     }
@@ -29,7 +36,9 @@ class GameController extends Controller
             ->where('id', $request->anak_id)
             ->firstOrFail();
 
-        $game = Game::where('slug', $slug)->firstOrFail();
+        $game = Game::whereIn('slug', self::ACTIVE_GAME_SLUGS)
+            ->where('slug', $slug)
+            ->firstOrFail();
 
         return view('game.show', compact('anak', 'game'));
     }
@@ -38,7 +47,10 @@ class GameController extends Controller
     {
         $request->validate([
             'anak_id' => 'required|exists:anaks,id',
-            'game_id' => 'required|exists:games,id',
+            'game_id' => [
+                'required',
+                Rule::exists('games', 'id')->where(fn ($query) => $query->whereIn('slug', self::ACTIVE_GAME_SLUGS)),
+            ],
             'durasi' => 'required|integer',
             'skor' => 'required|integer',
             'akurasi' => 'required|numeric',
@@ -92,7 +104,9 @@ class GameController extends Controller
             ->where('id', $request->anak_id)
             ->firstOrFail();
 
-        $game = Game::where('slug', $slug)->firstOrFail();
+        $game = Game::whereIn('slug', self::ACTIVE_GAME_SLUGS)
+            ->where('slug', $slug)
+            ->firstOrFail();
 
         $setting = GameSetting::firstOrCreate(
             [

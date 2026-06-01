@@ -4,6 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <title>Main {{ $game->nama_game }} - FocusPlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
   <style>
     *,
     *::before,
@@ -14,11 +17,22 @@
     }
 
     body {
-      font-family: var(--font-sans, Arial, sans-serif);
+      font-family: "Nunito", var(--font-sans, Arial, sans-serif);
       background: var(--color-background-tertiary, #f5f5f5);
       color: var(--color-text-primary, #1a1a1a);
       min-height: 100vh;
       padding: 1.5rem;
+    }
+
+    body.antar-si-domba-page {
+      background: #fff;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
     }
 
     .header {
@@ -183,56 +197,6 @@
       font-size: 14px;
       color: var(--color-text-secondary, #777);
       margin-bottom: 1.5rem;
-    }
-
-    .circles-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      justify-content: center;
-      padding: 1rem 0;
-    }
-
-    .circle {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      cursor: pointer;
-      transition: transform 0.12s ease;
-      border: 3px solid transparent;
-    }
-
-    .circle:hover {
-      transform: scale(1.1);
-    }
-
-    .circle:active {
-      transform: scale(0.95);
-    }
-
-    .circle.red {
-      background: #e24b4a;
-      border-color: #a32d2d;
-    }
-
-    .circle.gray {
-      background: #b4b2a9;
-      border-color: #5f5e5a;
-    }
-
-    .circle.blue {
-      background: #378add;
-      border-color: #185fa5;
-    }
-
-    .circle.green {
-      background: #639922;
-      border-color: #3b6d11;
-    }
-
-    .circle.yellow {
-      background: #ef9f27;
-      border-color: #854f0b;
     }
 
     /* ── ANTAR KE RUMAH ── */
@@ -400,16 +364,6 @@
       transform: scale(0.95);
     }
 
-    .color-instruction {
-      font-size: 16px;
-      font-weight: 500;
-      text-align: center;
-      margin-bottom: 1.5rem;
-      padding: 10px;
-      background: var(--color-background-secondary, #f5f5f5);
-      border-radius: var(--border-radius-md, 8px);
-    }
-
     .finish-btn {
       display: block;
       width: 100%;
@@ -444,10 +398,413 @@
       font-size: 13px;
       font-weight: 500;
     }
+
+    .result-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.64);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .result-overlay.is-open {
+      display: flex;
+    }
+
+    .result-card {
+      width: min(100%, 430px);
+      border-radius: 28px;
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 8px 10px 0 rgba(255, 150, 88, 0.16), 0 22px 44px rgba(37, 49, 60, 0.16);
+      color: #25313c;
+      text-align: center;
+    }
+
+    .result-card-badge {
+      display: inline-flex;
+      padding: 7px 16px;
+      margin-bottom: 12px;
+      border-radius: 999px;
+      background: #fff4de;
+      color: #c97b2a;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .result-card h3 {
+      margin-bottom: 8px;
+      color: #7a4c22;
+      font-size: 28px;
+      line-height: 1.08;
+      font-weight: 900;
+    }
+
+    .result-card p {
+      color: #6d523b;
+      font-size: 14px;
+      line-height: 1.55;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .result-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .result-mini-card {
+      min-height: 82px;
+      padding: 12px;
+      border-radius: 18px;
+      background: #fff9ed;
+      border: 1px solid rgba(122, 76, 34, 0.10);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .result-mini-card span {
+      color: #7b5b42;
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .result-mini-card strong {
+      color: #25313c;
+      font-size: 24px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .result-card-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .result-save-btn,
+    .result-dashboard-btn {
+      min-height: 48px;
+      border-radius: 999px;
+      border: 0;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .result-save-btn:hover,
+    .result-dashboard-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .result-save-btn {
+      background: linear-gradient(135deg, #ffdd00, #ff9658);
+      color: #25313c;
+      box-shadow: 0 7px 0 rgba(255, 150, 88, 0.22);
+    }
+
+    .result-dashboard-btn {
+      background: #edf6ff;
+      color: #2157d8;
+      border: 2px solid rgba(33, 87, 216, 0.16);
+    }
+
+    .antar-si-domba-page .header,
+    .antar-si-domba-page .stats-row,
+    .antar-si-domba-page .setting-info,
+    .antar-si-domba-page #resultForm,
+    .antar-si-domba-page .footer,
+    .antar-si-domba-page .phase-indicator {
+      display: none;
+    }
+
+    .antar-si-domba-page .game-area {
+      width: min(100vw, 430px);
+      height: auto;
+      min-height: 0;
+      margin: 0 auto;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: #fff;
+      overflow: hidden;
+      aspect-ratio: 9 / 16;
+    }
+
+    .sheep-game {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #fff url("{{ asset('images/games/antar-si-domba/bg_antar-si-domba.png') }}") center / cover no-repeat;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .sheep-hud {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .sheep-stat {
+      position: absolute;
+      top: 2.4%;
+      width: 24.5%;
+      aspect-ratio: 18 / 7;
+      background-position: center;
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      font-family: "Nunito", var(--font-sans, Arial, sans-serif);
+      font-size: min(4.7vw, 20px);
+      font-weight: 900;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .sheep-stat span {
+      position: absolute;
+      left: 55%;
+      top: 55%;
+      transform: translate(-50%, -50%);
+      line-height: 1;
+      min-width: 2ch;
+      text-align: center;
+    }
+
+    .sheep-stat-time {
+      left: 14.2%;
+      background-image: url("{{ asset('images/games/latar_waktu.png') }}");
+      color: #5f3517;
+    }
+
+    .sheep-stat-score {
+      left: 41.3%;
+      background-image: url("{{ asset('images/games/latar_skor.png') }}");
+      color: #123d74;
+    }
+
+    .sheep-stat-score span {
+      left: 53%;
+      top: 58%;
+    }
+
+    .sheep-stat-phase {
+      right: 3%;
+      background-image: url("{{ asset('images/games/latar_fase.png') }}");
+      color: #2f641b;
+    }
+
+    .sheep-stat-phase span {
+      left: 56%;
+    }
+
+    .sheep-menu-btn {
+      position: absolute;
+      left: 1.1%;
+      top: 2.2%;
+      width: 11.5%;
+      aspect-ratio: 1;
+      border: 0;
+      background: transparent url("{{ asset('images/games/btn_menu.png') }}") center / contain no-repeat;
+      cursor: pointer;
+      z-index: 7;
+    }
+
+    .sheep-menu-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.24);
+      z-index: 20;
+    }
+
+    .sheep-menu-overlay.is-open {
+      display: flex;
+    }
+
+    .sheep-menu-panel {
+      width: 50%;
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7%;
+      padding: 12% 9% 12%;
+      background: transparent url("{{ asset('images/games/latar_menu.png') }}") center / contain no-repeat;
+    }
+
+    .sheep-menu-action {
+      width: 100%;
+      height: 55%;
+      border: 0;
+      background-color: transparent;
+      background-position: center;
+      background-size: contain;
+      background-repeat: no-repeat;
+      cursor: pointer;
+    }
+
+    .sheep-menu-continue {
+      background-image: url("{{ asset('images/games/btn_lanjutkan.png') }}");
+    }
+
+    .sheep-menu-about {
+      background-image: url("{{ asset('images/games/btn_tentang.png') }}");
+    }
+
+    .sheep-menu-exit {
+      background-image: url("{{ asset('images/games/btn_keluar.png') }}");
+    }
+
+    .sheep-about {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 16%;
+      display: none;
+      z-index: 22;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #422611;
+      font-size: 14px;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    }
+
+    .sheep-about.is-open {
+      display: block;
+    }
+
+    .sheep-stage {
+      position: absolute;
+      inset: 12% 3% 8%;
+      z-index: 2;
+    }
+
+    .sheep-targets {
+      position: absolute;
+      left: 50%;
+      top: 40%;
+      width: 82%;
+      display: grid;
+      gap: 2%;
+      align-items: center;
+      justify-items: center;
+      transform: translate(-50%, -50%);
+    }
+
+    .sheep-targets.count-2 {
+      grid-template-columns: repeat(2, 1fr);
+      width: 50%;
+    }
+
+    .sheep-targets.count-3 {
+      grid-template-columns: repeat(3, 1fr);
+      width: 68%;
+    }
+
+    .sheep-targets.count-4 {
+      grid-template-columns: repeat(4, 1fr);
+      width: 86%;
+    }
+
+    .sheep-home {
+      width: 100%;
+      max-width: 108px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .sheep-home img,
+    .sheep-drag img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    .sheep-home.is-hover {
+      transform: scale(1.08);
+      filter: drop-shadow(0 8px 10px rgba(66, 38, 17, 0.18));
+    }
+
+    .sheep-home.flash-ok {
+      animation: sheepPulse 0.42s ease;
+    }
+
+    .sheep-home.flash-err {
+      animation: sheepShake 0.32s ease;
+    }
+
+    .sheep-drag {
+      position: absolute;
+      left: 50%;
+      top: 43%;
+      width: 25%;
+      max-width: 108px;
+      aspect-ratio: 1;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      transform: translate(-50%, -50%);
+      cursor: grab;
+      z-index: 4;
+      touch-action: none;
+      transition: filter 0.15s ease;
+    }
+
+    .sheep-drag.is-dragging {
+      cursor: grabbing;
+      z-index: 12;
+      filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.18));
+    }
+
+    @keyframes sheepPulse {
+      50% {
+        transform: scale(1.16);
+      }
+    }
+
+    @keyframes sheepShake {
+      25% {
+        transform: translateX(-7px);
+      }
+
+      75% {
+        transform: translateX(7px);
+      }
+    }
   </style>
 </head>
 
-<body>
+<body class="{{ $game->slug == 'antar-si-domba' ? 'antar-si-domba-page' : '' }}">
 
   <div class="header">
     <a class="back-btn" href="{{ route('game.show', ['slug' => $game->slug, 'anak_id' => $anak->id]) }}">
@@ -494,20 +851,14 @@
   <div class="game-area" id="gameArea">
     <div class="phase-indicator">Fase <span id="phaseIndicator">1</span></div>
 
-    @if ($game->slug == 'tap-si-merah')
-    @include('game.partials.tap-si-merah')
-
-    @elseif ($game->slug == 'antar-ke-rumah')
-    @include('game.partials.antar-ke-rumah')
+    @if ($game->slug == 'antar-si-domba')
+    @include('game.partials.antar-si-domba')
 
     @elseif ($game->slug == 'pasang-kartu')
     @include('game.partials.pasang-kartu')
 
     @elseif ($game->slug == 'urutkan-angka')
     @include('game.partials.urutkan-angka')
-
-    @elseif ($game->slug == 'tangkap-warna')
-    @include('game.partials.tangkap-warna')
 
     @else
     <p class="game-title">Game tidak ditemukan</p>
@@ -529,6 +880,38 @@
 
   <div class="status-toast" id="statusToast"></div>
 
+  <div class="result-overlay" id="resultOverlay" aria-hidden="true">
+    <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="resultCardTitle">
+      <span class="result-card-badge">Permainan selesai</span>
+      <h3 id="resultCardTitle">Hasil Sementara</h3>
+      <p>Data sudah siap disimpan. Tekan lanjut untuk membuat catatan AI dan membuka halaman hasil lengkap.</p>
+
+      <div class="result-card-grid">
+        <div class="result-mini-card">
+          <span>Skor</span>
+          <strong id="resultCardScore">0</strong>
+        </div>
+        <div class="result-mini-card">
+          <span>Akurasi</span>
+          <strong><span id="resultCardAccuracy">0</span>%</strong>
+        </div>
+        <div class="result-mini-card">
+          <span>Durasi</span>
+          <strong><span id="resultCardDuration">0</span>s</strong>
+        </div>
+        <div class="result-mini-card">
+          <span>Fase</span>
+          <strong id="resultCardPhase">1</strong>
+        </div>
+      </div>
+
+      <div class="result-card-actions">
+        <button type="button" class="result-save-btn" onclick="submitResult()">Simpan & Lihat Hasil</button>
+        <a class="result-dashboard-btn" href="{{ route('dashboard', ['anak_id' => $anak->id]) }}">Kembali ke Dashboard</a>
+      </div>
+    </div>
+  </div>
+
   <script>
     const gameSlug = "{{ $game->slug }}";
     let timeLeft = Number("{{ $setting->batas_waktu ?? 60 }}");
@@ -545,6 +928,7 @@
     let consecutiveWrong = 0;
     let isFinished = false;
     let phaseLock = false;
+    let resultReady = false;
 
     const timerEl = document.getElementById('timer');
     const scoreEl = document.getElementById('score');
@@ -554,6 +938,7 @@
     const phaseText = document.getElementById('phaseText');
     const phaseIndicator = document.getElementById('phaseIndicator');
     const toastEl = document.getElementById('statusToast');
+    const resultOverlay = document.getElementById('resultOverlay');
 
     let toastTimeout;
 
@@ -669,6 +1054,19 @@
       document.getElementById('faseInput').value = phase;
       document.getElementById('responseTimeInput').value = responseTime;
 
+      document.getElementById('resultCardScore').innerText = score;
+      document.getElementById('resultCardAccuracy').innerText = accuracy;
+      document.getElementById('resultCardDuration').innerText = duration;
+      document.getElementById('resultCardPhase').innerText = phase;
+
+      resultReady = true;
+      resultOverlay.classList.add('is-open');
+      resultOverlay.setAttribute('aria-hidden', 'false');
+    }
+
+    function submitResult() {
+      if (!resultReady) return;
+
       document.getElementById('resultForm').submit();
     }
 
@@ -677,11 +1075,7 @@
     }
 
     function restartCurrentGame() {
-      if (gameSlug === 'tap-si-merah') {
-        initTapSiMerah();
-      }
-
-      if (gameSlug === 'antar-ke-rumah') {
+      if (gameSlug === 'antar-si-domba') {
         renderAntarRound();
       }
 
@@ -695,9 +1089,6 @@
         initUrutkanAngka();
       }
 
-      if (gameSlug === 'tangkap-warna') {
-        initTangkapWarna();
-      }
     }
 
 
@@ -705,13 +1096,12 @@
     // ─────────────────────────────────────────────
     // INIT
     // ─────────────────────────────────────────────
-    if (gameSlug === 'tap-si-merah') initTapSiMerah();
-    if (gameSlug === 'antar-ke-rumah') initAntarKeRumah();
+    if (gameSlug === 'antar-si-domba') initAntarSiDomba();
     if (gameSlug === 'pasang-kartu') initPasangKartu();
     if (gameSlug === 'urutkan-angka') initUrutkanAngka();
-    if (gameSlug === 'tangkap-warna') initTangkapWarna();
   </script>
 
+    @include('layout.footer')
 </body>
 
 </html>

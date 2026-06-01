@@ -30,6 +30,7 @@
     <p>Belum ada data permainan.</p>
     @endforelse
 
+    @include('layout.footer')
 </body>
 
 </html>

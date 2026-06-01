@@ -1086,46 +1086,6 @@
             color: #ffffff;
         }
 
-        
-
-        /* FOOTER */
-        .footer {
-            position: relative;
-            z-index: 5;
-            overflow: hidden;
-            background:
-                radial-gradient(circle at 18% 0%, rgba(130, 217, 255, 0.12), transparent 30%),
-                radial-gradient(circle at 82% 100%, rgba(123, 44, 255, 0.18), transparent 34%),
-                linear-gradient(135deg, #25313c 0%, #18232d 55%, #111a23 100%);
-            color: white;
-            padding: 38px 48px;
-            text-align: center;
-            font-size: 14px;
-            font-weight: 800;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: inset 0 10px 26px rgba(0, 0, 0, 0.20);
-        }
-
-        .footer::before {
-            content: "";
-            position: absolute;
-            left: 50%;
-            top: 0;
-            width: min(760px, 92%);
-            height: 1px;
-            transform: translateX(-50%);
-            background: linear-gradient(90deg, transparent, rgba(130, 217, 255, 0.85), rgba(123, 44, 255, 0.75), transparent);
-        }
-
-        .footer p {
-            position: relative;
-            z-index: 2;
-            max-width: 760px;
-            margin: 0 auto;
-            line-height: 1.7;
-            color: rgba(255, 255, 255, 0.88);
-        }
-
         /* RESPONSIVE DESKTOP KECIL */
         @media (max-width: 1100px) {
             .navbar {
@@ -1547,12 +1507,6 @@
             .faq-question small {
                 font-size: 9px;
             }
-
-
-            .footer {
-                padding: 32px 20px;
-                font-size: 12px;
-            }
         }
 
         /* HP KECIL */
@@ -1732,9 +1686,9 @@
 
             <div class="hero-actions reveal" style="transition-delay:0.2s">
                 @auth
-                    <a href="{{ route('pilih-peran') }}" class="btn-primary">Mulai Sekarang →</a>
+                    <a href="{{ route('pilih-peran') }}" class="btn-primary">Mulai</a>
                 @else
-                    <a href="{{ route('register') }}" class="btn-primary">Mulai Sekarang →</a>
+                    <a href="{{ route('register') }}" class="btn-primary">Mulai</a>
                 @endauth
 
             </div>
@@ -1755,29 +1709,19 @@
 
             <div class="cards game-cards">
                 <div class="card game-card reveal">
-                    <img src="{{ asset('images/games/game-tap-merah.png') }}" alt="Game Tap si Merah">
-                    <h3>Tap si Merah</h3>
-                    <p>Anak memilih lingkaran merah dan menghindari warna pengecoh. Melatih fokus, atensi visual, dan kecepatan respons.</p>
+                    <img src="{{ asset('images/games/antar-si-domba/bg_antar-si-domba.png') }}" alt="Game Antar si Domba">
+                    <h3>Antar si Domba</h3>
+                    <p>Anak menyeret domba ke rumah dengan warna yang sesuai. Melatih koordinasi mata dan tangan serta kemampuan mencocokkan warna.</p>
                 </div>
                 <div class="card game-card reveal" style="transition-delay:0.07s">
-                    <img src="{{ asset('images/games/game-antar-rumah.png') }}" alt="Game Antar ke Rumah">
-                    <h3>Antar ke Rumah</h3>
-                    <p>Anak menyeret objek ke tempat yang sesuai. Melatih koordinasi mata dan tangan serta kemampuan mencocokkan warna atau bentuk.</p>
-                </div>
-                <div class="card game-card reveal" style="transition-delay:0.14s">
                     <img src="{{ asset('images/games/game-pasang-kartu.png') }}" alt="Game Pasang Kartu">
                     <h3>Pasang Kartu</h3>
                     <p>Anak membuka kartu dan mencari pasangan gambar yang sama. Melatih daya ingat visual, konsentrasi, dan ketelitian.</p>
                 </div>
-                <div class="card game-card reveal" style="transition-delay:0.21s">
+                <div class="card game-card reveal" style="transition-delay:0.14s">
                     <img src="{{ asset('images/games/game-urut-angka.png') }}" alt="Game Urutkan Angka">
                     <h3>Urutkan Angka</h3>
                     <p>Anak memilih angka sesuai urutan yang benar. Melatih logika sederhana, fokus bertahap, dan pengenalan urutan angka.</p>
-                </div>
-                <div class="card game-card reveal" style="transition-delay:0.28s">
-                    <img src="{{ asset('images/games/game-tangkap-warna.png') }}" alt="Game Tangkap Warna">
-                    <h3>Tangkap Warna</h3>
-                    <p>Anak memilih warna sesuai instruksi yang muncul. Melatih kemampuan mengikuti instruksi dan perhatian visual.</p>
                 </div>
             </div>
 
@@ -1916,9 +1860,7 @@
             </div>
         </section>
 
-        <footer class="footer">
-            <p>© {{ date('Y') }} FocusPlay — Media latihan atensi dan motorik halus anak.</p>
-        </footer>
+        @include('layout.footer')
 
     </main>
 

@@ -57,25 +57,17 @@
         .page-bg {
             position: fixed;
             inset: 0;
-            z-index: -3;
-            background-color: #f7d6a8;
+            z-index: 0;
             background-image: url("{{ asset('images/hero-bg-desktop.webp') }}");
             background-size: cover;
             background-position: center top;
             background-repeat: no-repeat;
-        }
-
-        .page-bg::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background:
-                linear-gradient(to bottom,
-                    rgba(255, 248, 232, 0.12) 0%,
-                    rgba(255, 248, 232, 0.22) 45%,
-                    rgba(255, 236, 195, 0.50) 100%);
+            transform: translateZ(0);
+            will-change: transform;
             pointer-events: none;
         }
+
+
 
         .page {
             width: 100%;
@@ -552,31 +544,6 @@
             font-weight: 800;
         }
 
-        .footer {
-            position: relative;
-            z-index: 4;
-            overflow: hidden;
-            margin: 0 -24px;
-            background:
-                radial-gradient(circle at 18% 0%, rgba(130, 217, 255, 0.12), transparent 30%),
-                radial-gradient(circle at 82% 100%, rgba(123, 44, 255, 0.18), transparent 34%),
-                linear-gradient(135deg, #25313c 0%, #18232d 55%, #111a23 100%);
-            color: white;
-            padding: 36px 48px;
-            text-align: center;
-            font-size: 14px;
-            font-weight: 800;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: inset 0 10px 26px rgba(0, 0, 0, 0.20);
-        }
-
-        .footer p {
-            max-width: 760px;
-            margin: 0 auto;
-            line-height: 1.7;
-            color: rgba(255, 255, 255, 0.88);
-        }
-
         @media (max-width: 1100px) {
             .navbar {
                 width: 90%;
@@ -686,12 +653,6 @@
                 padding: 34px 22px;
                 border-radius: 28px;
             }
-
-            .footer {
-                margin: 0 -14px;
-                padding: 32px 20px;
-                font-size: 12px;
-            }
         }
 
         @media (max-width: 430px) {
@@ -720,8 +681,6 @@
 </head>
 
 <body>
-    <div class="page-bg"></div>
-
     <nav class="navbar">
         <div class="nav-left">
             <a href="{{ route('dashboard') }}">Dashboard</a>
@@ -755,6 +714,8 @@
     </div>
 
     <main class="page">
+        <div class="page-bg"></div>
+
         <div class="container">
             <a href="{{ route('pilih-peran') }}" class="page-back">&larr; Kembali</a>
 
@@ -810,9 +771,7 @@
         </div>
     </main>
 
-    <footer class="footer">
-        <p>© {{ date('Y') }} FocusPlay — Media latihan atensi dan motorik halus anak.</p>
-    </footer>
+    
 
     <script>
         const hamburger = document.getElementById('hamburger');
@@ -839,6 +798,7 @@
             });
         }
     </script>
+    @include('layout.footer')
 </body>
 
 </html>

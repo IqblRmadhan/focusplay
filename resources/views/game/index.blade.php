@@ -29,6 +29,7 @@
     <hr>
     @endforeach
 
+    @include('layout.footer')
 </body>
 
 </html>

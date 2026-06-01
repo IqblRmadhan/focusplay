@@ -51,7 +51,6 @@
         .page {
             width: 100%;
             min-height: 100vh;
-            background: #9ee7ff;
             overflow-x: clip;
             position: relative;
             display: flow-root;
@@ -63,7 +62,6 @@
             z-index: 0;
             pointer-events: none;
             overflow: hidden;
-            background: #9ee7ff;
         }
 
         .role-bg-layer img {
@@ -72,17 +70,6 @@
             min-height: 100vh;
             object-fit: cover;
             object-position: center top;
-        }
-
-        .role-bg-layer::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background:
-                linear-gradient(to bottom,
-                    rgba(60, 178, 225, 0.22) 0%,
-                    rgba(150, 229, 246, 0.08) 44%,
-                    rgba(64, 128, 75, 0.16) 100%);
         }
 
         .navbar {
@@ -387,9 +374,8 @@
         }
 
         .role-option.child {
-            background: #f3fde9;
-            border-color: rgba(130, 198, 111, 0.45);
-            box-shadow: 0 7px 0 rgba(93, 177, 81, 0.13), 0 14px 24px rgba(37, 49, 60, 0.08);
+            border-color: rgba(255, 153, 51, 0.35);
+            box-shadow: 0 7px 0 rgba(255, 143, 43, 0.18), 0 14px 24px rgba(37, 49, 60, 0.08);
         }
 
         .role-avatar {
@@ -398,21 +384,13 @@
             border-radius: 22px;
             display: grid;
             place-items: center;
-            font-family: 'Baloo 2', cursive;
-            font-weight: 900;
-            font-size: 23px;
-            color: white;
-            background:
-                radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.62), transparent 20%),
-                linear-gradient(145deg, #71b7ff, #326ed7);
-            box-shadow: inset 0 -6px 0 rgba(37, 49, 60, 0.12);
+            overflow: hidden;
         }
 
-        .child .role-avatar {
-            background:
-                radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.68), transparent 20%),
-                linear-gradient(145deg, var(--yellow), var(--peach));
-            color: #7a4c22;
+        .role-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .role-copy h3 {
@@ -452,13 +430,22 @@
             width: 34px;
             height: 34px;
             border-radius: 50%;
-            display: grid;
-            place-items: center;
-            background: var(--teal);
-            color: white;
-            font-size: 24px;
-            font-family: Arial, sans-serif;
-            box-shadow: 0 7px 16px rgba(79, 208, 187, 0.30);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            color: var(--dark);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+        }
+
+        .arrow::before {
+            content: "›";
+            display: block;
+            font-family: 'Baloo 2', cursive;
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1;
+            transform: translateY(-1px);
         }
 
         .helper {
@@ -489,43 +476,6 @@
             font-size: 12px;
             line-height: 1.45;
             font-weight: 800;
-        }
-
-        .footer {
-            position: relative;
-            z-index: 5;
-            overflow: hidden;
-            background:
-                radial-gradient(circle at 18% 0%, rgba(130, 217, 255, 0.12), transparent 30%),
-                radial-gradient(circle at 82% 100%, rgba(123, 44, 255, 0.18), transparent 34%),
-                linear-gradient(135deg, #25313c 0%, #18232d 55%, #111a23 100%);
-            color: white;
-            padding: 38px 48px;
-            text-align: center;
-            font-size: 14px;
-            font-weight: 800;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: inset 0 10px 26px rgba(0, 0, 0, 0.20);
-        }
-
-        .footer::before {
-            content: "";
-            position: absolute;
-            left: 50%;
-            top: 0;
-            width: min(760px, 92%);
-            height: 1px;
-            transform: translateX(-50%);
-            background: linear-gradient(90deg, transparent, rgba(130, 217, 255, 0.85), rgba(123, 44, 255, 0.75), transparent);
-        }
-
-        .footer p {
-            position: relative;
-            z-index: 2;
-            max-width: 760px;
-            margin: 0 auto;
-            line-height: 1.7;
-            color: rgba(255, 255, 255, 0.88);
         }
 
         @media (max-width: 1100px) {
@@ -599,11 +549,6 @@
 
             .role-card {
                 border-radius: 28px;
-            }
-
-            .footer {
-                padding: 32px 20px;
-                font-size: 12px;
             }
         }
 
@@ -691,21 +636,25 @@
 
                     <div class="role-list">
                         <a href="{{ route('dashboard') }}" class="role-option">
-                            <div class="role-avatar">OT</div>
+                            <div class="role-avatar">
+                                <img src="{{ asset('images/karakter/karakter_orangtua.png') }}" alt="Orang Tua">
+                            </div>
                             <div class="role-copy">
                                 <h3>Orang Tua</h3>
                                 <p>Pantau progres dan kelola aktivitas anak.</p>
                             </div>
-                            <div class="arrow">&rsaquo;</div>
+                            <div class="arrow" aria-hidden="true"></div>
                         </a>
 
                         <a href="{{ route('anak.index') }}" class="role-option child">
-                            <div class="role-avatar">AN</div>
+                            <div class="role-avatar">
+                                <img src="{{ asset('images/karakter/karakter_anak.png') }}" alt="Anak">
+                            </div>
                             <div class="role-copy">
                                 <h3>Anak</h3>
                                 <p>Mulai bermain dan latihan fokus.</p>
                             </div>
-                            <div class="arrow">&rsaquo;</div>
+                            <div class="arrow" aria-hidden="true"></div>
                         </a>
                     </div>
 
@@ -716,10 +665,6 @@
                 </section>
             </div>
         </section>
-
-        <footer class="footer">
-            <p>&copy; {{ date('Y') }} FocusPlay - Media latihan atensi dan motorik halus anak.</p>
-        </footer>
     </main>
 
     <script>
@@ -757,6 +702,7 @@
             if (event.key === 'Escape') closeMenu();
         });
     </script>
+    @include('layout.footer')
 </body>
 
 </html>

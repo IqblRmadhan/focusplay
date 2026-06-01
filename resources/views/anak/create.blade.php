@@ -412,31 +412,6 @@
             flex: 1;
         }
 
-        .footer {
-            position: relative;
-            z-index: 4;
-            overflow: hidden;
-            margin: 0 -24px;
-            background:
-                radial-gradient(circle at 18% 0%, rgba(130, 217, 255, 0.12), transparent 30%),
-                radial-gradient(circle at 82% 100%, rgba(123, 44, 255, 0.18), transparent 34%),
-                linear-gradient(135deg, #25313c 0%, #18232d 55%, #111a23 100%);
-            color: white;
-            padding: 36px 48px;
-            text-align: center;
-            font-size: 14px;
-            font-weight: 800;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: inset 0 10px 26px rgba(0, 0, 0, 0.20);
-        }
-
-        .footer p {
-            max-width: 760px;
-            margin: 0 auto;
-            line-height: 1.7;
-            color: rgba(255, 255, 255, 0.88);
-        }
-
         @media (max-width: 980px) {
             .form-shell {
                 grid-template-columns: 1fr;
@@ -524,12 +499,6 @@
 
             .actions {
                 flex-direction: column;
-            }
-
-            .footer {
-                margin: 0 -14px;
-                padding: 32px 20px;
-                font-size: 12px;
             }
         }
     </style>
@@ -631,9 +600,8 @@
         </div>
     </main>
 
-    <footer class="footer">
-        <p>&copy; {{ date('Y') }} FocusPlay - Media latihan atensi dan motorik halus anak.</p>
-    </footer>
+    
+    @include('layout.footer')
 </body>
 
 </html>
