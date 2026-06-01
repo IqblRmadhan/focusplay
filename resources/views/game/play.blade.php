@@ -38,6 +38,18 @@
       overflow: hidden;
     }
 
+    body.urutkan-angka-page {
+      background: #fff url("{{ asset('images/hero-bg-desktop.webp') }}") center / cover no-repeat fixed;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100vw;
+      height: 100dvh;
+      min-height: 100dvh;
+      overflow: hidden;
+    }
+
     .header {
       display: flex;
       align-items: center;
@@ -532,7 +544,13 @@
     .antar-si-domba-page .setting-info,
     .antar-si-domba-page #resultForm,
     .antar-si-domba-page .footer,
-    .antar-si-domba-page .phase-indicator {
+    .antar-si-domba-page .phase-indicator,
+    .urutkan-angka-page .header,
+    .urutkan-angka-page .stats-row,
+    .urutkan-angka-page .setting-info,
+    .urutkan-angka-page #resultForm,
+    .urutkan-angka-page .footer,
+    .urutkan-angka-page .phase-indicator {
       display: none;
     }
 
@@ -789,6 +807,309 @@
       filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.18));
     }
 
+    .urutkan-angka-page .game-area {
+      width: min(100vw, 56.25dvh, 430px);
+      height: min(100dvh, 177.7778vw, 764.44px);
+      min-height: 0;
+      margin: 0 auto;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      overflow: hidden;
+      aspect-ratio: 9 / 16;
+    }
+
+    .number-game {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background:
+        linear-gradient(to bottom, rgba(158, 231, 255, 0.04), rgba(255, 255, 255, 0.04)),
+        url("{{ asset('images/hero-bg-mobile.webp') }}") center / cover no-repeat;
+      user-select: none;
+    }
+
+    .number-game::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 22%;
+      background: linear-gradient(to top, rgba(63, 168, 73, 0.38), transparent);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .number-hud {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .number-menu-btn {
+      position: absolute;
+      left: 1.1%;
+      top: 2.2%;
+      width: 11.5%;
+      aspect-ratio: 1;
+      border: 0;
+      background: transparent url("{{ asset('images/games/btn_menu.png') }}") center / contain no-repeat;
+      cursor: pointer;
+      z-index: 12;
+    }
+
+    .number-stat {
+      position: absolute;
+      top: 2.4%;
+      width: 24.5%;
+      aspect-ratio: 18 / 7;
+      background-position: center;
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      font-size: min(4vw, 17px);
+      font-weight: 900;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.82);
+    }
+
+    .number-stat span {
+      position: absolute;
+      left: 55%;
+      top: 55%;
+      min-width: 2ch;
+      text-align: center;
+      line-height: 1;
+      transform: translate(-50%, -50%);
+    }
+
+    .number-stat-time {
+      left: 14.2%;
+      color: #5f3517;
+      background-image: url("{{ asset('images/games/latar_waktu.png') }}");
+    }
+
+    .number-stat-score {
+      left: 41.3%;
+      color: #123d74;
+      background-image: url("{{ asset('images/games/latar_skor.png') }}");
+    }
+
+    .number-stat-score span {
+      left: 53%;
+      top: 58%;
+    }
+
+    .number-stat-phase {
+      left: auto;
+      right: 3%;
+      color: #2f641b;
+      background-image: url("{{ asset('images/games/latar_fase.png') }}");
+    }
+
+    .number-stat-phase span {
+      left: 56%;
+    }
+
+    .number-stage {
+      position: absolute;
+      inset: 12% 5% 7%;
+      z-index: 3;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      align-items: center;
+      gap: 4%;
+    }
+
+    .number-guide {
+      justify-self: center;
+      max-width: 92%;
+      padding: 12px 16px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid rgba(255, 255, 255, 0.70);
+      box-shadow: 0 12px 28px rgba(37, 49, 60, 0.12);
+      text-align: center;
+      color: #7a4c22;
+    }
+
+    .number-guide h3 {
+      font-family: "Nunito", var(--font-sans, Arial, sans-serif);
+      font-size: clamp(22px, 6.2vw, 34px);
+      line-height: 1;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .number-guide p {
+      color: #6d523b;
+      font-size: clamp(12px, 3.5vw, 15px);
+      font-weight: 900;
+      line-height: 1.45;
+    }
+
+    .urutkan-angka-page .number-grid {
+      align-self: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: clamp(10px, 3.6vw, 16px);
+      justify-content: center;
+      align-items: center;
+      max-width: 96%;
+      margin: 0 auto;
+      padding: clamp(16px, 5vw, 24px);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.42);
+      border: 2px solid rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(3px);
+    }
+
+    .urutkan-angka-page .number-tile {
+      width: clamp(68px, 20vw, 92px);
+      height: clamp(68px, 20vw, 92px);
+      border: 4px solid rgba(255, 255, 255, 0.95);
+      border-radius: 22px;
+      color: #fff;
+      font-size: clamp(32px, 10vw, 52px);
+      font-weight: 900;
+      background: linear-gradient(180deg, #4fc3ff, #2157d8);
+      box-shadow: inset 0 -8px 0 rgba(8, 60, 154, 0.22), 0 12px 0 rgba(22, 91, 177, 0.20), 0 18px 28px rgba(37, 49, 60, 0.18);
+      text-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
+      transition: transform 0.14s ease, filter 0.14s ease, opacity 0.2s ease, background 0.15s ease;
+    }
+
+    .urutkan-angka-page .number-tile:nth-child(2n) {
+      background: linear-gradient(180deg, #a9df4a, #4b9b32);
+      box-shadow: inset 0 -8px 0 rgba(48, 103, 28, 0.22), 0 12px 0 rgba(75, 127, 82, 0.20), 0 18px 28px rgba(37, 49, 60, 0.18);
+    }
+
+    .urutkan-angka-page .number-tile:nth-child(3n) {
+      background: linear-gradient(180deg, #ffdd00, #ff9658);
+      box-shadow: inset 0 -8px 0 rgba(201, 123, 42, 0.22), 0 12px 0 rgba(255, 150, 88, 0.22), 0 18px 28px rgba(37, 49, 60, 0.18);
+    }
+
+    .urutkan-angka-page .number-tile:nth-child(4n) {
+      background: linear-gradient(180deg, #b67cff, #7b2cff);
+      box-shadow: inset 0 -8px 0 rgba(83, 58, 183, 0.22), 0 12px 0 rgba(83, 58, 183, 0.20), 0 18px 28px rgba(37, 49, 60, 0.18);
+    }
+
+    .urutkan-angka-page .number-tile:hover {
+      transform: translateY(-7px) scale(1.04);
+      filter: brightness(1.08);
+    }
+
+    .urutkan-angka-page .number-tile:active {
+      transform: translateY(2px) scale(0.98);
+    }
+
+    .number-menu-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.24);
+      z-index: 30;
+    }
+
+    .number-menu-overlay.is-open {
+      display: flex;
+    }
+
+    .number-menu-panel {
+      width: 50%;
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7%;
+      padding: 12% 9%;
+      background: transparent url("{{ asset('images/games/latar_menu.png') }}") center / contain no-repeat;
+    }
+
+    .number-menu-action {
+      width: 100%;
+      height: 55%;
+      border: 0;
+      background-color: transparent;
+      background-position: center;
+      background-size: contain;
+      background-repeat: no-repeat;
+      cursor: pointer;
+    }
+
+    .number-menu-continue {
+      background-image: url("{{ asset('images/games/btn_lanjutkan.png') }}");
+    }
+
+    .number-menu-about {
+      background-image: url("{{ asset('images/games/btn_tentang.png') }}");
+    }
+
+    .number-menu-exit {
+      background-image: url("{{ asset('images/games/btn_keluar.png') }}");
+    }
+
+    .number-about {
+      position: absolute;
+      left: 50%;
+      bottom: 10%;
+      display: none;
+      z-index: 32;
+      width: 84%;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #422611;
+      font-size: 14px;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      transform: translateX(-50%);
+    }
+
+    .number-about.is-open {
+      display: block;
+    }
+
+    .number-finish-btn {
+      justify-self: center;
+      width: min(82%, 320px);
+      min-height: 46px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffdd00, #ff9658);
+      color: #25313c;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 7px 0 rgba(255, 150, 88, 0.22), 0 14px 22px rgba(37, 49, 60, 0.12);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .number-finish-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 9px 0 rgba(255, 150, 88, 0.24), 0 18px 26px rgba(37, 49, 60, 0.16);
+    }
+
+    @media (max-width: 430px) {
+      .number-stat {
+        font-size: 15px;
+      }
+
+      .number-guide {
+        padding: 10px 13px;
+      }
+
+      .urutkan-angka-page .number-tile {
+        width: clamp(62px, 19vw, 80px);
+        height: clamp(62px, 19vw, 80px);
+        font-size: clamp(30px, 9vw, 46px);
+      }
+    }
+
     @keyframes sheepPulse {
       50% {
         transform: scale(1.16);
@@ -807,7 +1128,7 @@
   </style>
 </head>
 
-<body class="{{ $game->slug == 'antar-si-domba' ? 'antar-si-domba-page' : '' }}">
+<body class="{{ $game->slug == 'antar-si-domba' ? 'antar-si-domba-page' : ($game->slug == 'urutkan-angka' ? 'urutkan-angka-page' : '') }}">
 
   <div class="header">
     <a class="back-btn" href="{{ route('game.show', ['slug' => $game->slug, 'anak_id' => $anak->id]) }}">
