@@ -591,7 +591,6 @@
             <a href="{{ route('home') }}#fitur" onclick="closeMenu()">Fitur</a>
             <a href="{{ route('home') }}#faq" onclick="closeMenu()">FAQ</a>
             <a href="{{ route('dashboard') }}" onclick="closeMenu()">Dashboard</a>
-            <a href="{{ route('anak.index') }}" class="btn-mobile-daftar" onclick="closeMenu()">Pilih Anak</a>
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
                 <button type="submit">Logout</button>

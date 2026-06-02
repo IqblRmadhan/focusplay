@@ -13,6 +13,10 @@ use Illuminate\Validation\Rule;
 
 class GameController extends Controller
 {
+    private const ADAPTIVE_UP_THRESHOLD = 5;
+    private const ADAPTIVE_DOWN_THRESHOLD = 3;
+    private const ADAPTIVE_SUCCESS_ACCURACY = 80;
+
     private const ACTIVE_GAME_SLUGS = [
         'antar-si-domba',
         'pasang-kartu',
@@ -84,6 +88,50 @@ class GameController extends Controller
         $sesi->update([
             'ai_message' => $aiMessage,
         ]);
+
+        $setting = GameSetting::firstOrCreate(
+            [ 'anak_id' => $anak->id ],
+            [ 'batas_waktu' => 60, 'mode_adaptif' => false, 'naik_threshold' => self::ADAPTIVE_UP_THRESHOLD, 'turun_threshold' => self::ADAPTIVE_DOWN_THRESHOLD, 'fase_terkini' => 1 ]
+        );
+
+        if ($setting->mode_adaptif) {
+            $recent = GameSession::where('anak_id', $anak->id)
+                ->where('game_id', $request->game_id)
+                ->latest()
+                ->take(self::ADAPTIVE_UP_THRESHOLD)
+                ->get();
+
+            $consecutiveSuccess = 0;
+            $consecutiveFail = 0;
+
+            // Count consecutive results from newest backwards
+            foreach ($recent as $rs) {
+                if ($rs->akurasi >= self::ADAPTIVE_SUCCESS_ACCURACY) {
+                    if ($consecutiveFail > 0) break;
+                    $consecutiveSuccess++;
+                } else {
+                    if ($consecutiveSuccess > 0) break;
+                    $consecutiveFail++;
+                }
+            }
+
+            $faseChanged = null;
+
+            if ($consecutiveSuccess >= self::ADAPTIVE_UP_THRESHOLD) {
+                $setting->fase_terkini = $setting->fase_terkini + 1;
+                $faseChanged = 'up';
+            } elseif ($consecutiveFail >= self::ADAPTIVE_DOWN_THRESHOLD) {
+                $setting->fase_terkini = max(1, $setting->fase_terkini - 1);
+                $faseChanged = 'down';
+            }
+
+            if ($faseChanged) {
+                $setting->save();
+                $note = $faseChanged === 'up' ? 'Fase naik satu tingkat berdasarkan performa.' : 'Fase turun satu tingkat berdasarkan performa.';
+                $sesi->update(['ai_message' => $aiMessage . ' ' . $note]);
+            }
+        }
+
         return redirect()->route('game.hasil', $sesi->id);
     }
 
@@ -114,6 +162,10 @@ class GameController extends Controller
             ],
             [
                 'batas_waktu' => 60,
+                'mode_adaptif' => false,
+                'naik_threshold' => self::ADAPTIVE_UP_THRESHOLD,
+                'turun_threshold' => self::ADAPTIVE_DOWN_THRESHOLD,
+                'fase_terkini' => 1,
             ]
         );
 

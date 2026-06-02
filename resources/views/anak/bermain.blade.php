@@ -88,8 +88,13 @@
             display: flex;
             gap: 16px;
             align-items: center;
+            min-width: 132px;
             font-size: 13px;
             font-weight: 900;
+        }
+
+        .nav-right {
+            justify-content: flex-end;
         }
 
         .brand {
@@ -169,12 +174,6 @@
             box-shadow: 0 8px 0 rgba(45, 125, 45, 0.28), 0 16px 26px rgba(20, 80, 35, 0.18);
         }
 
-        .btn-play:hover {
-            color: #ffffff !important;
-            background: linear-gradient(135deg, #2157d8, #4fd0bb) !important;
-            box-shadow: 0 11px 0 rgba(33, 87, 216, 0.24), 0 20px 34px rgba(37, 49, 60, 0.22) !important;
-            letter-spacing: 0.2px;
-        }
 
         .btn-play:active {
             transform: translateY(1px);
@@ -184,14 +183,36 @@
         .page {
             width: 100%;
             min-height: 100vh;
-            padding: 132px 24px 76px;
+            padding: 150px 24px 76px;
             position: relative;
             z-index: 1;
         }
 
         .container {
-            width: min(1080px, 100%);
+            width: min(1000px, 100%);
             margin: 0 auto;
+        }
+
+        .page-back {
+            display: inline-flex;
+            align-items: center;
+            width: max-content;
+            margin-bottom: 20px;
+            padding: 11px 18px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.88);
+            border: 2px solid rgba(201, 123, 42, 0.16);
+            color: var(--brown);
+            font-size: 13px;
+            font-weight: 900;
+            box-shadow: 0 8px 22px rgba(113, 73, 38, 0.10);
+            transition: 0.25s ease;
+        }
+
+        .page-back:hover {
+            transform: translateY(-2px);
+            color: var(--blue);
+            border-color: rgba(33, 87, 216, 0.20);
         }
 
         .hero {
@@ -282,76 +303,74 @@
         .game-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 22px;
+            gap: 20px;
             align-items: stretch;
         }
 
         .game-card {
-            min-height: 430px;
-            border-radius: 32px;
+            min-height: 0;
+            padding: 16px;
+            border-radius: 22px;
             background: var(--paper);
             border: 2px solid rgba(255, 255, 255, 0.82);
-            box-shadow: 8px 10px 0 rgba(255, 150, 88, 0.16), 0 18px 34px rgba(121, 80, 42, 0.13);
-            overflow: hidden;
+            box-shadow: 6px 7px 0 rgba(255, 150, 88, 0.14), 0 14px 26px rgba(121, 80, 42, 0.12);
             display: flex;
             flex-direction: column;
+            gap: 12px;
             transition: transform 0.24s ease, box-shadow 0.24s ease;
         }
 
         .game-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 10px 14px 0 rgba(255, 150, 88, 0.15), 0 24px 42px rgba(121, 80, 42, 0.18);
+            transform: translateY(-5px);
+            box-shadow: 7px 9px 0 rgba(255, 150, 88, 0.14), 0 18px 32px rgba(121, 80, 42, 0.16);
         }
 
         .game-head {
-            padding: 16px 22px 0;
+            padding: 0;
         }
 
         .game-head h2 {
             font-family: 'Baloo 2', cursive;
             color: var(--brown);
-            font-size: clamp(25px, 2.4vw, 30px);
+            font-size: clamp(22px, 2vw, 26px);
             line-height: 1.05;
             font-weight: 900;
-            margin-bottom: 8px;
+            margin: 0;
         }
 
         .game-thumb {
-            height: clamp(165px, 16vw, 200px);
-            margin: 22px 22px 0;
-            border-radius: 24px;
-            overflow: hidden;
-            padding: clamp(14px, 1.6vw, 18px);
-            background: linear-gradient(180deg, #ddf7ff, #fff4de);
+            width: 100%;
+            border-radius: 16px;
             display: grid;
             place-items: center;
         }
 
         .game-thumb img {
-            width: auto;
-            max-width: 88%;
-            height: auto;
-            max-height: 88%;
+            width: 70%;
+            height: 70%;
             object-fit: contain;
             object-position: center;
-            filter: drop-shadow(0 14px 18px rgba(37, 49, 60, 0.14));
+            border-radius: 20px;
         }
 
         .game-body {
             flex: 1;
-            padding: 0 22px 22px;
+            padding: 0;
             display: flex;
             flex-direction: column;
+            gap: 12px;
         }
 
         .game-body p {
             color: var(--soft-brown);
-            line-height: 1.65;
-            font-size: 15px;
+            line-height: 1.55;
+            font-size: 14px;
             font-weight: 800;
-            min-height: 74px;
+            margin: 0;
+        }
+
+        .game-body .btn-play {
             margin-top: auto;
-            margin-bottom: 16px;
         }
 
         .empty-box {
@@ -385,7 +404,7 @@
             }
 
             .container {
-                width: min(820px, 100%);
+                width: min(740px, 100%);
             }
 
             .game-grid {
@@ -393,11 +412,7 @@
             }
 
             .game-card {
-                min-height: 430px;
-            }
-
-            .game-thumb {
-                height: 190px;
+                padding: 16px;
             }
         }
 
@@ -434,7 +449,7 @@
             }
 
             .page {
-                padding-top: 112px;
+                padding-top: 132px;
             }
 
             .hero {
@@ -453,7 +468,7 @@
 
         @media (max-width: 640px) {
             .page {
-                padding: 96px 14px 54px;
+                padding: 112px 14px 54px;
             }
 
             .navbar {
@@ -461,10 +476,7 @@
                 padding: 12px 14px;
             }
 
-            .nav-left .btn-soft {
-                padding-inline: 13px;
-            }
-
+            .nav-left,
             .nav-right {
                 display: none;
             }
@@ -493,37 +505,17 @@
 
             .game-grid {
                 grid-template-columns: 1fr;
-                max-width: 390px;
+                max-width: 340px;
                 margin: 0 auto;
             }
 
             .game-card {
-                min-height: 0;
-                border-radius: 28px;
+                border-radius: 20px;
+                padding: 14px;
             }
 
             .game-thumb {
-                height: 176px;
-                margin-inline: 18px;
-                border-radius: 22px;
-            }
-
-            .game-thumb img {
-                max-width: 84%;
-                max-height: 84%;
-            }
-
-            .game-head,
-            .game-body {
-                padding-inline: 18px;
-            }
-
-            .game-body {
-                padding-bottom: 18px;
-            }
-
-            .game-body p {
-                min-height: 0;
+                border-radius: 14px;
             }
 
             .empty-box {
@@ -536,12 +528,6 @@
             .navbar {
                 width: 94%;
                 border-radius: 22px;
-            }
-
-            .nav-left .btn-soft {
-                min-height: 40px;
-                padding: 9px 12px;
-                font-size: 13px;
             }
 
             .brand {
@@ -572,11 +558,7 @@
             }
 
             .game-head h2 {
-                font-size: 25px;
-            }
-
-            .game-thumb {
-                height: 155px;
+                font-size: 22px;
             }
         }
     </style>
@@ -585,9 +567,9 @@
 <body>
     @php
         $gameImages = [
-            'antar-si-domba' => 'images/games/game-antar-rumah.png',
-            'pasang-kartu' => 'images/games/game-pasang-kartu.png',
-            'urutkan-angka' => 'images/games/game-urut-angka.png',
+            'antar-si-domba' => 'images/games/antar-si-domba/icon_antar_si_domba.png',
+            'pasang-kartu' => 'images/games/antar-si-domba/icon_antar_si_domba.png',
+            'urutkan-angka' => 'images/games/antar-si-domba/icon_antar_si_domba.png',
         ];
 
         $avatar = $anak->karakter ?: 'karakter_biru.png';
@@ -596,9 +578,7 @@
     <div class="page-bg"></div>
 
     <nav class="navbar">
-        <div class="nav-left">
-            <a href="{{ route('pilih-peran') }}" class="btn-soft">&larr; Kembali</a>
-        </div>
+        <div class="nav-left"></div>
 
         <a href="{{ route('home') }}" class="brand">
             <img src="{{ asset('images/logo.webp') }}" alt="Logo FocusPlay">
@@ -612,6 +592,8 @@
 
     <main class="page">
         <div class="container">
+            <a href="{{ route('pilih-peran') }}" class="page-back">&larr; Kembali</a>
+
             <section class="hero">
                 <div>
                     <span class="badge">Pilih Permainan</span>

@@ -27,6 +27,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/anak/{id}/bermain', [AnakController::class, 'bermain'])->name('anak.bermain');
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard/export/pdf', [DashboardController::class, 'exportPdf'])->name('dashboard.export.pdf');
+    Route::get('/dashboard/export/excel', [DashboardController::class, 'exportExcel'])->name('dashboard.export.excel');
 
     Route::get('/game', [GameController::class, 'index'])->name('game.index');
     Route::get('/game/{slug}/main', [GameController::class, 'play'])->name('game.play');
