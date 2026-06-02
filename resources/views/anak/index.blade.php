@@ -59,7 +59,7 @@
         .page-bg {
             position: fixed;
             inset: 0;
-            z-index: 0;
+            z-index: -2;
             background-image: url("{{ asset('images/hero-bg-desktop.webp') }}");
             background-size: cover;
             background-position: center top;
@@ -162,7 +162,6 @@
 
         .btn,
         .btn-outline,
-        .btn-dark,
         .btn-green,
         .btn-peach {
             border: none;
@@ -191,17 +190,6 @@
             color: white !important;
             transform: translateY(-3px);
             box-shadow: 0 8px 20px rgba(33, 87, 216, 0.25);
-        }
-
-        .btn-dark {
-            background: linear-gradient(135deg, var(--dark), #17212c);
-            color: white;
-            box-shadow: 0 7px 0 rgba(37, 49, 60, 0.16);
-        }
-
-        .btn-dark:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 0 rgba(37, 49, 60, 0.14), 0 16px 28px rgba(37, 49, 60, 0.14);
         }
 
         .btn-green {
@@ -322,6 +310,8 @@
             width: 100%;
             max-width: 1120px;
             margin: 0 auto 78px;
+            position: relative;
+            z-index: 2;
         }
 
         .hero {
@@ -382,26 +372,26 @@
         }
 
         .page-back {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             width: max-content;
             margin-bottom: 20px;
             padding: 11px 18px;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.94);
-            border: 2px solid rgba(33, 87, 216, 0.18);
-            color: var(--hero-ink);
+            background: rgba(255, 255, 255, 0.96);
+            border: 2px solid rgba(201, 123, 42, 0.26);
+            color: var(--brown);
             font-size: 13px;
             font-weight: 900;
-            box-shadow: 0 8px 22px rgba(33, 87, 216, 0.12);
-            position: sticky;
-            top: 124px;
-            z-index: 50;
+            position: relative;
+            z-index: 3;
+            box-shadow: 0 8px 22px rgba(113, 73, 38, 0.14);
             transition: 0.25s ease;
         }
 
         .page-back:hover {
             transform: translateY(-2px);
+            background: #ffffff;
             color: var(--accent-blue);
             border-color: rgba(33, 87, 216, 0.20);
         }
@@ -605,10 +595,6 @@
                 padding-top: 112px;
             }
 
-            .page-back {
-                top: 100px;
-            }
-
             .page-bg {
                 background-image: url("{{ asset('images/hero-bg-mobile.webp') }}");
                 background-size: cover;
@@ -631,10 +617,6 @@
             .mobile-menu {
                 top: 82px;
                 right: 4%;
-            }
-
-            .page-back {
-                top: 88px;
             }
 
             .hero h1 {
@@ -697,7 +679,10 @@
 <body>
     <nav class="navbar">
         <div class="nav-left">
-            <a href="{{ route('dashboard') }}">Dashboard</a>
+            <a href="{{ route('home') }}#home">Home</a>
+            <a href="{{ route('home') }}#fitur">Fitur</a>
+            <a href="{{ route('home') }}#faq">FAQ</a>
+            
         </div>
 
         <a href="{{ route('home') }}" class="brand">
@@ -706,10 +691,9 @@
         </a>
 
         <div class="nav-right">
-            <a class="btn-outline" href="{{ route('anak.create') }}">Tambah Anak</a>
             <form action="{{ route('logout') }}" method="POST" class="logout-form">
                 @csrf
-                <button type="submit" class="btn-dark">Logout</button>
+                <button type="submit" class="btn-outline">Logout</button>
             </form>
         </div>
 
@@ -719,8 +703,9 @@
     </nav>
 
     <div class="mobile-menu" id="mobileMenu">
-        <a href="{{ route('dashboard') }}">Dashboard Orang Tua</a>
-        <a href="{{ route('anak.create') }}" class="mobile-highlight">+ Tambah Anak</a>
+        <a href="{{ route('home') }}#home" onclick="closeMenu()">Home</a>
+        <a href="{{ route('home') }}#fitur" onclick="closeMenu()">Fitur</a>
+        <a href="{{ route('home') }}#faq" onclick="closeMenu()">FAQ</a>
         <form action="{{ route('logout') }}" method="POST">
             @csrf
             <button type="submit">Logout</button>

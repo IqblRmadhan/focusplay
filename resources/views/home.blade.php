@@ -1709,7 +1709,7 @@
 
             <div class="cards game-cards">
                 <div class="card game-card reveal">
-                    <img src="{{ asset('images/games/antar-si-domba/bg_antar-si-domba.png') }}" alt="Game Antar si Domba">
+                    <img src="{{ asset('images/games/antar-si-domba/icon_antar_si_domba.png') }}" alt="Game Antar si Domba">
                     <h3>Antar si Domba</h3>
                     <p>Anak menyeret domba ke rumah dengan warna yang sesuai. Melatih koordinasi mata dan tangan serta kemampuan mencocokkan warna.</p>
                 </div>

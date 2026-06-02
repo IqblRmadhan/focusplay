@@ -29,7 +29,7 @@
         'urutkan-angka' => 'Urutan angka dan ketelitian',
     ];
 
-    $previewImage = $gameImages[$game->slug] ?? 'images/games/game-antar-rumah.png';
+    $previewImage = $gameImages[$game->slug] ?? 'images/games/antar-si-domba/icon_antar_si_domba.png';
     $instructions = $gameInstructions[$game->slug] ?? ['Ikuti instruksi permainan dengan baik.', 'Selesaikan tantangan sampai waktu habis.', 'Minta pendampingan orang tua bila diperlukan.'];
     $focusText = $gameFocus[$game->slug] ?? 'Latihan atensi dan ketelitian';
 @endphp
@@ -80,7 +80,7 @@
 
         .page {
             min-height: 100vh;
-            padding: 112px 24px 56px;
+            padding: 20px 24px 56px;
         }
 
         .shell {
@@ -91,37 +91,49 @@
         .navbar {
             width: 82%;
             max-width: 1180px;
+            margin: 28px auto 0;
             display: flex;
             align-items: center;
             justify-content: space-between;
             padding: 14px 24px;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.76);
+            background: rgba(255, 255, 255, 0.74);
             box-shadow: 0 10px 30px rgba(37, 49, 60, 0.13);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            position: fixed;
-            top: 28px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 50;
+            position: sticky;
+            top: 18px;
+            z-index: 100;
+            transition: 0.3s ease;
         }
 
         .nav-left,
         .nav-right {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 24px;
             font-size: 13px;
             font-weight: 900;
         }
 
+        .nav-left a,
+        .nav-right a {
+            transition: 0.25s ease;
+            letter-spacing: 0.2px;
+        }
+
+        .nav-left a:hover,
+        .nav-right a:hover {
+            color: var(--blue);
+            transform: translateY(-2px);
+        }
+
         .brand {
+            width: auto;
             min-width: 150px;
             height: 64px;
-            padding: 8px 18px 8px 10px;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.84);
+            background: rgba(255, 255, 255, 0.82);
             border: 2px solid rgba(33, 87, 216, 0.12);
             display: flex;
             align-items: center;
@@ -131,20 +143,165 @@
             left: 50%;
             top: 50%;
             transform: translate(-50%, -50%);
+            padding: 8px 18px 8px 10px;
+            transition: 0.25s ease;
             box-shadow: 0 8px 20px rgba(37, 49, 60, 0.08);
+        }
+
+        .brand:hover {
+            transform: translate(-50%, -50%) scale(1.04);
         }
 
         .brand img {
             width: 44px;
             height: 44px;
             object-fit: contain;
+            flex-shrink: 0;
         }
 
         .brand span {
             font-family: 'Baloo 2', cursive;
             font-size: 17px;
             font-weight: 900;
+            color: var(--dark);
             white-space: nowrap;
+            letter-spacing: -0.3px;
+        }
+
+        .logout-form {
+            display: inline-flex;
+        }
+
+        .btn-outline {
+            padding: 10px 24px;
+            border: 2px solid var(--blue);
+            color: var(--blue);
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 999px;
+            font-weight: 900;
+            font-family: 'Nunito', sans-serif;
+            transition: 0.25s ease;
+            letter-spacing: 0.2px;
+            cursor: pointer;
+        }
+
+        .btn-outline:hover {
+            background: var(--blue);
+            color: white !important;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(33, 87, 216, 0.25);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 12px;
+            transition: 0.2s ease;
+            background: none;
+            border: none;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2.5px;
+            background: var(--dark);
+            border-radius: 4px;
+            transition: 0.3s ease;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(7.5px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-7.5px) rotate(-45deg);
+        }
+
+        .mobile-menu {
+            display: block;
+            position: fixed;
+            top: 92px;
+            right: max(24px, calc((100vw - 1180px) / 2));
+            width: 260px;
+            padding: 18px;
+            background: rgba(255, 248, 235, 0.96);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            z-index: 9999;
+            border-radius: 26px;
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 18px 40px rgba(37, 49, 60, 0.22);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-12px) scale(0.96);
+            transform-origin: top right;
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+        }
+
+        .mobile-menu.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .mobile-menu a,
+        .mobile-menu button {
+            width: 100%;
+            color: var(--dark);
+            font-size: 16px;
+            font-weight: 900;
+            font-family: 'Nunito', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 13px 14px;
+            border-radius: 18px;
+            transition: 0.2s ease;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .mobile-menu a:hover,
+        .mobile-menu button:hover {
+            color: var(--blue);
+            background: rgba(33, 87, 216, 0.08);
+            transform: translateX(4px);
+        }
+
+        .mobile-menu .btn-mobile-daftar {
+            justify-content: center;
+            margin-top: 10px;
+            background: linear-gradient(135deg, var(--yellow) 0%, var(--peach) 100%);
+            color: #fff;
+            box-shadow: 0 8px 18px rgba(255, 150, 88, 0.20);
+        }
+
+        .mobile-menu .close-btn {
+            display: none;
+        }
+
+        .mobile-menu::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            right: 24px;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 248, 235, 0.96);
+            transform: rotate(45deg);
+            border-left: 2px solid rgba(255, 255, 255, 0.85);
+            border-top: 2px solid rgba(255, 255, 255, 0.85);
         }
 
         .btn-soft,
@@ -169,6 +326,18 @@
 
         .btn-soft:hover {
             transform: translateY(-3px);
+        }
+
+        .back-wrap {
+            width: min(760px, 100%);
+            margin: 22px auto 18px;
+        }
+
+        .back-wrap .btn-soft {
+            min-height: 34px;
+            padding: 8px 14px;
+            font-size: 12px;
+            box-shadow: 0 5px 14px rgba(113, 73, 38, 0.10);
         }
 
         .player-pill {
@@ -199,7 +368,7 @@
         .intro {
             display: flex;
             flex-direction: column;
-            gap: 22px;
+            gap: 15px;
         }
 
         .eyebrow {
@@ -336,6 +505,7 @@
             display: grid;
             gap: 12px;
             list-style: none;
+            font-size: 15px;
         }
 
         .steps li {
@@ -360,20 +530,33 @@
             box-shadow: 0 5px 0 rgba(255, 150, 88, 0.22);
         }
 
-        @media (max-width: 860px) {
+        @media (max-width: 1100px) {
+            .navbar {
+                width: 90%;
+                margin-top: 24px;
+            }
+        }
+
+        @media (max-width: 900px) {
             body {
                 background-image: url("{{ asset('images/hero-bg-mobile.webp') }}");
                 background-attachment: scroll;
             }
 
             .page {
-                padding: 112px 14px 42px;
+                padding: 18px 14px 42px;
             }
 
             .navbar {
-                width: 92%;
-                top: 18px;
-                border-radius: 28px;
+                width: 90%;
+                top: 16px;
+                padding: 14px 22px;
+                border-radius: 32px;
+            }
+
+            .nav-left,
+            .nav-right {
+                display: none;
             }
 
             .brand {
@@ -381,6 +564,11 @@
                 transform: none;
                 height: 54px;
                 min-width: auto;
+                padding: 7px 16px 7px 8px;
+            }
+
+            .brand:hover {
+                transform: scale(1.03);
             }
 
             .brand img {
@@ -390,6 +578,10 @@
 
             .brand span {
                 font-size: 16px;
+            }
+
+            .hamburger {
+                display: flex;
             }
 
             .hero {
@@ -406,23 +598,28 @@
             }
         }
 
-        @media (max-width: 560px) {
-            .page {
-                padding-top: 96px;
-            }
-
+        @media (max-width: 620px) {
             .navbar {
-                top: 14px;
-                padding: 12px 14px;
+                width: 92%;
+                margin-top: 14px;
+                padding: 14px 18px;
+                border-radius: 24px;
             }
 
-            .nav-right {
-                display: none;
+            .mobile-menu {
+                top: 82px;
+                right: 4%;
+                width: min(300px, 92vw);
+            }
+
+            .back-wrap .btn-soft {
+                min-height: 32px;
+                padding: 7px 12px;
+                font-size: 11px;
             }
 
             .brand {
                 height: 48px;
-                padding: 6px 13px 6px 7px;
             }
 
             .brand img {
@@ -443,7 +640,7 @@
             }
 
             .intro {
-                gap: 22px;
+                gap: 20px;
             }
 
             .hero-main {
@@ -466,9 +663,24 @@
 </head>
 
 <body>
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="close-btn" id="closeMenu">x</span>
+        <a href="{{ route('home') }}#home" onclick="closeMenu()">Home</a>
+        <a href="{{ route('home') }}#fitur" onclick="closeMenu()">Fitur</a>
+        <a href="{{ route('home') }}#faq" onclick="closeMenu()">FAQ</a>
+        <a href="{{ route('dashboard') }}" onclick="closeMenu()">Dashboard</a>
+        <a href="{{ route('anak.bermain', $anak->id) }}" class="btn-mobile-daftar" onclick="closeMenu()">Kembali</a>
+        <form action="{{ route('logout') }}" method="POST">
+            @csrf
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+
     <nav class="navbar" aria-label="Navigasi halaman game">
         <div class="nav-left">
-            <a class="btn-soft" href="{{ route('anak.bermain', $anak->id) }}">&larr; Kembali</a>
+            <a href="{{ route('home') }}#home">Home</a>
+            <a href="{{ route('home') }}#fitur">Fitur</a>
+            <a href="{{ route('home') }}#faq">FAQ</a>
         </div>
 
         <a class="brand" href="{{ route('home') }}">
@@ -477,9 +689,21 @@
         </a>
 
         <div class="nav-right">
-            <div class="player-pill">{{ $anak->nama }}</div>
+            <a href="{{ route('dashboard') }}">Dashboard</a>
+            <form class="logout-form" action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button class="btn-outline" type="submit">Logout</button>
+            </form>
         </div>
+
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
     </nav>
+
+    <div class="back-wrap">
+        <a class="btn-soft" href="{{ route('anak.bermain', $anak->id) }}">&larr; Kembali</a>
+    </div>
 
     <main class="page">
         <div class="shell">
@@ -535,6 +759,42 @@
     </main>
 
     @include('layout.footer')
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMenuBtn = document.getElementById('closeMenu');
+
+        if (hamburger && mobileMenu) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('open');
+                mobileMenu.classList.toggle('open');
+                document.body.style.overflow = '';
+            });
+        }
+
+        if (closeMenuBtn) {
+            closeMenuBtn.addEventListener('click', closeMenu);
+        }
+
+        function closeMenu() {
+            if (hamburger) hamburger.classList.remove('open');
+            if (mobileMenu) mobileMenu.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('click', (event) => {
+            if (!mobileMenu || !hamburger) return;
+
+            if (!mobileMenu.contains(event.target) && !hamburger.contains(event.target)) {
+                closeMenu();
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') closeMenu();
+        });
+    </script>
 </body>
 
 </html>
