@@ -1613,6 +1613,298 @@
             opacity: 1;
             transform: translateY(0);
         }
+        /* Rapikan section permainan agar kartu sejajar dan berada di tengah. */
+        .games-grid,
+        .game-grid,
+        .game-list,
+        .permainan-grid,
+        .permainan-list {
+            width: min(100%, 980px) !important;
+            margin: 46px auto 0 !important;
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 280px)) !important;
+            justify-content: center !important;
+            align-items: stretch !important;
+            gap: 28px !important;
+        }
+
+        .game-card,
+        .games-card,
+        .permainan-card {
+            width: 100% !important;
+            height: 100% !important;
+            min-height: 470px;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+
+        .game-card img,
+        .games-card img,
+        .permainan-card img {
+            width: 100% !important;
+            aspect-ratio: 1 / 1 !important;
+            object-fit: cover !important;
+        }
+
+        .game-card h3,
+        .games-card h3,
+        .permainan-card h3 {
+            min-height: 34px;
+        }
+
+        .game-card p,
+        .games-card p,
+        .permainan-card p {
+            flex: 1;
+        }
+
+        @media (max-width: 1024px) {
+            .games-grid,
+            .game-grid,
+            .game-list,
+            .permainan-grid,
+            .permainan-list {
+                width: min(100%, 640px) !important;
+                grid-template-columns: repeat(2, minmax(0, 280px)) !important;
+                gap: 24px !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .games-grid,
+            .game-grid,
+            .game-list,
+            .permainan-grid,
+            .permainan-list {
+                width: min(100%, 330px) !important;
+                grid-template-columns: 1fr !important;
+                gap: 20px !important;
+                margin-top: 34px !important;
+            }
+
+            .game-card,
+            .games-card,
+            .permainan-card {
+                min-height: 0;
+            }
+        }
+
+        /* Section kartu permainan di landing page. */
+        div:has(> article:has(img[src*="game-antar"])):has(> article:has(img[src*="game-pasang"])):has(> article:has(img[src*="game-urut"])),
+        div:has(> div:has(img[src*="game-antar"])):has(> div:has(img[src*="game-pasang"])):has(> div:has(img[src*="game-urut"])) {
+            width: min(100%, 920px) !important;
+            margin: 48px auto 0 !important;
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 280px)) !important;
+            justify-content: center !important;
+            align-items: stretch !important;
+            gap: 28px !important;
+        }
+
+        article:has(img[src*="game-antar"]),
+        article:has(img[src*="game-pasang"]),
+        article:has(img[src*="game-urut"]),
+        div:has(> img[src*="game-antar"]),
+        div:has(> img[src*="game-pasang"]),
+        div:has(> img[src*="game-urut"]) {
+            width: 100% !important;
+            max-width: 280px !important;
+        }
+
+        article:has(img[src*="game-antar"]) img,
+        article:has(img[src*="game-pasang"]) img,
+        article:has(img[src*="game-urut"]) img,
+        div:has(> img[src*="game-antar"]) > img,
+        div:has(> img[src*="game-pasang"]) > img,
+        div:has(> img[src*="game-urut"]) > img {
+            width: 100% !important;
+            height: auto !important;
+            aspect-ratio: 1 / 1 !important;
+            object-fit: cover !important;
+        }
+
+        @media (max-width: 980px) {
+            div:has(> article:has(img[src*="game-antar"])):has(> article:has(img[src*="game-pasang"])):has(> article:has(img[src*="game-urut"])),
+            div:has(> div:has(img[src*="game-antar"])):has(> div:has(img[src*="game-pasang"])):has(> div:has(img[src*="game-urut"])) {
+                width: min(100%, 620px) !important;
+                grid-template-columns: repeat(2, minmax(0, 280px)) !important;
+                gap: 24px !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            div:has(> article:has(img[src*="game-antar"])):has(> article:has(img[src*="game-pasang"])):has(> article:has(img[src*="game-urut"])),
+            div:has(> div:has(img[src*="game-antar"])):has(> div:has(img[src*="game-pasang"])):has(> div:has(img[src*="game-urut"])) {
+                width: min(100%, 320px) !important;
+                grid-template-columns: 1fr !important;
+                gap: 20px !important;
+            }
+
+            article:has(img[src*="game-antar"]),
+            article:has(img[src*="game-pasang"]),
+            article:has(img[src*="game-urut"]),
+            div:has(> img[src*="game-antar"]),
+            div:has(> img[src*="game-pasang"]),
+            div:has(> img[src*="game-urut"]) {
+                max-width: 320px !important;
+            }
+        }
+
+        section:has(img[src*="game-antar-rumah"]):has(img[src*="game-pasang-kartu"]):has(img[src*="game-urut-angka"]) {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            text-align: center;
+        }
+
+        section:has(img[src*="game-antar-rumah"]):has(img[src*="game-pasang-kartu"]):has(img[src*="game-urut-angka"]) > div:has(img[src*="game-antar-rumah"]),
+        section:has(img[src*="game-antar-rumah"]):has(img[src*="game-pasang-kartu"]):has(img[src*="game-urut-angka"]) div:has(> article img[src*="game-antar-rumah"]),
+        section:has(img[src*="game-antar-rumah"]):has(img[src*="game-pasang-kartu"]):has(img[src*="game-urut-angka"]) div:has(> div img[src*="game-antar-rumah"]) {
+            width: min(100%, 920px) !important;
+            margin: 48px auto 0 !important;
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 280px)) !important;
+            justify-content: center !important;
+            justify-items: stretch !important;
+            align-items: stretch !important;
+            gap: 28px !important;
+            transform: none !important;
+            left: auto !important;
+            right: auto !important;
+        }
+
+        section:has(img[src*="game-antar-rumah"]) article,
+        section:has(img[src*="game-antar-rumah"]) div:has(> img[src*="game-antar-rumah"]),
+        section:has(img[src*="game-antar-rumah"]) div:has(> img[src*="game-pasang-kartu"]),
+        section:has(img[src*="game-antar-rumah"]) div:has(> img[src*="game-urut-angka"]) {
+            text-align: left;
+        }
+
+        @media (max-width: 980px) {
+            section:has(img[src*="game-antar-rumah"]):has(img[src*="game-pasang-kartu"]):has(img[src*="game-urut-angka"]) > div:has(img[src*="game-antar-rumah"]),
+            section:has(img[src*="game-antar-rumah"]):has(img[src*="game-pasang-kartu"]):has(img[src*="game-urut-angka"]) div:has(> article img[src*="game-antar-rumah"]),
+            section:has(img[src*="game-antar-rumah"]):has(img[src*="game-pasang-kartu"]):has(img[src*="game-urut-angka"]) div:has(> div img[src*="game-antar-rumah"]) {
+                width: min(100%, 620px) !important;
+                grid-template-columns: repeat(2, minmax(0, 280px)) !important;
+                gap: 24px !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            section:has(img[src*="game-antar-rumah"]):has(img[src*="game-pasang-kartu"]):has(img[src*="game-urut-angka"]) > div:has(img[src*="game-antar-rumah"]),
+            section:has(img[src*="game-antar-rumah"]):has(img[src*="game-pasang-kartu"]):has(img[src*="game-urut-angka"]) div:has(> article img[src*="game-antar-rumah"]),
+            section:has(img[src*="game-antar-rumah"]):has(img[src*="game-pasang-kartu"]):has(img[src*="game-urut-angka"]) div:has(> div img[src*="game-antar-rumah"]) {
+                width: min(100%, 320px) !important;
+                grid-template-columns: 1fr !important;
+                gap: 20px !important;
+            }
+        }
+
+        section:has(img[src*="game-antar-rumah"]):has(img[src*="game-pasang-kartu"]):has(img[src*="game-urut-angka"]) {
+            width: 100vw !important;
+            max-width: none !important;
+            margin-left: calc(50% - 50vw) !important;
+            margin-right: calc(50% - 50vw) !important;
+            padding-left: 24px !important;
+            padding-right: 24px !important;
+        }
+
+        section:has(img[src*="game-antar-rumah"]):has(img[src*="game-pasang-kartu"]):has(img[src*="game-urut-angka"]) :is(.game-cards, .games-cards, .game-card-grid, .games-card-grid, .game-list, .games-list, .permainan-grid, .permainan-list, .cards, .card-grid) {
+            width: min(100%, 920px) !important;
+            max-width: 920px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 280px)) !important;
+            justify-content: center !important;
+            justify-items: stretch !important;
+            align-items: stretch !important;
+            gap: 28px !important;
+        }
+
+        section:has(img[src*="game-antar-rumah"]):has(img[src*="game-pasang-kartu"]):has(img[src*="game-urut-angka"]) > div:last-child {
+            width: min(100%, 920px) !important;
+            max-width: 920px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 280px)) !important;
+            justify-content: center !important;
+            justify-items: stretch !important;
+            align-items: stretch !important;
+            gap: 28px !important;
+        }
+
+        @media (max-width: 980px) {
+            section:has(img[src*="game-antar-rumah"]):has(img[src*="game-pasang-kartu"]):has(img[src*="game-urut-angka"]) :is(.game-cards, .games-cards, .game-card-grid, .games-card-grid, .game-list, .games-list, .permainan-grid, .permainan-list, .cards, .card-grid),
+            section:has(img[src*="game-antar-rumah"]):has(img[src*="game-pasang-kartu"]):has(img[src*="game-urut-angka"]) > div:last-child {
+                width: min(100%, 620px) !important;
+                grid-template-columns: repeat(2, minmax(0, 280px)) !important;
+                gap: 24px !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            section:has(img[src*="game-antar-rumah"]):has(img[src*="game-pasang-kartu"]):has(img[src*="game-urut-angka"]) {
+                padding-left: 14px !important;
+                padding-right: 14px !important;
+            }
+
+            section:has(img[src*="game-antar-rumah"]):has(img[src*="game-pasang-kartu"]):has(img[src*="game-urut-angka"]) :is(.game-cards, .games-cards, .game-card-grid, .games-card-grid, .game-list, .games-list, .permainan-grid, .permainan-list, .cards, .card-grid),
+            section:has(img[src*="game-antar-rumah"]):has(img[src*="game-pasang-kartu"]):has(img[src*="game-urut-angka"]) > div:last-child {
+                width: min(100%, 320px) !important;
+                grid-template-columns: 1fr !important;
+                gap: 20px !important;
+            }
+        }
+        .support .cards.game-cards {
+            width: min(100%, 920px) !important;
+            max-width: 920px !important;
+            margin: 48px auto 0 !important;
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 280px)) !important;
+            justify-content: center !important;
+            justify-items: stretch !important;
+            align-items: stretch !important;
+            gap: 28px !important;
+        }
+
+        .support .cards.game-cards .card.game-card {
+            width: 100% !important;
+            max-width: 280px !important;
+            min-height: 470px;
+            margin: 0 !important;
+        }
+
+        .support .cards.game-cards .card.game-card img {
+            width: 100% !important;
+            aspect-ratio: 1 / 1 !important;
+            object-fit: cover !important;
+        }
+
+        @media (max-width: 980px) {
+            .support .cards.game-cards {
+                width: min(100%, 620px) !important;
+                max-width: 620px !important;
+                grid-template-columns: repeat(2, minmax(0, 280px)) !important;
+                gap: 24px !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .support .cards.game-cards {
+                width: min(100%, 320px) !important;
+                max-width: 320px !important;
+                grid-template-columns: 1fr !important;
+                gap: 20px !important;
+                margin-top: 34px !important;
+            }
+
+            .support .cards.game-cards .card.game-card {
+                max-width: 320px !important;
+                min-height: 0;
+            }
+        }
     </style>
 </head>
 
