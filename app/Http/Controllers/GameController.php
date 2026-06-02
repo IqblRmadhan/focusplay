@@ -13,6 +13,10 @@ use Illuminate\Validation\Rule;
 
 class GameController extends Controller
 {
+    private const ADAPTIVE_UP_THRESHOLD = 5;
+    private const ADAPTIVE_DOWN_THRESHOLD = 3;
+    private const ADAPTIVE_SUCCESS_ACCURACY = 80;
+
     private const ACTIVE_GAME_SLUGS = [
         'antar-si-domba',
         'pasang-kartu',
@@ -85,22 +89,16 @@ class GameController extends Controller
             'ai_message' => $aiMessage,
         ]);
 
-        // Adaptive mode logic: if enabled, inspect recent sessions and adjust fase_terkini
         $setting = GameSetting::firstOrCreate(
             [ 'anak_id' => $anak->id ],
-            [ 'batas_waktu' => 60, 'mode_adaptif' => false, 'naik_threshold' => 5, 'turun_threshold' => 3, 'fase_terkini' => 1 ]
+            [ 'batas_waktu' => 60, 'mode_adaptif' => false, 'naik_threshold' => self::ADAPTIVE_UP_THRESHOLD, 'turun_threshold' => self::ADAPTIVE_DOWN_THRESHOLD, 'fase_terkini' => 1 ]
         );
 
         if ($setting->mode_adaptif) {
-            // Define what counts as a successful session. Adjust if desired.
-            $successAccuracy = 80; // akurasi >= 80% considered "benar"
-
-            $maxCheck = max($setting->naik_threshold, $setting->turun_threshold, 10);
-
             $recent = GameSession::where('anak_id', $anak->id)
                 ->where('game_id', $request->game_id)
                 ->latest()
-                ->take($maxCheck)
+                ->take(self::ADAPTIVE_UP_THRESHOLD)
                 ->get();
 
             $consecutiveSuccess = 0;
@@ -108,7 +106,7 @@ class GameController extends Controller
 
             // Count consecutive results from newest backwards
             foreach ($recent as $rs) {
-                if ($rs->akurasi >= $successAccuracy) {
+                if ($rs->akurasi >= self::ADAPTIVE_SUCCESS_ACCURACY) {
                     if ($consecutiveFail > 0) break;
                     $consecutiveSuccess++;
                 } else {
@@ -119,10 +117,10 @@ class GameController extends Controller
 
             $faseChanged = null;
 
-            if ($consecutiveSuccess >= $setting->naik_threshold) {
+            if ($consecutiveSuccess >= self::ADAPTIVE_UP_THRESHOLD) {
                 $setting->fase_terkini = $setting->fase_terkini + 1;
                 $faseChanged = 'up';
-            } elseif ($consecutiveFail >= $setting->turun_threshold) {
+            } elseif ($consecutiveFail >= self::ADAPTIVE_DOWN_THRESHOLD) {
                 $setting->fase_terkini = max(1, $setting->fase_terkini - 1);
                 $faseChanged = 'down';
             }
@@ -165,8 +163,8 @@ class GameController extends Controller
             [
                 'batas_waktu' => 60,
                 'mode_adaptif' => false,
-                'naik_threshold' => 5,
-                'turun_threshold' => 3,
+                'naik_threshold' => self::ADAPTIVE_UP_THRESHOLD,
+                'turun_threshold' => self::ADAPTIVE_DOWN_THRESHOLD,
                 'fase_terkini' => 1,
             ]
         );

@@ -2,14 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\GameSessionsExport;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Anak;
 use App\Models\GameSession;
 use App\Models\GameSetting;
 use ArielMejiaDev\LarapexCharts\LarapexChart;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\CarbonPeriod;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
+use Maatwebsite\Excel\Facades\Excel;
 
 class DashboardController extends Controller
 {
@@ -105,5 +109,48 @@ class DashboardController extends Controller
             'setting',
             'chart'
         ));
+    }
+
+    public function exportPdf(Request $request)
+    {
+        [$anak, $sessions, $averageAccuracy] = $this->exportData($request);
+        $filename = $this->exportFilename($anak, 'pdf');
+
+        return Pdf::loadView('dashboard.exports.sessions-pdf', [
+            'anak' => $anak,
+            'sessions' => $sessions,
+            'averageAccuracy' => $averageAccuracy,
+        ])->setPaper('a4', 'landscape')->download($filename);
+    }
+
+    public function exportExcel(Request $request)
+    {
+        [$anak, $sessions] = $this->exportData($request);
+
+        return Excel::download(
+            new GameSessionsExport($sessions),
+            $this->exportFilename($anak, 'xlsx')
+        );
+    }
+
+    private function exportData(Request $request): array
+    {
+        $anak = Anak::where('user_id', Auth::id())
+            ->where('id', $request->query('anak_id'))
+            ->firstOrFail();
+
+        $sessions = GameSession::with('game')
+            ->where('anak_id', $anak->id)
+            ->latest()
+            ->get();
+
+        $averageAccuracy = (float) ($sessions->avg('akurasi') ?? 0);
+
+        return [$anak, $sessions, $averageAccuracy];
+    }
+
+    private function exportFilename(Anak $anak, string $extension): string
+    {
+        return 'riwayat-sesi-' . Str::slug($anak->nama) . '-' . now()->format('Ymd-His') . '.' . $extension;
     }
 }

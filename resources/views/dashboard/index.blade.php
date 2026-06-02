@@ -447,8 +447,16 @@
         }
 
         .metric-card,
-        .panel,
         .empty-box {
+            background: var(--paper);
+            border-radius: 28px;
+            border: 2px solid rgba(255, 255, 255, 0.78);
+            box-shadow: 8px 10px 0 rgba(255, 150, 88, 0.14), 0 16px 30px rgba(121, 80, 42, 0.11);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .panel {
             background: var(--paper);
             border-radius: 28px;
             border: 2px solid rgba(255, 255, 255, 0.78);
@@ -525,7 +533,6 @@
             justify-content: space-between;
             gap: 16px;
             align-items: flex-start;
-            margin-bottom: 18px;
         }
 
         .panel h2,
@@ -648,8 +655,8 @@
             color: #7b5b42;
             font-size: 12px;
             font-weight: 900;
-            cursor: not-allowed;
-            opacity: 0.78;
+            cursor: pointer;
+            opacity: 1;
         }
 
         .history-export-btn.is-ready {
@@ -1408,11 +1415,6 @@
                                     <button id="openHistoryModal" class="btn btn-outline" type="button">Lihat Riwayat Sesi</button>
                                 </div>
                             </div>
-
-                            <p>
-                                Tekan tombol untuk melihat tabel lengkap dalam pop-up tanpa membuat halaman dashboard
-                                menjadi terlalu panjang.
-                            </p>
                         </section>
                     </div>
 
@@ -1446,17 +1448,9 @@
                                 </div>
 
                                 <div id="adaptiveOptions" style="margin-top:8px; {{ $setting->mode_adaptif ? '' : 'display:none;' }}">
-                                    <label for="naik_threshold">Kenaikan fase (benar berurutan)</label>
-                                    <div class="setting-unit">
-                                        <input type="number" id="naik_threshold" name="naik_threshold" class="setting-input" value="{{ $setting->naik_threshold ?? 5 }}" min="1" max="100">
-                                        <small>kali</small>
-                                    </div>
-
-                                    <label for="turun_threshold">Penurunan fase (salah berurutan)</label>
-                                    <div class="setting-unit">
-                                        <input type="number" id="turun_threshold" name="turun_threshold" class="setting-input" value="{{ $setting->turun_threshold ?? 3 }}" min="1" max="100">
-                                        <small>kali</small>
-                                    </div>
+                                    <small style="display:block; color:#7b5b42; font-weight:800; line-height:1.6;">
+                                        Saat aktif, fase permainan otomatis naik setelah 5 kali benar berurutan dan turun setelah 3 kali salah berurutan.
+                                    </small>
                                 </div>
 
                                 <button type="submit" class="btn btn-green">Simpan Pengaturan</button>
@@ -1482,9 +1476,9 @@
                                     <span>{{ $sesiTerakhir ? 'Terakhir ' . $sesiTerakhir->created_at->timezone('Asia/Makassar')->format('d M Y H:i') . ' WITA' : 'Belum ada sesi' }}</span>
                                 </div>
                                 <div class="history-export-actions" aria-label="Aksi export riwayat sesi">
-                                    <button type="button" class="history-export-btn" data-export-format="pdf" disabled>Export PDF</button>
-                                    <button type="button" class="history-export-btn" data-export-format="excel" disabled>Export Excel</button>
-                                    <span class="history-export-note-small">Tombol ini siap disambungkan ke vendor export nanti.</span>
+                                    <a class="history-export-btn is-ready" href="{{ route('dashboard.export.pdf', ['anak_id' => $anakDipilih->id]) }}">Export PDF</a>
+                                    <a class="history-export-btn is-ready" href="{{ route('dashboard.export.excel', ['anak_id' => $anakDipilih->id]) }}">Export Excel</a>
+                                    <span class="history-export-note-small">Download riwayat sesi anak aktif.</span>
                                 </div>
                             </div>
                             <button type="button" class="history-close" id="closeHistoryModal" aria-label="Tutup riwayat sesi">&times;</button>
@@ -1734,7 +1728,6 @@
             }));
         };
 
-        // Toggle adaptive options visibility
         const modeAdaptifCheckbox = document.getElementById('mode_adaptif');
         const adaptiveOptions = document.getElementById('adaptiveOptions');
         if (modeAdaptifCheckbox && adaptiveOptions) {
