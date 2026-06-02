@@ -37,6 +37,10 @@
             overflow-x: hidden;
         }
 
+        body.modal-open {
+            overflow: hidden;
+        }
+
         a {
             color: inherit;
             text-decoration: none;
@@ -80,7 +84,7 @@
             min-height: 100vh;
             padding: 132px 24px 0;
             position: relative;
-            z-index: 1;
+            z-index: auto;
         }
 
         .navbar {
@@ -509,6 +513,7 @@
 
         .panel {
             padding: 24px;
+            overflow: hidden;
         }
 
         .panel + .panel {
@@ -552,6 +557,403 @@
             border-radius: 22px;
             border: 1px solid rgba(37, 49, 60, 0.08);
             background: rgba(255, 255, 255, 0.74);
+        }
+
+        .history-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 30000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 86px 28px 28px;
+            background: rgba(37, 49, 60, 0.42);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .history-modal.is-open {
+            display: flex;
+        }
+
+        .history-dialog {
+            width: min(1160px, calc(100vw - 56px));
+            max-height: calc(100vh - 114px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.97);
+            border: 2px solid rgba(255, 255, 255, 0.86);
+            box-shadow: 0 26px 70px rgba(37, 49, 60, 0.28);
+        }
+
+        .history-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 18px;
+            padding: 18px 22px 14px;
+            border-bottom: 1px solid rgba(37, 49, 60, 0.08);
+            background: linear-gradient(135deg, rgba(255, 244, 222, 0.92), rgba(255, 255, 255, 0.96));
+        }
+
+        .history-modal-header h2 {
+            font-family: 'Baloo 2', cursive;
+            color: #7a4c22;
+            font-size: 26px;
+            line-height: 1.05;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+
+        .history-modal-header p {
+            color: #7b5b42;
+            line-height: 1.6;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .history-modal-summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .history-modal-summary span {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 11px;
+            border-radius: 999px;
+            background: white;
+            border: 1px solid rgba(37, 49, 60, 0.08);
+            color: #7a4c22;
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .history-export-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .history-export-btn {
+            border: 1px solid rgba(37, 49, 60, 0.08);
+            border-radius: 999px;
+            padding: 7px 11px;
+            background: rgba(255, 255, 255, 0.66);
+            color: #7b5b42;
+            font-size: 12px;
+            font-weight: 900;
+            cursor: not-allowed;
+            opacity: 0.78;
+        }
+
+        .history-export-btn.is-ready {
+            cursor: pointer;
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        .history-export-note-small {
+            display: flex;
+            align-items: center;
+            color: #7b5b42;
+            font-size: 12px;
+            font-weight: 800;
+            opacity: 0.82;
+        }
+
+        .history-close {
+            width: 40px;
+            height: 40px;
+            flex: 0 0 auto;
+            border: 2px solid rgba(37, 49, 60, 0.10);
+            border-radius: 50%;
+            background: white;
+            color: #7a4c22;
+            font-size: 26px;
+            line-height: 1;
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .history-close:hover {
+            transform: translateY(-2px);
+            color: white;
+            background: var(--accent-blue);
+            border-color: var(--accent-blue);
+        }
+
+        .history-table-wrap {
+            display: none;
+        }
+
+        .history-table {
+            table-layout: fixed;
+            min-width: 1040px;
+        }
+
+        .history-table caption {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+        }
+
+        .history-table thead th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: #fff4de;
+            color: #7a4c22;
+            font-size: 12px;
+            padding: 12px 14px;
+        }
+
+        .history-table tbody tr:nth-child(even) {
+            background: rgba(255, 248, 235, 0.58);
+        }
+
+        .history-table td {
+            color: #4b5965;
+            vertical-align: middle;
+            padding: 12px 14px;
+        }
+
+        .history-date {
+            color: #7a4c22;
+            font-weight: 900;
+        }
+
+        .history-date span,
+        .history-note span {
+            display: block;
+            color: #7b5b42;
+            font-size: 12px;
+            font-weight: 800;
+            opacity: 0.82;
+        }
+
+        .history-accuracy {
+            display: inline-flex;
+            min-width: 62px;
+            justify-content: center;
+            padding: 7px 10px;
+            border-radius: 999px;
+            background: #e8f7ef;
+            color: #2f6f45;
+            font-weight: 900;
+        }
+
+        .history-accuracy.low {
+            background: #fff0df;
+            color: #b65f1f;
+        }
+
+        .history-number {
+            font-family: 'Baloo 2', cursive;
+            color: #25313c;
+            font-size: 20px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .history-note {
+            line-height: 1.55;
+        }
+
+        .history-note summary {
+            width: max-content;
+            max-width: 100%;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: #edf6ff;
+            color: var(--accent-blue);
+            font-size: 12px;
+            font-weight: 900;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .history-note summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .history-note-text {
+            max-height: 150px;
+            overflow-y: auto;
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 14px;
+            background: #fffaf1;
+            color: #4b5965;
+            font-size: 13px;
+            line-height: 1.6;
+            font-weight: 800;
+            white-space: normal;
+        }
+
+        .history-export-meta {
+            display: none;
+        }
+
+        .history-table th:nth-child(1),
+        .history-table td:nth-child(1) {
+            width: 128px;
+        }
+
+        .history-table th:nth-child(2),
+        .history-table td:nth-child(2) {
+            width: 150px;
+        }
+
+        .history-table th:nth-child(3),
+        .history-table td:nth-child(3) {
+            width: 90px;
+            text-align: center;
+        }
+
+        .history-table th:nth-child(4),
+        .history-table td:nth-child(4),
+        .history-table th:nth-child(5),
+        .history-table td:nth-child(5),
+        .history-table th:nth-child(6),
+        .history-table td:nth-child(6),
+        .history-table th:nth-child(7),
+        .history-table td:nth-child(7) {
+            width: 86px;
+            text-align: center;
+        }
+
+        .history-table th:nth-child(8),
+        .history-table td:nth-child(8) {
+            width: auto;
+        }
+
+        .history-session-cards {
+            display: block;
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 18px;
+            background: linear-gradient(180deg, #fffaf1 0%, #ffffff 100%);
+        }
+
+        .history-session-card {
+            display: grid;
+            gap: 14px;
+            padding: 18px;
+            border-radius: 20px;
+            background: white;
+            border: 1px solid rgba(37, 49, 60, 0.08);
+            box-shadow: 0 10px 22px rgba(121, 80, 42, 0.08);
+        }
+
+        .history-session-card + .history-session-card {
+            margin-top: 12px;
+        }
+
+        .history-card-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .history-card-title {
+            display: grid;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .history-card-date {
+            color: #7a4c22;
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        .history-card-date span {
+            display: block;
+            color: #7b5b42;
+            font-size: 12px;
+            font-weight: 800;
+            opacity: 0.82;
+            margin-top: 2px;
+        }
+
+        .history-card-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .history-card-stat {
+            min-width: 0;
+            padding: 12px;
+            border-radius: 14px;
+            background: #fff4de;
+        }
+
+        .history-card-stat span {
+            display: block;
+            color: #7b5b42;
+            font-size: 11px;
+            font-weight: 900;
+            margin-bottom: 4px;
+        }
+
+        .history-card-stat strong {
+            color: #25313c;
+            font-size: 16px;
+            font-weight: 900;
+        }
+
+        .history-card-note {
+            color: #51606d;
+            line-height: 1.55;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .history-card-note details {
+            border-radius: 16px;
+            background: #f8fbff;
+            border: 1px solid rgba(33, 87, 216, 0.08);
+            overflow: hidden;
+        }
+
+        .history-card-note summary {
+            padding: 12px 14px;
+            color: var(--accent-blue);
+            font-weight: 900;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .history-card-note summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .history-card-note-text {
+            max-height: 170px;
+            overflow-y: auto;
+            padding: 0 14px 14px;
+            color: #4b5965;
+        }
+
+        .history-empty {
+            padding: 40px 28px;
+            text-align: center;
+            color: #7b5b42;
+            font-weight: 900;
+            background: white;
         }
 
         table {
@@ -722,6 +1124,24 @@
             }
         }
 
+        @media (max-width: 760px) {
+            .history-modal {
+                padding: 80px 12px 12px;
+                align-items: stretch;
+            }
+
+            .history-dialog {
+                width: 100%;
+                height: calc(100vh - 92px);
+                max-height: none;
+                border-radius: 20px;
+            }
+
+            .history-card-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
         @media (max-width: 620px) {
             .page {
                 padding: 96px 14px 0;
@@ -767,6 +1187,96 @@
             .empty-box {
                 padding: 34px 22px;
                 border-radius: 28px;
+            }
+
+            .history-modal-header {
+                padding: 18px;
+            }
+
+            .history-modal-header h2 {
+                font-size: 24px;
+            }
+
+            .history-modal-header p {
+                font-size: 13px;
+            }
+
+            .history-close {
+                width: 38px;
+                height: 38px;
+                font-size: 24px;
+            }
+
+            .history-modal-summary {
+                gap: 6px;
+            }
+
+            .history-export-actions {
+                display: none;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .navbar,
+            .page-bg,
+            .page,
+            .history-close,
+            .history-export-actions,
+            .history-session-cards {
+                display: none !important;
+            }
+
+            .history-modal,
+            .history-modal.is-open {
+                position: static;
+                display: block;
+                padding: 0;
+                background: white;
+                backdrop-filter: none;
+            }
+
+            .history-dialog {
+                width: 100%;
+                max-height: none;
+                border: none;
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            .history-modal-header {
+                padding: 0 0 12px;
+                border-bottom: 1px solid #ddd;
+                background: white;
+            }
+
+            .history-table-wrap {
+                display: block;
+                overflow: visible;
+            }
+
+            .history-table {
+                min-width: 0;
+                table-layout: auto;
+            }
+
+            .history-table thead th {
+                position: static;
+                background: #f5f5f5;
+            }
+
+            .history-note details {
+                display: none;
+            }
+
+            .history-export-meta {
+                display: block;
+                color: #222;
+                font-size: 11px;
+                line-height: 1.45;
             }
         }
     </style>
@@ -828,7 +1338,7 @@
 
                 @if ($anaks->count() > 0)
                     <form action="{{ route('dashboard') }}" method="GET" class="child-picker">
-                        <label for="anak_id">Profil anak aktif</label>
+                        <label for="anak_id">Pilih profil anak</label>
                         <select name="anak_id" id="anak_id" onchange="this.form.submit()">
                             @foreach ($anaks as $anak)
                                 <option value="{{ $anak->id }}"
@@ -875,48 +1385,34 @@
                         <section class="panel">
                             <div class="panel-header">
                                 <div>
+                                    <h2>Akurasi Per Hari</h2>
+                                    <p>Grafik rata-rata akurasi permainan per hari dalam 14 hari terakhir.</p>
+                                </div>
+                            </div>
+                            @if(isset($chart) && $chart)
+                                {!! $chart->container() !!}
+                            @else
+                                <div style="text-align:center; padding:50px; color:#999;">
+                                    Belum ada data akurasi untuk ditampilkan
+                                </div>
+                            @endif
+                        </section>
+
+                        <section class="panel">
+                            <div class="panel-header">
+                                <div>
                                     <h2>Riwayat Sesi</h2>
                                     <p>Daftar permainan yang sudah diselesaikan oleh {{ $anakDipilih->nama }}.</p>
                                 </div>
-                                
+                                <div>
+                                    <button id="openHistoryModal" class="btn btn-outline" type="button">Lihat Riwayat Sesi</button>
+                                </div>
                             </div>
 
-                            @if ($riwayat->count() > 0)
-                                <div class="table-wrap">
-                                    <table>
-                                        <thead>
-                                            <tr>
-                                                <th>No</th>
-                                                <th>Game</th>
-                                                <th>Durasi</th>
-                                                <th>Skor</th>
-                                                <th>Akurasi</th>
-                                                <th>Fase</th>
-                                                <th>Response Time</th>
-                                                <th>Catatan AI</th>
-                                                <th>Tanggal</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @foreach ($riwayat as $index => $sesi)
-                                                <tr>
-                                                    <td>{{ $index + 1 }}</td>
-                                                    <td><span class="pill">{{ $sesi->game->nama_game ?? '-' }}</span></td>
-                                                    <td>{{ $sesi->durasi }} detik</td>
-                                                    <td>{{ $sesi->skor }}</td>
-                                                    <td>{{ $sesi->akurasi }}%</td>
-                                                    <td>{{ $sesi->fase }}</td>
-                                                    <td>{{ $sesi->response_time ?? '-' }}</td>
-                                                    <td>{{ $sesi->ai_message ?? '-' }}</td>
-                                                    <td>{{ $sesi->created_at->timezone('Asia/Makassar')->format('d-m-Y H:i') }}</td>
-                                                </tr>
-                                            @endforeach
-                                        </tbody>
-                                    </table>
-                                </div>
-                            @else
-                                <p>Belum ada sesi. Ajak anak bermain dulu ya.</p>
-                            @endif
+                            <p>
+                                Tekan tombol untuk melihat tabel lengkap dalam pop-up tanpa membuat halaman dashboard
+                                menjadi terlalu panjang.
+                            </p>
                         </section>
                     </div>
 
@@ -943,28 +1439,188 @@
                                     <small>detik</small>
                                 </div>
 
+                                <label for="mode_adaptif" style="margin-top:8px;">Mode Adaptif</label>
+                                <div class="setting-unit">
+                                    <input type="checkbox" id="mode_adaptif" name="mode_adaptif" value="1" {{ $setting->mode_adaptif ? 'checked' : '' }}>
+                                    <small style="margin-left:10px; font-weight:800;">Nyalakan logika adaptif fase</small>
+                                </div>
+
+                                <div id="adaptiveOptions" style="margin-top:8px; {{ $setting->mode_adaptif ? '' : 'display:none;' }}">
+                                    <label for="naik_threshold">Kenaikan fase (benar berurutan)</label>
+                                    <div class="setting-unit">
+                                        <input type="number" id="naik_threshold" name="naik_threshold" class="setting-input" value="{{ $setting->naik_threshold ?? 5 }}" min="1" max="100">
+                                        <small>kali</small>
+                                    </div>
+
+                                    <label for="turun_threshold">Penurunan fase (salah berurutan)</label>
+                                    <div class="setting-unit">
+                                        <input type="number" id="turun_threshold" name="turun_threshold" class="setting-input" value="{{ $setting->turun_threshold ?? 3 }}" min="1" max="100">
+                                        <small>kali</small>
+                                    </div>
+                                </div>
+
                                 <button type="submit" class="btn btn-green">Simpan Pengaturan</button>
                             </form>
                         </section>
 
-                        <section class="panel">
-                            <h3>Kelola Profil</h3>
-                            <p>Profil aktif: <b>{{ $anakDipilih->nama }}</b></p>
-
-                            <div class="profile-actions">
-                                <a href="{{ route('anak.create') }}" class="btn btn-peach">Tambah Anak</a>
-
-                                <form action="{{ route('anak.destroy', $anakDipilih->id) }}" method="POST"
-                                    onsubmit="return confirm('Yakin ingin menghapus profil anak ini? Semua riwayat permainan anak ini juga akan terhapus.')">
-                                    @csrf
-                                    @method('DELETE')
-
-                                    <button type="submit" class="btn btn-danger">Hapus Profil Anak</button>
-                                </form>
-                            </div>
-                        </section>
+                        
                     </aside>
                 </section>
+
+                <div class="history-modal" id="historyModal" aria-hidden="true">
+                    <div class="history-dialog" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+                        <div class="history-modal-header">
+                            <div>
+                                <h2 id="historyModalTitle">Riwayat Sesi {{ $anakDipilih->nama }}</h2>
+                                <p>
+                                    Ringkasan permainan terbaru, diurutkan dari sesi paling baru.
+                                    Akurasi 80% ke atas ditandai hijau.
+                                </p>
+                                <div class="history-modal-summary">
+                                    <span>{{ $riwayat->count() }} sesi</span>
+                                    <span>Rata-rata {{ number_format($rataAkurasi, 0) }}%</span>
+                                    <span>{{ $sesiTerakhir ? 'Terakhir ' . $sesiTerakhir->created_at->timezone('Asia/Makassar')->format('d M Y H:i') . ' WITA' : 'Belum ada sesi' }}</span>
+                                </div>
+                                <div class="history-export-actions" aria-label="Aksi export riwayat sesi">
+                                    <button type="button" class="history-export-btn" data-export-format="pdf" disabled>Export PDF</button>
+                                    <button type="button" class="history-export-btn" data-export-format="excel" disabled>Export Excel</button>
+                                    <span class="history-export-note-small">Tombol ini siap disambungkan ke vendor export nanti.</span>
+                                </div>
+                            </div>
+                            <button type="button" class="history-close" id="closeHistoryModal" aria-label="Tutup riwayat sesi">&times;</button>
+                        </div>
+
+                        @if ($riwayat->count() > 0)
+                            <div class="table-wrap history-table-wrap">
+                                <table
+                                    class="history-table"
+                                    id="historySessionsTable"
+                                    data-export-title="Riwayat Sesi {{ $anakDipilih->nama }}"
+                                    data-child-name="{{ $anakDipilih->nama }}"
+                                    data-total-sessions="{{ $riwayat->count() }}"
+                                    data-average-accuracy="{{ number_format($rataAkurasi, 1, '.', '') }}">
+                                    <caption>Riwayat sesi permainan {{ $anakDipilih->nama }}</caption>
+                                    <thead>
+                                        <tr>
+                                            <th>Tanggal</th>
+                                            <th>Permainan</th>
+                                            <th>Akurasi</th>
+                                            <th>Skor</th>
+                                            <th>Durasi</th>
+                                            <th>Fase</th>
+                                            <th>Respons</th>
+                                            <th>Catatan Untuk Orang Tua</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($riwayat as $sesi)
+                                            @php
+                                                $durasiSesiMenit = floor($sesi->durasi / 60);
+                                                $durasiSesiDetik = $sesi->durasi % 60;
+                                                $akurasiSesi = number_format($sesi->akurasi, 0);
+                                                $tanggalExport = $sesi->created_at->timezone('Asia/Makassar')->format('Y-m-d H:i:s');
+                                                $catatanExport = $sesi->ai_message ?: 'Belum ada catatan AI untuk sesi ini.';
+                                            @endphp
+                                            <tr
+                                                data-session-id="{{ $sesi->id }}"
+                                                data-export-date="{{ $tanggalExport }}"
+                                                data-export-game="{{ $sesi->game->nama_game ?? '-' }}"
+                                                data-export-accuracy="{{ number_format($sesi->akurasi, 1, '.', '') }}"
+                                                data-export-score="{{ $sesi->skor }}"
+                                                data-export-duration="{{ $sesi->durasi }}"
+                                                data-export-phase="{{ $sesi->fase }}"
+                                                data-export-response-time="{{ $sesi->response_time ?? '' }}"
+                                                data-export-note="{{ $catatanExport }}">
+                                                <td class="history-date">
+                                                    {{ $sesi->created_at->timezone('Asia/Makassar')->format('d M Y') }}
+                                                    <span>{{ $sesi->created_at->timezone('Asia/Makassar')->format('H:i') }} WITA</span>
+                                                </td>
+                                                <td><span class="pill">{{ $sesi->game->nama_game ?? '-' }}</span></td>
+                                                <td>
+                                                    <span class="history-accuracy {{ $sesi->akurasi >= 80 ? '' : 'low' }}">
+                                                        {{ $akurasiSesi }}%
+                                                    </span>
+                                                </td>
+                                                <td><span class="history-number">{{ $sesi->skor }}</span></td>
+                                                <td>
+                                                    {{ $durasiSesiMenit > 0 ? $durasiSesiMenit . 'm ' : '' }}{{ $durasiSesiDetik }}d
+                                                </td>
+                                                <td>Fase {{ $sesi->fase }}</td>
+                                                <td>{{ $sesi->response_time ? number_format($sesi->response_time, 1) . ' d' : '-' }}</td>
+                                                <td class="history-note">
+                                                    <details>
+                                                        <summary>Lihat catatan</summary>
+                                                        <div class="history-note-text">
+                                                            {{ $catatanExport }}
+                                                        </div>
+                                                    </details>
+                                                    <span class="history-export-meta">{{ $catatanExport }}</span>
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="history-session-cards">
+                                @foreach ($riwayat as $sesi)
+                                    @php
+                                        $durasiSesiMenit = floor($sesi->durasi / 60);
+                                        $durasiSesiDetik = $sesi->durasi % 60;
+                                        $akurasiSesi = number_format($sesi->akurasi, 0);
+                                        $durasiSesi = ($durasiSesiMenit > 0 ? $durasiSesiMenit . 'm ' : '') . $durasiSesiDetik . 'd';
+                                    @endphp
+                                    <article class="history-session-card">
+                                        <div class="history-card-top">
+                                            <div class="history-card-title">
+                                                <span class="pill">{{ $sesi->game->nama_game ?? '-' }}</span>
+                                                <div class="history-card-date">
+                                                    {{ $sesi->created_at->timezone('Asia/Makassar')->format('d M Y') }}
+                                                    <span>{{ $sesi->created_at->timezone('Asia/Makassar')->format('H:i') }} WITA</span>
+                                                </div>
+                                            </div>
+                                            <span class="history-accuracy {{ $sesi->akurasi >= 80 ? '' : 'low' }}">
+                                                {{ $akurasiSesi }}%
+                                            </span>
+                                        </div>
+
+                                        <div class="history-card-stats">
+                                            <div class="history-card-stat">
+                                                <span>Skor</span>
+                                                <strong>{{ $sesi->skor }}</strong>
+                                            </div>
+                                            <div class="history-card-stat">
+                                                <span>Durasi</span>
+                                                <strong>{{ $durasiSesi }}</strong>
+                                            </div>
+                                            <div class="history-card-stat">
+                                                <span>Fase</span>
+                                                <strong>{{ $sesi->fase }}</strong>
+                                            </div>
+                                            <div class="history-card-stat">
+                                                <span>Respons</span>
+                                                <strong>{{ $sesi->response_time ? number_format($sesi->response_time, 1) . 'd' : '-' }}</strong>
+                                            </div>
+                                        </div>
+
+                                        <div class="history-card-note">
+                                            <details>
+                                                <summary>Lihat Recap AI</summary>
+                                                <div class="history-card-note-text">
+                                                    {{ $sesi->ai_message ?: 'Belum ada catatan AI untuk sesi ini.' }}
+                                                </div>
+                                            </details>
+                                        </div>
+                                    </article>
+                                @endforeach
+                            </div>
+                        @else
+                            <div class="history-empty">
+                                Belum ada sesi. Ajak anak bermain dulu ya.
+                            </div>
+                        @endif
+                    </div>
+                </div>
             @else
                 <section class="empty-box">
                     <h2>Belum ada profil anak</h2>
@@ -1005,6 +1661,94 @@
             });
         }
     </script>
+    <script>
+        const openHistoryModalBtn = document.getElementById('openHistoryModal');
+        const closeHistoryModalBtn = document.getElementById('closeHistoryModal');
+        const historyModal = document.getElementById('historyModal');
+
+        function openHistoryModal() {
+            if (!historyModal) return;
+
+            historyModal.classList.add('is-open');
+            historyModal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('modal-open');
+
+            if (closeHistoryModalBtn) {
+                closeHistoryModalBtn.focus();
+            }
+        }
+
+        function closeHistoryModal() {
+            if (!historyModal) return;
+
+            historyModal.classList.remove('is-open');
+            historyModal.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('modal-open');
+
+            if (openHistoryModalBtn) {
+                openHistoryModalBtn.focus();
+            }
+        }
+
+        if (openHistoryModalBtn && historyModal) {
+            openHistoryModalBtn.addEventListener('click', openHistoryModal);
+        }
+
+        if (closeHistoryModalBtn) {
+            closeHistoryModalBtn.addEventListener('click', closeHistoryModal);
+        }
+
+        if (historyModal) {
+            historyModal.addEventListener('click', function(event) {
+                if (event.target === historyModal) {
+                    closeHistoryModal();
+                }
+            });
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && historyModal && historyModal.classList.contains('is-open')) {
+                closeHistoryModal();
+            }
+        });
+
+        if (historyModal) {
+            historyModal.querySelectorAll('.history-dialog').forEach(dialog => {
+                dialog.addEventListener('click', event => event.stopPropagation());
+            });
+        }
+
+        window.getHistoryExportRows = function() {
+            const table = document.getElementById('historySessionsTable');
+            if (!table) return [];
+
+            return Array.from(table.querySelectorAll('tbody tr')).map(row => ({
+                tanggal: row.dataset.exportDate || '',
+                permainan: row.dataset.exportGame || '',
+                akurasi: row.dataset.exportAccuracy || '',
+                skor: row.dataset.exportScore || '',
+                durasi_detik: row.dataset.exportDuration || '',
+                fase: row.dataset.exportPhase || '',
+                response_time: row.dataset.exportResponseTime || '',
+                catatan: row.dataset.exportNote || '',
+            }));
+        };
+
+        // Toggle adaptive options visibility
+        const modeAdaptifCheckbox = document.getElementById('mode_adaptif');
+        const adaptiveOptions = document.getElementById('adaptiveOptions');
+        if (modeAdaptifCheckbox && adaptiveOptions) {
+            modeAdaptifCheckbox.addEventListener('change', function(){
+                adaptiveOptions.style.display = this.checked ? 'block' : 'none';
+            });
+        }
+    </script>
+
+    @if(isset($chart) && $chart)
+        <script src="{{ $chart->cdn() }}"></script>
+        {!! $chart->script() !!}
+    @endif
+
     @include('layout.footer')
 </body>
 

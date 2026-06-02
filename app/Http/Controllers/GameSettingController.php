@@ -14,6 +14,9 @@ class GameSettingController extends Controller
     $request->validate([
         'anak_id' => 'required|exists:anaks,id',
         'batas_waktu' => 'required|integer|min:30|max:300',
+        'mode_adaptif' => 'sometimes|boolean',
+        'naik_threshold' => 'sometimes|integer|min:1|max:100',
+        'turun_threshold' => 'sometimes|integer|min:1|max:100',
     ]);
 
     $anak = Anak::where('user_id', Auth::id())
@@ -26,6 +29,9 @@ class GameSettingController extends Controller
         ],
         [
             'batas_waktu' => $request->batas_waktu,
+            'mode_adaptif' => $request->has('mode_adaptif') ? (bool) $request->mode_adaptif : false,
+            'naik_threshold' => $request->naik_threshold ?? 5,
+            'turun_threshold' => $request->turun_threshold ?? 3,
         ]
     );
 
