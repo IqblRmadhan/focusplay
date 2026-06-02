@@ -9,28 +9,35 @@ use App\Models\GameSetting;
 
 class GameSettingController extends Controller
 {
-   public function update(Request $request)
-{
-    $request->validate([
-        'anak_id' => 'required|exists:anaks,id',
-        'batas_waktu' => 'required|integer|min:30|max:300',
-    ]);
+    private const ADAPTIVE_UP_THRESHOLD = 5;
+    private const ADAPTIVE_DOWN_THRESHOLD = 3;
 
-    $anak = Anak::where('user_id', Auth::id())
-        ->where('id', $request->anak_id)
-        ->firstOrFail();
+    public function update(Request $request)
+    {
+        $request->validate([
+            'anak_id' => 'required|exists:anaks,id',
+            'batas_waktu' => 'required|integer|min:30|max:300',
+            'mode_adaptif' => 'sometimes|boolean',
+        ]);
 
-    GameSetting::updateOrCreate(
-        [
-            'anak_id' => $anak->id,
-        ],
-        [
-            'batas_waktu' => $request->batas_waktu,
-        ]
-    );
+        $anak = Anak::where('user_id', Auth::id())
+            ->where('id', $request->anak_id)
+            ->firstOrFail();
 
-    return redirect()
-        ->route('dashboard', ['anak_id' => $anak->id])
-        ->with('success', 'Pengaturan waktu permainan berhasil disimpan.');
-}
+        GameSetting::updateOrCreate(
+            [
+                'anak_id' => $anak->id,
+            ],
+            [
+                'batas_waktu' => $request->batas_waktu,
+                'mode_adaptif' => $request->boolean('mode_adaptif'),
+                'naik_threshold' => self::ADAPTIVE_UP_THRESHOLD,
+                'turun_threshold' => self::ADAPTIVE_DOWN_THRESHOLD,
+            ]
+        );
+
+        return redirect()
+            ->route('dashboard', ['anak_id' => $anak->id])
+            ->with('success', 'Pengaturan waktu permainan berhasil disimpan.');
+    }
 }
