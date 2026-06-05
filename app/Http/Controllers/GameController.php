@@ -95,39 +95,14 @@ class GameController extends Controller
         );
 
         if ($setting->mode_adaptif) {
-            $recent = GameSession::where('anak_id', $anak->id)
-                ->where('game_id', $request->game_id)
-                ->latest()
-                ->take(self::ADAPTIVE_UP_THRESHOLD)
-                ->get();
+            $previousPhase = (int) ($setting->fase_terkini ?? 1);
+            $setting->fase_terkini = min(3, max(1, (int) $request->fase));
+            $setting->save();
 
-            $consecutiveSuccess = 0;
-            $consecutiveFail = 0;
-
-            // Count consecutive results from newest backwards
-            foreach ($recent as $rs) {
-                if ($rs->akurasi >= self::ADAPTIVE_SUCCESS_ACCURACY) {
-                    if ($consecutiveFail > 0) break;
-                    $consecutiveSuccess++;
-                } else {
-                    if ($consecutiveSuccess > 0) break;
-                    $consecutiveFail++;
-                }
-            }
-
-            $faseChanged = null;
-
-            if ($consecutiveSuccess >= self::ADAPTIVE_UP_THRESHOLD) {
-                $setting->fase_terkini = $setting->fase_terkini + 1;
-                $faseChanged = 'up';
-            } elseif ($consecutiveFail >= self::ADAPTIVE_DOWN_THRESHOLD) {
-                $setting->fase_terkini = max(1, $setting->fase_terkini - 1);
-                $faseChanged = 'down';
-            }
-
-            if ($faseChanged) {
-                $setting->save();
-                $note = $faseChanged === 'up' ? 'Fase naik satu tingkat berdasarkan performa.' : 'Fase turun satu tingkat berdasarkan performa.';
+            if ($setting->fase_terkini !== $previousPhase) {
+                $note = $setting->fase_terkini > $previousPhase
+                    ? 'Fase naik satu tingkat berdasarkan performa.'
+                    : 'Fase turun satu tingkat berdasarkan performa.';
                 $sesi->update(['ai_message' => $aiMessage . ' ' . $note]);
             }
         }
