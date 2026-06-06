@@ -72,13 +72,13 @@
                 Bermain dengan <span>Fokus</span>,<br>Belajar dengan <span>Nyaman</span>
             </h1>
 
-            <p class="reveal" style="transition-delay:0.1s">
+            <p class="reveal reveal-delay-10">
                 FocusPlay adalah website intervensi digital berbasis game based learning untuk membantu
                 melatih atensi, motorik halus, dan kontrol impuls anak melalui permainan sederhana
                 yang adaptif dan ramah pengguna.
             </p>
 
-            <div class="hero-actions reveal" style="transition-delay:0.2s">
+            <div class="hero-actions reveal reveal-delay-20">
                 @auth
                     <a href="{{ route('pilih-peran') }}" class="btn-primary">Mulai</a>
                 @else
@@ -107,12 +107,12 @@
                     <h3>Antar si Domba</h3>
                     <p>Anak menyeret domba ke rumah dengan warna yang sesuai. Melatih koordinasi mata dan tangan serta kemampuan mencocokkan warna.</p>
                 </div>
-                <div class="card game-card reveal" style="transition-delay:0.07s">
+                <div class="card game-card reveal reveal-delay-07">
                     <img src="{{ asset('images/games/game-pasang-kartu.png') }}" alt="Game Kartu Ingatan">
                     <h3>Kartu Ingatan</h3>
                     <p>Anak membuka kartu dan mencari pasangan gambar yang sama. Melatih daya ingat visual, konsentrasi, dan ketelitian.</p>
                 </div>
-                <div class="card game-card reveal" style="transition-delay:0.14s">
+                <div class="card game-card reveal reveal-delay-14">
                     <img src="{{ asset('images/games/game-urut-angka.png') }}" alt="Game Urutkan Angka">
                     <h3>Urutkan Angka</h3>
                     <p>Anak memilih angka sesuai urutan yang benar. Melatih logika sederhana, fokus bertahap, dan pengenalan urutan angka.</p>
@@ -139,19 +139,19 @@
                     <h3>Profil Anak</h3>
                     <p>Orang tua dapat menambahkan dan memilih profil anak sebelum memulai permainan, sehingga data tersimpan terpisah.</p>
                 </div>
-                <div class="feature-item reveal" style="transition-delay:0.08s">
+                <div class="feature-item reveal reveal-delay-08">
                     <div class="feature-num">2</div>
                     <div class="feature-icon">🎮</div>
                     <h3>Mini Game Adaptif</h3>
                     <p>Game naik fase jika anak benar berturut-turut dan turun jika sering salah — menyesuaikan kemampuan anak secara otomatis.</p>
                 </div>
-                <div class="feature-item reveal" style="transition-delay:0.16s">
+                <div class="feature-item reveal reveal-delay-16">
                     <div class="feature-num">3</div>
                     <div class="feature-icon">📋</div>
                     <h3>Riwayat Sesi</h3>
                     <p>Setiap hasil bermain tersimpan otomatis, termasuk durasi, skor, akurasi, dan fase akhir yang dicapai anak.</p>
                 </div>
-                <div class="feature-item reveal" style="transition-delay:0.24s">
+                <div class="feature-item reveal reveal-delay-24">
                     <div class="feature-num">4</div>
                     <div class="feature-icon">🧠</div>
                     <h3>Catatan AI</h3>
@@ -190,7 +190,7 @@
                     </div>
                 </details>
 
-                <details class="faq-card reveal" style="transition-delay:0.06s">
+                <details class="faq-card reveal reveal-delay-06">
                     <summary>
                         <span class="faq-icon">🎮</span>
                         <span class="faq-question">
@@ -206,7 +206,7 @@
                     </div>
                 </details>
 
-                <details class="faq-card reveal" style="transition-delay:0.12s">
+                <details class="faq-card reveal reveal-delay-12">
                     <summary>
                         <span class="faq-icon">📊</span>
                         <span class="faq-question">
@@ -221,7 +221,7 @@
                     </div>
                 </details>
 
-                <details class="faq-card reveal" style="transition-delay:0.18s">
+                <details class="faq-card reveal reveal-delay-18">
                     <summary>
                         <span class="faq-icon">🧠</span>
                         <span class="faq-question">
@@ -237,7 +237,7 @@
                     </div>
                 </details>
 
-                <details class="faq-card reveal" style="transition-delay:0.24s">
+                <details class="faq-card reveal reveal-delay-24">
                     <summary>
                         <span class="faq-icon">👨‍👩‍👧</span>
                         <span class="faq-question">

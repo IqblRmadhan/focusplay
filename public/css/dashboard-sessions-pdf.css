@@ -1,0 +1,41 @@
+body {
+            font-family: DejaVu Sans, sans-serif;
+            color: #25313c;
+            font-size: 12px;
+            line-height: 1.45;
+        }
+
+        h1 {
+            margin: 0 0 6px;
+            color: #7a4c22;
+            font-size: 22px;
+        }
+
+        .summary {
+            margin-bottom: 18px;
+            color: #7b5b42;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid #ead8c5;
+            padding: 7px;
+            vertical-align: top;
+        }
+
+        th {
+            background: #fff0d8;
+            color: #7a4c22;
+            text-align: left;
+        }
+
+        .empty {
+            padding: 14px;
+            border: 1px solid #ead8c5;
+            background: #fff8ec;
+        }

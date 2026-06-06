@@ -1475,6 +1475,17 @@ radial-gradient(ellipse 18px 10px at 98% 0%, #5c2c14 0%, transparent 100%);
     transform: translateY(0);
 }
 
+.reveal-delay-06 { transition-delay: 0.06s; }
+.reveal-delay-07 { transition-delay: 0.07s; }
+.reveal-delay-08 { transition-delay: 0.08s; }
+.reveal-delay-10 { transition-delay: 0.1s; }
+.reveal-delay-12 { transition-delay: 0.12s; }
+.reveal-delay-14 { transition-delay: 0.14s; }
+.reveal-delay-16 { transition-delay: 0.16s; }
+.reveal-delay-18 { transition-delay: 0.18s; }
+.reveal-delay-20 { transition-delay: 0.2s; }
+.reveal-delay-24 { transition-delay: 0.24s; }
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
