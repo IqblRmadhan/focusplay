@@ -7,6 +7,10 @@
 
     <button class="memory-menu-btn" id="memoryMenuButton" type="button" aria-label="Menu"></button>
 
+    <div class="memory-memorize-guide" id="memoryMemorizeGuide" role="status" aria-live="polite">
+        Ingat posisi setiap kartu!
+    </div>
+
     <div class="memory-stage" id="memoryStage">
         <div class="card-grid" id="cardContainer"></div>
     </div>
@@ -60,12 +64,14 @@
         if (isFinished) return;
 
         const container = document.getElementById('cardContainer');
+        const memorizeGuide = document.getElementById('memoryMemorizeGuide');
         clearTimeout(memoryPeekTimeout);
         container.innerHTML = '';
         openedCards = [];
         matchedCards = [];
         memoryLocked = true;
         memoryRoundHadWrong = false;
+        memorizeGuide.classList.add('is-visible');
 
         let pairCount = 2;
         if (phase === 1) {
@@ -145,6 +151,7 @@
             });
 
             memoryLocked = false;
+            memorizeGuide.classList.remove('is-visible');
         }, 3000);
 
         syncMemoryHud();

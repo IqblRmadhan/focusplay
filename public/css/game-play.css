@@ -1042,6 +1042,43 @@
       grid-template-rows: 1fr;
     }
 
+    .memory-memorize-guide {
+      position: absolute;
+      top: 10.5%;
+      left: 50%;
+      z-index: 8;
+      width: max-content;
+      max-width: 76%;
+      padding: 7px 16px;
+      border: 2px solid rgba(255, 214, 64, 0.95);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #5f3518;
+      font-size: clamp(11px, 2.8vw, 14px);
+      font-weight: 900;
+      line-height: 1.15;
+      text-align: center;
+      white-space: nowrap;
+      box-shadow: 0 5px 0 rgba(255, 183, 44, 0.20), 0 10px 20px rgba(37, 49, 60, 0.14);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -8px) scale(0.98);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .memory-memorize-guide.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    @media (max-width: 430px) {
+      .memory-memorize-guide {
+        max-width: 72%;
+        padding: 6px 12px;
+        font-size: 11px;
+      }
+    }
+
     .pasang-kartu-page .card-grid.memory-count-6 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       max-width: 96%;
