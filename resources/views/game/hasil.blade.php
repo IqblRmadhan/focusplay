@@ -415,7 +415,7 @@
                     <a href="{{ route('game.show', ['slug' => $sesi->game->slug, 'anak_id' => $sesi->anak->id]) }}" class="btn btn-primary">
                         Main Game Ini Lagi
                     </a>
-                    <a href="{{ route('game.index', ['anak_id' => $sesi->anak->id]) }}" class="btn btn-secondary">
+                    <a href="{{ route('anak.bermain', $sesi->anak->id) }}" class="btn btn-secondary">
                         Pilih Game Lain
                     </a>
                 </div>
