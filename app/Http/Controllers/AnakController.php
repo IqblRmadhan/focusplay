@@ -76,6 +76,10 @@ class AnakController extends Controller
     private function karakterOptions()
         {
             $path = public_path('images/karakter');
+            $excludedFiles = [
+                'karakter_anak.png',
+                'karakter_orangtua.png',
+            ];
 
             if (! File::isDirectory($path)) {
                 return collect();
@@ -83,6 +87,7 @@ class AnakController extends Controller
 
             return collect(File::files($path))
                 ->filter(fn ($file) => in_array(strtolower($file->getExtension()), ['jpg', 'jpeg', 'png', 'webp']))
+                ->reject(fn ($file) => in_array(strtolower($file->getFilename()), $excludedFiles, true))
                 ->sortBy(fn ($file) => $file->getFilename())
                 ->values()
                 ->map(fn ($file) => [

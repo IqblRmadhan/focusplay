@@ -15,7 +15,6 @@
 
     <!-- Mobile Menu Overlay -->
     <div class="mobile-menu" id="mobileMenu">
-        <span class="close-btn" id="closeMenu">✕</span>
         <a href="#home" onclick="closeMenu()">Home</a>
         <a href="#fitur" onclick="closeMenu()">Fitur</a>
         <a href="#faq" onclick="closeMenu()">FAQ</a>
@@ -45,7 +44,7 @@
                 <a href="#faq">FAQ</a>
             </div>
 
-            <a href="" class="brand">
+            <a href="{{ route('home') }}" class="brand">
                 <img src="{{ asset('images/logo.webp') }}" alt="Logo FocusPlay">
                 <span>FocusPlay</span>
             </a>
@@ -263,7 +262,6 @@
         // Hamburger menu
         const hamburger = document.getElementById('hamburger');
         const mobileMenu = document.getElementById('mobileMenu');
-        const closeMenuBtn = document.getElementById('closeMenu');
 
         if (hamburger && mobileMenu) {
             hamburger.addEventListener('click', () => {
@@ -271,10 +269,6 @@
                 mobileMenu.classList.toggle('open');
                 document.body.style.overflow = '';
             });
-        }
-
-        if (closeMenuBtn) {
-            closeMenuBtn.addEventListener('click', closeMenu);
         }
 
         function closeMenu() {

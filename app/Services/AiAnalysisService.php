@@ -37,6 +37,7 @@ Berikan:
 
 Gunakan bahasa Indonesia yang ramah, singkat, dan mudah dipahami.
 Maksimal 2 paragraf.
+Gunakan teks biasa tanpa format Markdown, tanda bintang, judul, atau bullet.
 
 Data:
 Nama anak: {$anak->nama}
@@ -74,6 +75,8 @@ Response time: {$sesi->response_time} detik
                 return $this->fallbackMessage($anak, $game, $sesi);
             }
 
+            $aiText = $this->sanitizeResponse($aiText);
+
             Log::info('Freemodel berhasil membuat catatan.');
             Log::info('Freemodel message: ' . $aiText);
             Log::info('=== SELESAI FREEMODEL AI ANALYSIS ===');
@@ -103,5 +106,10 @@ Response time: {$sesi->response_time} detik
             . "Akurasi permainan adalah {$sesi->akurasi}%, dengan fase akhir {$sesi->fase}. "
             . "Pendamping dapat memberikan apresiasi dan menemani anak berlatih secara bertahap. "
             . $saranWaktu;
+    }
+
+    private function sanitizeResponse(string $text): string
+    {
+        return trim(str_replace('**', '', $text));
     }
 }

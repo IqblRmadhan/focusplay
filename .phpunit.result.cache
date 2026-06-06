@@ -1,1 +1,1 @@
-{"version":2,"defects":[],"times":{"Tests\\Unit\\ExampleTest::test_that_true_is_true":0.641,"Tests\\Feature\\ExampleTest::test_the_application_returns_a_successful_response":2.159}}
+{"version":2,"defects":[],"times":{"Tests\\Unit\\ExampleTest::test_that_true_is_true":0.008,"Tests\\Feature\\ExampleTest::test_the_application_returns_a_successful_response":0.093,"Tests\\Unit\\GameSessionTest::test_ai_message_removes_markdown_bold_markers":0.023}}
