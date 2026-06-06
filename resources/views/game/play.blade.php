@@ -696,7 +696,7 @@
     }
 
     .sheep-menu-about {
-      background-image: url("{{ asset('images/games/btn_tentang.png') }}");
+      background-image: url("{{ asset('images/games/btn_petunjuk.png') }}");
     }
 
     .sheep-menu-exit {
@@ -1190,7 +1190,7 @@
 
     .number-menu-about,
     .memory-menu-about {
-      background-image: url("{{ asset('images/games/btn_tentang.png') }}");
+      background-image: url("{{ asset('images/games/btn_petunjuk.png') }}");
     }
 
     .number-menu-exit,
