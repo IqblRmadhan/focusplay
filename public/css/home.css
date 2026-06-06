@@ -1054,7 +1054,7 @@ radial-gradient(ellipse 18px 10px at 98% 0%, #5c2c14 0%, transparent 100%);
 /* Responsive: Tablet */
 @media (max-width: 900px) {
     .navbar {
-        width: min(calc(100% - 40px), 760px);
+        width: min(calc(100% - 48px), 760px);
         margin-top: 20px;
         padding: 14px 22px;
         border-radius: 32px;

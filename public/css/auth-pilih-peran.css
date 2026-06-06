@@ -61,7 +61,7 @@
         }
 
         .navbar {
-            width: 82%;
+            width: min(calc(100% - 48px), 1180px);
             max-width: 1180px;
             margin: 28px auto 0;
             padding: 14px 24px;
@@ -468,14 +468,14 @@
 
         @media (max-width: 1100px) {
             .navbar {
-                width: 90%;
+                width: min(calc(100% - 48px), 1180px);
                 margin-top: 24px;
             }
         }
 
         @media (max-width: 900px) {
             .navbar {
-                width: 90%;
+                width: calc(100% - 48px);
                 top: 16px;
                 padding: 14px 22px;
                 border-radius: 32px;
@@ -518,7 +518,7 @@
 
         @media (max-width: 620px) {
             .navbar {
-                width: 92%;
+                width: calc(100% - 28px);
                 margin-top: 14px;
                 padding: 14px 18px;
                 border-radius: 24px;

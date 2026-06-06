@@ -9,7 +9,7 @@
         }
 
         .footer-inner {
-            width: min(1120px, 100%);
+            width: min(1180px, 100%);
             margin: 0 auto;
             display: grid;
             grid-template-columns: minmax(260px, 1.4fr) repeat(2, minmax(160px, 0.8fr));
@@ -70,7 +70,7 @@
         }
 
         .footer-bottom {
-            width: min(1120px, 100%);
+            width: min(1180px, 100%);
             margin: 38px auto 0;
             padding-top: 22px;
             border-top: 1px solid rgba(37, 49, 60, 0.10);
