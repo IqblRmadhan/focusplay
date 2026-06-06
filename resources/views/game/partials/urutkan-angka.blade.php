@@ -8,14 +8,7 @@
     <button class="number-menu-btn" id="numberMenuButton" type="button" aria-label="Menu"></button>
 
     <div class="number-stage" id="numberStage">
-        <div class="number-guide" id="numberGuide">
-            <h3>Urutkan Angka</h3>
-            <p>Klik angka dari kecil ke besar</p>
-        </div>
-
         <div class="number-grid" id="numberContainer"></div>
-
-        <button class="number-finish-btn" id="numberFinishBtn" type="button" aria-label="Selesai">Selesai</button>
     </div>
 
     <div class="number-menu-overlay" id="numberMenuOverlay">
@@ -180,7 +173,6 @@
         const continueButton = document.getElementById('numberContinueButton');
         const aboutButton = document.getElementById('numberAboutButton');
         const aboutText = document.getElementById('numberAboutText');
-        const finishBtn = document.getElementById('numberFinishBtn');
 
         menuButton.addEventListener('click', () => {
             menuOverlay.classList.add('is-open');
@@ -195,8 +187,6 @@
         aboutButton.addEventListener('click', () => {
             aboutText.classList.toggle('is-open');
         });
-
-        finishBtn.addEventListener('click', finishGame);
 
         const timerObserver = new MutationObserver(syncNumberHud);
         timerObserver.observe(document.getElementById('timer'), { childList: true });

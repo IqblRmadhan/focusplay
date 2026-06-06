@@ -941,6 +941,12 @@
       gap: 4%;
     }
 
+    .urutkan-angka-page .number-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .number-guide,
     .memory-guide {
       justify-self: center;
