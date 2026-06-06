@@ -10,9 +10,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/auth-pilih-peran.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/navbar.css') }}">
 </head>
 
-<body>
+<body class="site-navbar-page">
     <main class="page">
         <picture class="role-bg-layer">
             <source media="(max-width: 900px)" srcset="{{ asset('images/hero-bg-mobile.webp') }}">
@@ -24,7 +25,6 @@
             <a href="{{ route('home') }}#home" onclick="closeMenu()">Home</a>
             <a href="{{ route('home') }}#fitur" onclick="closeMenu()">Fitur</a>
             <a href="{{ route('home') }}#faq" onclick="closeMenu()">FAQ</a>
-            <a href="{{ route('dashboard') }}" onclick="closeMenu()">Dashboard</a>
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
                 <button type="submit">Logout</button>
@@ -44,7 +44,6 @@
             </a>
 
             <div class="nav-right">
-                <a href="{{ route('dashboard') }}">Dashboard</a>
                 <form action="{{ route('logout') }}" method="POST" class="logout-form">
                     @csrf
                     <button type="submit" class="btn-outline">Logout</button>

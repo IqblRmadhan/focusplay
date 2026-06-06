@@ -1,3 +1,13 @@
+@php
+  $gamePageClasses = [
+    'antar-si-domba' => 'antar-si-domba-page',
+    'urutkan-angka' => 'urutkan-angka-page',
+    'pasang-kartu' => 'pasang-kartu-page',
+  ];
+
+  $gamePageClass = $gamePageClasses[$game->slug] ?? '';
+@endphp
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -9,14 +19,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset('css/game-play.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/buttons.css') }}">
 </head>
 
-<body class="{{ $game->slug == 'antar-si-domba' ? 'antar-si-domba-page' : ($game->slug == 'urutkan-angka' ? 'urutkan-angka-page' : ($game->slug == 'pasang-kartu' ? 'pasang-kartu-page' : '')) }}">
+<body class="{{ $gamePageClass }}">
 
   <div class="header">
-    <a class="back-btn" href="{{ route('game.show', ['slug' => $game->slug, 'anak_id' => $anak->id]) }}">
-      ← Kembali
-    </a>
+    <a class="btn-kembali" href="{{ route('game.show', ['slug' => $game->slug, 'anak_id' => $anak->id]) }}">Kembali</a>
     <h2>{{ $game->nama_game }}</h2>
     <span class="player-badge">{{ $anak->nama }}</span>
   </div>
@@ -125,7 +134,7 @@
 
   <script>
     const gameSlug = "{{ $game->slug }}";
-    const adaptiveMode = @json((bool) ($setting->mode_adaptif ?? false));
+    const adaptiveMode = Number("{{ (int) ($setting->mode_adaptif ?? false) }}") === 1;
     const adaptiveUpThreshold = Number("{{ $setting->naik_threshold ?? 5 }}");
     const adaptiveDownThreshold = Number("{{ $setting->turun_threshold ?? 3 }}");
     let timeLeft = Number("{{ $setting->batas_waktu ?? 60 }}");
@@ -159,7 +168,9 @@
     function syncAntarPageZoom() {
       if (gameSlug !== 'antar-si-domba') return;
 
-      const viewportZoom = window.visualViewport?.scale || 1;
+      const viewportZoom = window.visualViewport
+        ? window.visualViewport.scale || 1
+        : 1;
       const windowZoom = window.outerWidth && window.innerWidth
         ? window.outerWidth / window.innerWidth
         : 1;
@@ -336,7 +347,9 @@
     // ─────────────────────────────────────────────
     syncAntarPageZoom();
     window.addEventListener('resize', syncAntarPageZoom);
-    window.visualViewport?.addEventListener('resize', syncAntarPageZoom);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', syncAntarPageZoom);
+    }
 
     if (gameSlug === 'antar-si-domba') initAntarSiDomba();
     if (gameSlug === 'pasang-kartu') initPasangKartu();

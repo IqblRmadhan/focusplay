@@ -17,9 +17,9 @@
 
     <div class="memory-menu-overlay" id="memoryMenuOverlay">
         <div class="memory-menu-panel" role="dialog" aria-label="Menu game">
-            <button class="memory-menu-action memory-menu-continue" id="memoryContinueButton" type="button" aria-label="Lanjutkan"></button>
-            <button class="memory-menu-action memory-menu-about" id="memoryAboutButton" type="button" aria-label="Petunjuk"></button>
-            <button class="memory-menu-action memory-menu-exit" type="button" aria-label="Keluar" onclick="exitCurrentGame()"></button>
+            <button class="memory-menu-action memory-menu-continue" id="memoryContinueButton" type="button">Lanjutkan</button>
+            <button class="memory-menu-action memory-menu-about" id="memoryAboutButton" type="button">Petunjuk</button>
+            <button class="memory-menu-action memory-menu-exit" type="button" onclick="exitCurrentGame()">Keluar</button>
         </div>
     </div>
 

@@ -10,9 +10,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/navbar.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/buttons.css') }}">
 </head>
 
-<body>
+<body class="site-navbar-page">
     <div class="page-bg"></div>
 
     <nav class="navbar">
@@ -38,8 +40,7 @@
     </nav>
 
     <div class="mobile-menu" id="mobileMenu">
-        <a href="{{ route('anak.index') }}">Pilih Anak</a>
-        <a href="{{ route('anak.create') }}" class="mobile-highlight">+ Tambah Anak</a>
+        <a href="{{ route('anak.create') }}" class="btn-mobile-daftar">+ Tambah Anak</a>
         <form action="{{ route('logout') }}" method="POST">
             @csrf
             <button type="submit">Logout</button>
@@ -48,7 +49,7 @@
 
     <main class="page">
         <div class="container">
-            <a href="{{ route('pilih-peran') }}" class="page-back">&larr; Kembali</a>
+            <a href="{{ route('pilih-peran') }}" class="btn-kembali">Kembali</a>
 
             @if (session('success'))
                 <div class="success-alert">

@@ -13,9 +13,9 @@
 
     <div class="number-menu-overlay" id="numberMenuOverlay">
         <div class="number-menu-panel" role="dialog" aria-label="Menu game">
-            <button class="number-menu-action number-menu-continue" id="numberContinueButton" type="button" aria-label="Lanjutkan"></button>
-            <button class="number-menu-action number-menu-about" id="numberAboutButton" type="button" aria-label="Petunjuk"></button>
-            <button class="number-menu-action number-menu-exit" type="button" aria-label="Keluar" onclick="exitCurrentGame()"></button>
+            <button class="number-menu-action number-menu-continue" id="numberContinueButton" type="button">Lanjutkan</button>
+            <button class="number-menu-action number-menu-about" id="numberAboutButton" type="button">Petunjuk</button>
+            <button class="number-menu-action number-menu-exit" type="button" onclick="exitCurrentGame()">Keluar</button>
         </div>
     </div>
 

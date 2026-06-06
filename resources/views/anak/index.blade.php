@@ -10,9 +10,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/anak-index.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/navbar.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/buttons.css') }}">
 </head>
 
-<body>
+<body class="site-navbar-page">
     <nav class="navbar">
         <div class="nav-left">
             <a href="{{ route('home') }}#home">Home</a>
@@ -52,7 +54,7 @@
         <div class="page-bg"></div>
 
         <div class="container">
-            <a href="{{ route('pilih-peran') }}" class="page-back">&larr; Kembali</a>
+            <a href="{{ route('pilih-peran') }}" class="btn-kembali">Kembali</a>
 
             @if (session('success'))
             <div class="success-alert">

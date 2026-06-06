@@ -20,9 +20,9 @@
 
     <div class="sheep-menu-overlay" id="sheepMenuOverlay">
         <div class="sheep-menu-panel" role="dialog" aria-label="Menu game">
-            <button class="sheep-menu-action sheep-menu-continue" id="sheepContinueButton" type="button" aria-label="Lanjutkan"></button>
-            <button class="sheep-menu-action sheep-menu-about" id="sheepAboutButton" type="button" aria-label="Petunjuk"></button>
-            <button class="sheep-menu-action sheep-menu-exit" type="button" aria-label="Keluar" onclick="exitCurrentGame()"></button>
+            <button class="sheep-menu-action sheep-menu-continue" id="sheepContinueButton" type="button">Lanjutkan</button>
+            <button class="sheep-menu-action sheep-menu-about" id="sheepAboutButton" type="button">Petunjuk</button>
+            <button class="sheep-menu-action sheep-menu-exit" type="button" onclick="exitCurrentGame()">Keluar</button>
         </div>
     </div>
 

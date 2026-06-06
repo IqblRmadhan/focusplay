@@ -11,9 +11,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/auth-register.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/navbar.css') }}">
 </head>
 
-<body>
+<body class="site-navbar-page">
     <div class="auth-bg"></div>
 
     <div class="toast" id="toast">
@@ -50,8 +51,8 @@
         <a href="{{ route('home') }}#home">Home</a>
         <a href="{{ route('home') }}#fitur">Fitur</a>
         <a href="{{ route('home') }}#faq">FAQ</a>
-        <a href="{{ route('login') }}">Login</a>
-        <a href="{{ route('register') }}" class="mobile-daftar">Daftar</a>
+        <a href="{{ route('register') }}">Daftar</a>
+        <a href="{{ route('login') }}" class="btn-mobile-daftar">Login</a>
     </div>
 
     <main class="auth-page">

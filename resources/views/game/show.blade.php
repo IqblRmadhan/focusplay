@@ -46,20 +46,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/game-show.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/navbar.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/buttons.css') }}">
 </head>
 
-<body>
+<body class="site-navbar-page game-show-page">
     <div class="mobile-menu" id="mobileMenu">
         <span class="close-btn" id="closeMenu">x</span>
         <a href="{{ route('home') }}#home" onclick="closeMenu()">Home</a>
         <a href="{{ route('home') }}#fitur" onclick="closeMenu()">Fitur</a>
         <a href="{{ route('home') }}#faq" onclick="closeMenu()">FAQ</a>
         <a href="{{ route('dashboard') }}" onclick="closeMenu()">Dashboard</a>
-        <a href="{{ route('anak.bermain', $anak->id) }}" class="btn-mobile-daftar" onclick="closeMenu()">Kembali</a>
-        <form action="{{ route('logout') }}" method="POST">
-            @csrf
-            <button type="submit">Logout</button>
-        </form>
     </div>
 
     <nav class="navbar" aria-label="Navigasi halaman game">
@@ -76,10 +73,6 @@
 
         <div class="nav-right">
             <a href="{{ route('dashboard') }}">Dashboard</a>
-            <form class="logout-form" action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button class="btn-outline" type="submit">Logout</button>
-            </form>
         </div>
 
         <button class="hamburger" id="hamburger" aria-label="Menu">
@@ -88,7 +81,7 @@
     </nav>
 
     <div class="back-wrap">
-        <a class="btn-soft" href="{{ route('anak.bermain', $anak->id) }}">&larr; Kembali</a>
+        <a class="btn-kembali" href="{{ route('anak.bermain', $anak->id) }}">Kembali</a>
     </div>
 
     <main class="page">

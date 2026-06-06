@@ -655,6 +655,10 @@
 
             .auth-bg {
                 background-image: url("../images/hero-bg-mobile.webp");
+                background-size: cover;
+                background-position: center top;
+                min-height: 100vh;
+                min-height: 100dvh;
             }
 
             .auth-container {
@@ -696,10 +700,6 @@
             .mobile-menu {
                 top: 82px;
                 right: 4%;
-            }
-
-            .auth-bg {
-                background-size: auto 100%;
             }
 
             .auth-container {
@@ -749,10 +749,6 @@
         @media (max-width: 430px) {
             .brand span {
                 font-size: 15px;
-            }
-
-            .auth-bg {
-                background-size: auto 92%;
             }
 
             .auth-hero {

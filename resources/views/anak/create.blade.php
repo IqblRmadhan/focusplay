@@ -10,9 +10,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/anak-create.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/navbar.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/buttons.css') }}">
 </head>
 
-<body>
+<body class="site-navbar-page">
     <div class="page-bg"></div>
 
     <nav class="navbar">
@@ -32,11 +34,24 @@
                 <button type="submit" class="btn-outline">Logout</button>
             </form>
         </div>
+
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
     </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="{{ route('anak.index') }}">Pilih Anak</a>
+        <a href="{{ route('dashboard') }}">Dashboard</a>
+        <form action="{{ route('logout') }}" method="POST">
+            @csrf
+            <button type="submit">Logout</button>
+        </form>
+    </div>
 
     <main class="page">
         <div class="container">
-            <a href="{{ route('pilih-peran') }}" class="page-back">&larr; Kembali</a>
+            <a href="{{ route('pilih-peran') }}" class="btn-kembali">Kembali</a>
 
             <div class="form-shell">
                 <section class="side">
@@ -99,7 +114,7 @@
                         @endif
 
                         <div class="actions">
-                            <a href="{{ route('pilih-peran') }}" class="btn btn-peach">Kembali</a>
+                            <a href="{{ route('pilih-peran') }}" class="btn-kembali">Kembali</a>
                             <button type="submit" class="btn btn-green">Simpan Profil</button>
                         </div>
                     </form>
@@ -108,7 +123,25 @@
         </div>
     </main>
 
-    
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        if (hamburger && mobileMenu) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('open');
+                mobileMenu.classList.toggle('open');
+            });
+
+            document.addEventListener('click', (event) => {
+                if (!hamburger.contains(event.target) && !mobileMenu.contains(event.target)) {
+                    hamburger.classList.remove('open');
+                    mobileMenu.classList.remove('open');
+                }
+            });
+        }
+    </script>
+
     @include('layout.footer')
 </body>
 

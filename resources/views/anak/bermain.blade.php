@@ -10,9 +10,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/anak-bermain.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/navbar.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/buttons.css') }}">
 </head>
 
-<body>
+<body class="site-navbar-page">
     @php
         $gameImages = [
             'antar-si-domba' => 'images/games/antar-si-domba/icon_antar_si_domba.png',
@@ -36,11 +38,19 @@
         <div class="nav-right">
             <a href="{{ route('dashboard', ['anak_id' => $anak->id]) }}" class="btn-outline">Dashboard</a>
         </div>
+
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
     </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="{{ route('dashboard', ['anak_id' => $anak->id]) }}">Dashboard</a>
+    </div>
 
     <main class="page">
         <div class="container">
-            <a href="{{ route('pilih-peran') }}" class="page-back">&larr; Kembali</a>
+            <a href="{{ route('pilih-peran') }}" class="btn-kembali">Kembali</a>
 
             <section class="hero">
                 <div>
@@ -99,6 +109,25 @@
             @endforelse
         </div>
     </main>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        if (hamburger && mobileMenu) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('open');
+                mobileMenu.classList.toggle('open');
+            });
+
+            document.addEventListener('click', (event) => {
+                if (!hamburger.contains(event.target) && !mobileMenu.contains(event.target)) {
+                    hamburger.classList.remove('open');
+                    mobileMenu.classList.remove('open');
+                }
+            });
+        }
+    </script>
 
     @include('layout.footer')
 </body>

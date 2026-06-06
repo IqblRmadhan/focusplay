@@ -9,9 +9,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/home.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/navbar.css') }}">
 </head>
 
-<body>
+<body class="site-navbar-page">
 
     <!-- Mobile Menu Overlay -->
     <div class="mobile-menu" id="mobileMenu">
@@ -21,7 +22,7 @@
         @auth
             <a href="{{ route('pilih-peran') }}" class="btn-mobile-daftar" onclick="closeMenu()">Lanjutkan</a>
         @else
-            <a href="{{ route('login') }}" onclick="closeMenu()">Login</a>
+            <a href="{{ route('login') }}" class="btn-mobile-daftar" onclick="closeMenu()">Login</a>
             <a href="{{ route('register') }}" class="btn-mobile-daftar" onclick="closeMenu()">Daftar</a>
         @endauth
     </div>

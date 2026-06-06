@@ -685,7 +685,10 @@
       display: none;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 255, 255, 0.24);
+      padding: 20px;
+      background: rgba(35, 61, 72, 0.24);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
       z-index: 20;
     }
 
@@ -694,38 +697,63 @@
     }
 
     .sheep-menu-panel {
-      width: 50%;
-      aspect-ratio: 1;
+      width: clamp(240px, 45%, 360px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 7%;
-      padding: 12% 9% 12%;
-      background: transparent url("../images/games/latar_menu.png") center / contain no-repeat;
+      gap: clamp(18px, 3vw, 28px);
+      padding: clamp(28px, 5vw, 44px);
+      border: 5px solid #f4a13b;
+      border-radius: clamp(28px, 4vw, 42px);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.88), transparent 48%),
+        linear-gradient(180deg, #fffaf0 0%, #fff2d9 100%);
+      box-shadow:
+        inset 0 0 0 3px rgba(255, 210, 126, 0.72),
+        0 8px 0 #dc7b28,
+        0 22px 40px rgba(62, 45, 28, 0.28);
     }
 
     .sheep-menu-action {
       width: 100%;
-      height: 55%;
-      border: 0;
-      background-color: transparent;
-      background-position: center;
-      background-size: contain;
-      background-repeat: no-repeat;
+      min-height: clamp(38px, 7vw, 58px);
+      padding: 0 18px;
+      border: 3px solid rgba(255, 255, 255, 0.72);
+      border-radius: 999px;
+      color: #fff;
+      font: 900 clamp(14px, 2.3vw, 22px) "Nunito", sans-serif;
+      letter-spacing: 0.01em;
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.14);
       cursor: pointer;
+      transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
     }
 
     .sheep-menu-continue {
-      background-image: url("../images/games/btn_lanjutkan.png");
+      background: linear-gradient(180deg, #79c94d 0%, #3f8e32 100%);
+      box-shadow: 0 7px 0 #286f2a, 0 12px 20px rgba(28, 91, 36, 0.24);
     }
 
     .sheep-menu-about {
-      background-image: url("../images/games/btn_petunjuk.png");
+      background: linear-gradient(180deg, #ffc94f 0%, #f09232 100%);
+      box-shadow: 0 7px 0 #c76c23, 0 12px 20px rgba(154, 87, 24, 0.22);
     }
 
     .sheep-menu-exit {
-      background-image: url("../images/games/btn_keluar.png");
+      background: linear-gradient(180deg, #ff7b72 0%, #d94848 100%);
+      box-shadow: 0 7px 0 #ad3037, 0 12px 20px rgba(139, 37, 45, 0.22);
+    }
+
+    .sheep-menu-action:hover,
+    .sheep-menu-action:focus-visible {
+      filter: brightness(1.08);
+      outline: none;
+      transform: translateY(-2px);
+    }
+
+    .sheep-menu-action:active {
+      box-shadow: 0 3px 0 rgba(37, 49, 60, 0.34);
+      transform: translateY(4px) scale(0.98);
     }
 
     .sheep-about {
@@ -1217,7 +1245,10 @@
       display: none;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 255, 255, 0.24);
+      padding: 20px;
+      background: rgba(35, 61, 72, 0.24);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
       z-index: 30;
     }
 
@@ -1228,42 +1259,70 @@
 
     .number-menu-panel,
     .memory-menu-panel {
-      width: 50%;
-      aspect-ratio: 1;
+      width: clamp(240px, 45%, 360px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 7%;
-      padding: 12% 9%;
-      background: transparent url("../images/games/latar_menu.png") center / contain no-repeat;
+      gap: clamp(18px, 3vw, 28px);
+      padding: clamp(28px, 5vw, 44px);
+      border: 5px solid #f4a13b;
+      border-radius: clamp(28px, 4vw, 42px);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.88), transparent 48%),
+        linear-gradient(180deg, #fffaf0 0%, #fff2d9 100%);
+      box-shadow:
+        inset 0 0 0 3px rgba(255, 210, 126, 0.72),
+        0 8px 0 #dc7b28,
+        0 22px 40px rgba(62, 45, 28, 0.28);
     }
 
     .number-menu-action,
     .memory-menu-action {
       width: 100%;
-      height: 55%;
-      border: 0;
-      background-color: transparent;
-      background-position: center;
-      background-size: contain;
-      background-repeat: no-repeat;
+      min-height: clamp(38px, 7vw, 58px);
+      padding: 0 18px;
+      border: 3px solid rgba(255, 255, 255, 0.72);
+      border-radius: 999px;
+      color: #fff;
+      font: 900 clamp(14px, 2.3vw, 22px) "Nunito", sans-serif;
+      letter-spacing: 0.01em;
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.14);
       cursor: pointer;
+      transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
     }
 
     .number-menu-continue,
     .memory-menu-continue {
-      background-image: url("../images/games/btn_lanjutkan.png");
+      background: linear-gradient(180deg, #79c94d 0%, #3f8e32 100%);
+      box-shadow: 0 7px 0 #286f2a, 0 12px 20px rgba(28, 91, 36, 0.24);
     }
 
     .number-menu-about,
     .memory-menu-about {
-      background-image: url("../images/games/btn_petunjuk.png");
+      background: linear-gradient(180deg, #ffc94f 0%, #f09232 100%);
+      box-shadow: 0 7px 0 #c76c23, 0 12px 20px rgba(154, 87, 24, 0.22);
     }
 
     .number-menu-exit,
     .memory-menu-exit {
-      background-image: url("../images/games/btn_keluar.png");
+      background: linear-gradient(180deg, #ff7b72 0%, #d94848 100%);
+      box-shadow: 0 7px 0 #ad3037, 0 12px 20px rgba(139, 37, 45, 0.22);
+    }
+
+    .number-menu-action:hover,
+    .number-menu-action:focus-visible,
+    .memory-menu-action:hover,
+    .memory-menu-action:focus-visible {
+      filter: brightness(1.08);
+      outline: none;
+      transform: translateY(-2px);
+    }
+
+    .number-menu-action:active,
+    .memory-menu-action:active {
+      box-shadow: 0 3px 0 rgba(37, 49, 60, 0.34);
+      transform: translateY(4px) scale(0.98);
     }
 
     .number-about,
