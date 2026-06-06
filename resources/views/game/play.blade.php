@@ -95,20 +95,24 @@
 
       <div class="result-card-grid">
         <div class="result-mini-card">
-          <span>Skor</span>
-          <strong id="resultCardScore">0</strong>
+          <span class="result-metric-label">Skor</span>
+          <strong class="result-metric-value" id="resultCardScore">0</strong>
         </div>
         <div class="result-mini-card">
-          <span>Akurasi</span>
-          <strong><span id="resultCardAccuracy">0</span>%</strong>
+          <span class="result-metric-label">Akurasi</span>
+          <strong class="result-metric-value">
+            <span id="resultCardAccuracy">0</span><span class="result-metric-unit">%</span>
+          </strong>
         </div>
         <div class="result-mini-card">
-          <span>Durasi</span>
-          <strong><span id="resultCardDuration">0</span>s</strong>
+          <span class="result-metric-label">Durasi</span>
+          <strong class="result-metric-value">
+            <span id="resultCardDuration">0</span><span class="result-metric-unit"> detik</span>
+          </strong>
         </div>
         <div class="result-mini-card">
-          <span>Fase</span>
-          <strong id="resultCardPhase">1</strong>
+          <span class="result-metric-label">Fase</span>
+          <strong class="result-metric-value" id="resultCardPhase">1</strong>
         </div>
       </div>
 

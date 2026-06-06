@@ -55,8 +55,8 @@ a {
     top: 0;
     left: 0;
     width: 100%;
-    height: clamp(720px, 100vh, 920px);
-    min-height: 720px;
+    height: clamp(820px, calc(100vh + 100px), 1020px);
+    min-height: 820px;
     z-index: 0;
     pointer-events: none;
     overflow: hidden;
@@ -1037,8 +1037,8 @@ radial-gradient(ellipse 18px 10px at 98% 0%, #5c2c14 0%, transparent 100%);
     }
 
     .hero-bg-layer {
-        height: 760px;
-        min-height: 760px;
+        height: 820px;
+        min-height: 820px;
     }
 
     .hero h1 {
@@ -1103,8 +1103,8 @@ radial-gradient(ellipse 18px 10px at 98% 0%, #5c2c14 0%, transparent 100%);
     }
 
     .hero-bg-layer {
-        height: 800px;
-        min-height: 800px;
+        height: 870px;
+        min-height: 870px;
     }
 
     .hero h1 {
@@ -1208,8 +1208,8 @@ radial-gradient(ellipse 18px 10px at 98% 0%, #5c2c14 0%, transparent 100%);
     }
 
     .hero-bg-layer {
-        height: 860px;
-        min-height: 860px;
+        height: 900px;
+        min-height: 900px;
     }
 
     .hero h1 {

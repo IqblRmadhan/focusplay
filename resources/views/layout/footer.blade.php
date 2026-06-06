@@ -5,7 +5,7 @@
 <footer class="footer">
     <div class="footer-inner">
         <div>
-            <a href="#home" class="footer-brand">
+            <a href="{{ route('home') }}" class="footer-brand">
                 <img src="{{ asset('images/logo.webp') }}" alt="Logo FocusPlay">
                 <span>FocusPlay</span>
             </a>
@@ -18,7 +18,7 @@
         <div class="footer-col">
             <h3>Navigasi</h3>
             <div class="footer-links">
-                <a href="#home">Home</a>
+                <a href="{{ route('home') }}">Home</a>
                 <a href="#fitur">Fitur</a>
                 <a href="#faq">FAQ</a>
             </div>

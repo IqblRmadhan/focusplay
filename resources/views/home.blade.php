@@ -15,7 +15,7 @@
 
     <!-- Mobile Menu Overlay -->
     <div class="mobile-menu" id="mobileMenu">
-        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="{{ route('home') }}" onclick="closeMenu()">Home</a>
         <a href="#fitur" onclick="closeMenu()">Fitur</a>
         <a href="#faq" onclick="closeMenu()">FAQ</a>
         @auth
@@ -39,7 +39,7 @@
 
         <nav class="navbar">
             <div class="nav-left">
-                <a href="#home">Home</a>
+                <a href="{{ route('home') }}">Home</a>
                 <a href="#fitur">Fitur</a>
                 <a href="#faq">FAQ</a>
             </div>
