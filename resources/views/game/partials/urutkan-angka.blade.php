@@ -27,7 +27,7 @@
     </div>
 
     <div class="number-about" id="numberAboutText">
-        Klik angka secara berurutan dari angka terkecil hingga terbesar. Setiap jawaban benar menambah skor dan membantu naik fase.
+        Klik angka secara berurutan dari angka terkecil hingga terbesar. Selesaikan 5 sesi tanpa salah secara berurutan untuk naik fase saat mode adaptif aktif.
     </div>
 </div>
 
@@ -35,6 +35,7 @@
     let numberTarget = null;
     let numberLocked = false;
     let nextNumberToClick = 1;
+    let numberRoundHadWrong = false;
 
     function syncNumberHud() {
         const numberTimer = document.getElementById('numberTimer');
@@ -51,6 +52,7 @@
 
         numberLocked = false;
         nextNumberToClick = 1;
+        numberRoundHadWrong = false;
 
         const container = document.getElementById('numberContainer');
         container.innerHTML = '';
@@ -78,7 +80,7 @@
 
                 if (number === nextNumberToClick) {
                     numberLocked = true;
-                    addCorrect(10);
+                    addNumberCorrect(10);
                     showStatus('Benar! +10', 'phase-up');
 
                     tile.style.opacity = '0';
@@ -88,17 +90,13 @@
                     nextNumberToClick++;
 
                     if (nextNumberToClick > maxNumber) {
-                        setTimeout(() => {
-                            if (!phaseLock) {
-                                renderUrutkanRound();
-                            }
-                        }, 700);
+                        handleNumberRoundFinished();
                     } else {
                         numberLocked = false;
                     }
                 } else {
                     numberLocked = true;
-                    addWrong();
+                    addNumberWrong();
                     showStatus('Bukan urutan berikutnya!', 'phase-down');
 
                     tile.style.background = '#fcebeb';
@@ -118,6 +116,61 @@
         });
 
         syncNumberHud();
+    }
+
+    function addNumberCorrect(point = 10) {
+        correct++;
+        score += point;
+        flashStat(scoreEl, '#0f6e56');
+        updateStats();
+        syncNumberHud();
+    }
+
+    function addNumberWrong() {
+        wrong++;
+        if (score > 0) score -= 2;
+        numberRoundHadWrong = true;
+        flashStat(wrongEl, '#993c1d');
+        updateStats();
+        syncNumberHud();
+    }
+
+    function handleNumberRoundFinished() {
+        if (adaptiveMode) {
+            if (numberRoundHadWrong) {
+                consecutiveWrong++;
+                consecutiveCorrect = 0;
+            } else {
+                consecutiveCorrect++;
+                consecutiveWrong = 0;
+            }
+
+            if (consecutiveCorrect >= adaptiveUpThreshold && phase < 3) {
+                phase++;
+                consecutiveCorrect = 0;
+                consecutiveWrong = 0;
+                phaseText.innerText = phase;
+                phaseIndicator.innerText = phase;
+                syncNumberHud();
+                showStatus('Naik ke Fase ' + phase + '!', 'phase-up');
+                setTimeout(renderUrutkanRound, 850);
+                return;
+            }
+
+            if (consecutiveWrong >= adaptiveDownThreshold && phase > 1) {
+                phase--;
+                consecutiveCorrect = 0;
+                consecutiveWrong = 0;
+                phaseText.innerText = phase;
+                phaseIndicator.innerText = phase;
+                syncNumberHud();
+                showStatus('Turun ke Fase ' + phase, 'phase-down');
+                setTimeout(renderUrutkanRound, 850);
+                return;
+            }
+        }
+
+        setTimeout(renderUrutkanRound, 700);
     }
 
     function initUrutkanAngka() {

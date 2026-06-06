@@ -1120,6 +1120,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transform: scale(1.42);
+      transform-origin: center;
       display: block;
       pointer-events: none;
       -webkit-user-drag: none;
@@ -1410,8 +1412,7 @@
     let wrong = 0;
     let startTime = Date.now();
 
-    let phase = gameSlug === 'pasang-kartu' ? 1 : (adaptiveMode ? Number("{{ $setting->fase_terkini ?? 1 }}") : 1);
-    phase = Math.min(3, Math.max(1, phase || 1));
+    let phase = 1;
 
     let consecutiveCorrect = 0;
     let consecutiveWrong = 0;

@@ -1449,7 +1449,7 @@
 
                                 <div id="adaptiveOptions" style="margin-top:8px; {{ $setting->mode_adaptif ? '' : 'display:none;' }}">
                                     <small style="display:block; color:#7b5b42; font-weight:800; line-height:1.6;">
-                                        Saat aktif, fase permainan otomatis naik setelah 5 kali benar berurutan dan turun setelah 3 kali salah berurutan.
+                                        Saat aktif, fase naik setelah 5 keberhasilan berurutan dan turun setelah 3 kegagalan berurutan. Antar si Domba dihitung per penempatan, sedangkan Pasang Kartu dan Urutkan Angka dihitung per sesi permainan.
                                     </small>
                                 </div>
 
