@@ -22,7 +22,7 @@ class GameSeeder extends Seeder
                 'deskripsi' => 'Seret domba ke rumah dengan warna yang sesuai untuk melatih koordinasi visual.',
             ],
             [
-                'nama_game' => 'Pasang Kartu',
+                'nama_game' => 'Kartu Ingatan',
                 'slug' => 'pasang-kartu',
                 'deskripsi' => 'Cocokkan kartu yang sama untuk melatih memori dan konsentrasi.',
             ],

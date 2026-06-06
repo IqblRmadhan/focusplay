@@ -109,8 +109,8 @@
                     <p>Anak menyeret domba ke rumah dengan warna yang sesuai. Melatih koordinasi mata dan tangan serta kemampuan mencocokkan warna.</p>
                 </div>
                 <div class="card game-card reveal" style="transition-delay:0.07s">
-                    <img src="{{ asset('images/games/game-pasang-kartu.png') }}" alt="Game Pasang Kartu">
-                    <h3>Pasang Kartu</h3>
+                    <img src="{{ asset('images/games/game-pasang-kartu.png') }}" alt="Game Kartu Ingatan">
+                    <h3>Kartu Ingatan</h3>
                     <p>Anak membuka kartu dan mencari pasangan gambar yang sama. Melatih daya ingat visual, konsentrasi, dan ketelitian.</p>
                 </div>
                 <div class="card game-card reveal" style="transition-delay:0.14s">
