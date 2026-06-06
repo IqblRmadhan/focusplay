@@ -379,6 +379,33 @@
             box-shadow: 8px 10px 0 rgba(255, 150, 88, 0.16), 0 16px 30px rgba(121, 80, 42, 0.12);
         }
 
+        .child-profile-tools {
+            min-width: 270px;
+        }
+
+        .child-profile-tools .child-picker {
+            min-width: 0;
+        }
+
+        .delete-child-form {
+            margin-top: 12px;
+        }
+
+        .delete-child-button {
+            width: 100%;
+            border: 2px solid rgba(194, 57, 52, 0.30);
+            background: rgba(255, 255, 255, 0.88);
+            color: #a83232;
+        }
+
+        .delete-child-button:hover {
+            color: white;
+            background: #c23b36;
+            border-color: #c23b36;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(194, 59, 54, 0.22);
+        }
+
         .child-picker label {
             display: block;
             font-size: 13px;
@@ -1123,6 +1150,11 @@
                 min-width: 0;
                 width: 100%;
             }
+
+            .child-profile-tools {
+                min-width: 0;
+                width: 100%;
+            }
         }
 
         @media (max-width: 720px) {
@@ -1344,17 +1376,32 @@
                 </div>
 
                 @if ($anaks->count() > 0)
-                    <form action="{{ route('dashboard') }}" method="GET" class="child-picker">
-                        <label for="anak_id">Pilih profil anak</label>
-                        <select name="anak_id" id="anak_id" onchange="this.form.submit()">
-                            @foreach ($anaks as $anak)
-                                <option value="{{ $anak->id }}"
-                                    {{ $anakDipilih && $anakDipilih->id == $anak->id ? 'selected' : '' }}>
-                                    {{ $anak->nama }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </form>
+                    <div class="child-profile-tools">
+                        <form action="{{ route('dashboard') }}" method="GET" class="child-picker">
+                            <label for="anak_id">Pilih profil anak</label>
+                            <select name="anak_id" id="anak_id" onchange="this.form.submit()">
+                                @foreach ($anaks as $anak)
+                                    <option value="{{ $anak->id }}"
+                                        {{ $anakDipilih && $anakDipilih->id == $anak->id ? 'selected' : '' }}>
+                                        {{ $anak->nama }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </form>
+
+                        @if ($anakDipilih)
+                            <form action="{{ route('anak.destroy', $anakDipilih->id) }}"
+                                method="POST"
+                                class="delete-child-form"
+                                data-child-name="{{ $anakDipilih->nama }}">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn delete-child-button">
+                                    Hapus Profil {{ $anakDipilih->nama }}
+                                </button>
+                            </form>
+                        @endif
+                    </div>
                 @endif
             </section>
 
@@ -1449,7 +1496,7 @@
 
                                 <div id="adaptiveOptions" style="margin-top:8px; {{ $setting->mode_adaptif ? '' : 'display:none;' }}">
                                     <small style="display:block; color:#7b5b42; font-weight:800; line-height:1.6;">
-                                        Saat aktif, fase naik setelah 5 keberhasilan berurutan dan turun setelah 3 kegagalan berurutan. Antar si Domba dihitung per penempatan, sedangkan Pasang Kartu dan Urutkan Angka dihitung per sesi permainan.
+                                        Saat aktif, fase naik setelah 5 keberhasilan berurutan dan turun setelah 3 kegagalan berurutan. Antar si Domba dihitung per penempatan, sedangkan Kartu Ingatan dan Urutkan Angka dihitung per sesi permainan.
                                     </small>
                                 </div>
 
@@ -1735,6 +1782,19 @@
                 adaptiveOptions.style.display = this.checked ? 'block' : 'none';
             });
         }
+
+        document.querySelectorAll('.delete-child-form').forEach(form => {
+            form.addEventListener('submit', function(event) {
+                const childName = this.dataset.childName || 'anak ini';
+                const confirmed = window.confirm(
+                    'Hapus profil ' + childName + '? Seluruh riwayat sesi dan pengaturan game juga akan dihapus permanen.'
+                );
+
+                if (!confirmed) {
+                    event.preventDefault();
+                }
+            });
+        });
     </script>
 
     @if(isset($chart) && $chart)

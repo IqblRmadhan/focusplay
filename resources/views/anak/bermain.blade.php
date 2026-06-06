@@ -568,7 +568,7 @@
     @php
         $gameImages = [
             'antar-si-domba' => 'images/games/antar-si-domba/icon_antar_si_domba.png',
-            'pasang-kartu' => 'images/games/antar-si-domba/icon_antar_si_domba.png',
+            'pasang-kartu' => 'images/games/game-pasang-kartu.png',
             'urutkan-angka' => 'images/games/game-urut-angka.png',
         ];
 

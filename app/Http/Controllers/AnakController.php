@@ -69,8 +69,8 @@ class AnakController extends Controller
 
             $anak->delete();
 
-            return redirect()->route('anak.index')
-                ->with('success', 'Profil anak berhasil dihapus.');
+            return redirect()->route('dashboard')
+                ->with('success', 'Profil anak dan seluruh data permainannya berhasil dihapus.');
         }
 
     private function karakterOptions()
