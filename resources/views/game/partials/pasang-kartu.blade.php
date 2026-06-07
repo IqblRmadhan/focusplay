@@ -16,32 +16,47 @@
     </div>
 
     <div class="memory-menu-overlay" id="memoryMenuOverlay">
-        <div class="memory-menu-panel" role="dialog" aria-label="Menu game">
+        <div class="memory-menu-panel" id="memoryMenuPanel" role="dialog" aria-label="Menu game">
+            <h2 class="memory-menu-title">Menu Game</h2>
             <button class="memory-menu-action memory-menu-continue" id="memoryContinueButton" type="button">Lanjutkan</button>
             <button class="memory-menu-action memory-menu-about" id="memoryAboutButton" type="button">Petunjuk</button>
             <button class="memory-menu-action memory-menu-exit" type="button" onclick="exitCurrentGame()">Keluar</button>
         </div>
-    </div>
 
-    <div class="memory-about" id="memoryAboutText">
-        Ingat posisi kartu saat semuanya terbuka. Setelah tertutup, buka dua kartu dan cari pasangan gambar yang sama.
+        <div class="memory-about" id="memoryAboutText" role="dialog" aria-labelledby="memoryAboutTitle">
+            <h2 class="memory-about-title" id="memoryAboutTitle">Cara Bermain</h2>
+
+            <div class="memory-about-visual" aria-hidden="true">
+                <img src="{{ asset('images/games/pasang-kartu/owl.webp') }}" alt="">
+                <span>=</span>
+                <img src="{{ asset('images/games/pasang-kartu/owl.webp') }}" alt="">
+            </div>
+
+            <ol class="game-about-steps">
+                <li>Ingat posisi gambar saat semua kartu terbuka.</li>
+                <li>Setelah kartu tertutup, buka dua kartu.</li>
+                <li>Temukan pasangan gambar yang sama untuk menambah skor.</li>
+            </ol>
+
+            <button class="game-about-close" id="memoryAboutCloseButton" type="button">Kembali ke Menu</button>
+        </div>
     </div>
 </div>
 
 <script>
     const memoryCards = [
-        { name: 'Owl', image: "{{ asset('images/games/pasang-kartu/owl.png') }}" },
-        { name: 'Rabbit', image: "{{ asset('images/games/pasang-kartu/rabbit.png') }}" },
-        { name: 'Flamingo', image: "{{ asset('images/games/pasang-kartu/flamingo.png') }}" },
-        { name: 'Fox', image: "{{ asset('images/games/pasang-kartu/fox.png') }}" },
-        { name: 'Panda', image: "{{ asset('images/games/pasang-kartu/panda.png') }}" },
-        { name: 'Deer', image: "{{ asset('images/games/pasang-kartu/deer.png') }}" },
-        { name: 'Giraffe', image: "{{ asset('images/games/pasang-kartu/giraffe.png') }}" },
-        { name: 'Dog', image: "{{ asset('images/games/pasang-kartu/dog.png') }}" },
-        { name: 'Lion', image: "{{ asset('images/games/pasang-kartu/lion.png') }}" },
-        { name: 'Bear', image: "{{ asset('images/games/pasang-kartu/bear.png') }}" },
-        { name: 'Monkey', image: "{{ asset('images/games/pasang-kartu/monkey.png') }}" },
-        { name: 'Tiger', image: "{{ asset('images/games/pasang-kartu/tiger.png') }}" },
+        { name: 'Owl', image: "{{ asset('images/games/pasang-kartu/owl.webp') }}" },
+        { name: 'Rabbit', image: "{{ asset('images/games/pasang-kartu/rabbit.webp') }}" },
+        { name: 'Flamingo', image: "{{ asset('images/games/pasang-kartu/flamingo.webp') }}" },
+        { name: 'Fox', image: "{{ asset('images/games/pasang-kartu/fox.webp') }}" },
+        { name: 'Panda', image: "{{ asset('images/games/pasang-kartu/panda.webp') }}" },
+        { name: 'Deer', image: "{{ asset('images/games/pasang-kartu/deer.webp') }}" },
+        { name: 'Giraffe', image: "{{ asset('images/games/pasang-kartu/giraffe.webp') }}" },
+        { name: 'Dog', image: "{{ asset('images/games/pasang-kartu/dog.webp') }}" },
+        { name: 'Lion', image: "{{ asset('images/games/pasang-kartu/lion.webp') }}" },
+        { name: 'Bear', image: "{{ asset('images/games/pasang-kartu/bear.webp') }}" },
+        { name: 'Monkey', image: "{{ asset('images/games/pasang-kartu/monkey.webp') }}" },
+        { name: 'Tiger', image: "{{ asset('images/games/pasang-kartu/tiger.webp') }}" },
     ];
 
     let memoryLocked = false;
@@ -216,23 +231,55 @@
         const game = document.getElementById('memoryGame');
         const menuButton = document.getElementById('memoryMenuButton');
         const menuOverlay = document.getElementById('memoryMenuOverlay');
+        const menuPanel = document.getElementById('memoryMenuPanel');
         const continueButton = document.getElementById('memoryContinueButton');
         const aboutButton = document.getElementById('memoryAboutButton');
         const aboutText = document.getElementById('memoryAboutText');
+        const aboutCloseButton = document.getElementById('memoryAboutCloseButton');
+
+        const closeMemoryMenu = () => {
+            menuOverlay.classList.remove('is-open');
+            menuPanel.classList.remove('is-hidden');
+            aboutText.classList.remove('is-open');
+            menuButton.focus();
+        };
+
+        const showMemoryMenuPanel = () => {
+            aboutText.classList.remove('is-open');
+            menuPanel.classList.remove('is-hidden');
+            aboutButton.focus();
+        };
 
         if (!game.dataset.ready) {
             menuButton.addEventListener('click', () => {
                 menuOverlay.classList.add('is-open');
+                menuPanel.classList.remove('is-hidden');
                 aboutText.classList.remove('is-open');
+                continueButton.focus();
             });
 
-            continueButton.addEventListener('click', () => {
-                menuOverlay.classList.remove('is-open');
-                aboutText.classList.remove('is-open');
-            });
+            continueButton.addEventListener('click', closeMemoryMenu);
 
             aboutButton.addEventListener('click', () => {
-                aboutText.classList.toggle('is-open');
+                menuPanel.classList.add('is-hidden');
+                aboutText.classList.add('is-open');
+                aboutCloseButton.focus();
+            });
+
+            aboutCloseButton.addEventListener('click', showMemoryMenuPanel);
+
+            menuOverlay.addEventListener('click', e => {
+                if (e.target === menuOverlay) closeMemoryMenu();
+            });
+
+            menuOverlay.addEventListener('keydown', e => {
+                if (e.key !== 'Escape') return;
+
+                if (aboutText.classList.contains('is-open')) {
+                    showMemoryMenuPanel();
+                } else {
+                    closeMemoryMenu();
+                }
             });
 
             const timerObserver = new MutationObserver(syncMemoryHud);

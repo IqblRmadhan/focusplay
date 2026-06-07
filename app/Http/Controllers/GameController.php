@@ -29,9 +29,7 @@ class GameController extends Controller
             ->where('id', $request->anak_id)
             ->firstOrFail();
 
-        $games = Game::whereIn('slug', self::ACTIVE_GAME_SLUGS)->get();
-
-        return view('game.index', compact('anak', 'games'));
+        return redirect()->route('anak.bermain', $anak->id);
     }
 
     public function show(Request $request, $slug)

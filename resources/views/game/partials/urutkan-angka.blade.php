@@ -12,15 +12,32 @@
     </div>
 
     <div class="number-menu-overlay" id="numberMenuOverlay">
-        <div class="number-menu-panel" role="dialog" aria-label="Menu game">
+        <div class="number-menu-panel" id="numberMenuPanel" role="dialog" aria-label="Menu game">
+            <h2 class="number-menu-title">Menu Game</h2>
             <button class="number-menu-action number-menu-continue" id="numberContinueButton" type="button">Lanjutkan</button>
             <button class="number-menu-action number-menu-about" id="numberAboutButton" type="button">Petunjuk</button>
             <button class="number-menu-action number-menu-exit" type="button" onclick="exitCurrentGame()">Keluar</button>
         </div>
-    </div>
 
-    <div class="number-about" id="numberAboutText">
-        Klik angka secara berurutan dari angka terkecil hingga terbesar. Selesaikan 5 sesi tanpa salah secara berurutan untuk naik fase saat mode adaptif aktif.
+        <div class="number-about" id="numberAboutText" role="dialog" aria-labelledby="numberAboutTitle">
+            <h2 class="number-about-title" id="numberAboutTitle">Cara Bermain</h2>
+
+            <div class="number-about-visual" aria-hidden="true">
+                <span>1</span>
+                <b>&rarr;</b>
+                <span>2</span>
+                <b>&rarr;</b>
+                <span>3</span>
+            </div>
+
+            <ol class="game-about-steps">
+                <li>Cari angka yang paling kecil.</li>
+                <li>Tekan angka secara berurutan hingga angka terbesar.</li>
+                <li>Selesaikan urutan dengan benar untuk menambah skor dan naik fase.</li>
+            </ol>
+
+            <button class="game-about-close" id="numberAboutCloseButton" type="button">Kembali ke Menu</button>
+        </div>
     </div>
 </div>
 
@@ -170,22 +187,54 @@
         const game = document.getElementById('numberGame');
         const menuButton = document.getElementById('numberMenuButton');
         const menuOverlay = document.getElementById('numberMenuOverlay');
+        const menuPanel = document.getElementById('numberMenuPanel');
         const continueButton = document.getElementById('numberContinueButton');
         const aboutButton = document.getElementById('numberAboutButton');
         const aboutText = document.getElementById('numberAboutText');
+        const aboutCloseButton = document.getElementById('numberAboutCloseButton');
+
+        const closeNumberMenu = () => {
+            menuOverlay.classList.remove('is-open');
+            menuPanel.classList.remove('is-hidden');
+            aboutText.classList.remove('is-open');
+            menuButton.focus();
+        };
+
+        const showNumberMenuPanel = () => {
+            aboutText.classList.remove('is-open');
+            menuPanel.classList.remove('is-hidden');
+            aboutButton.focus();
+        };
 
         menuButton.addEventListener('click', () => {
             menuOverlay.classList.add('is-open');
+            menuPanel.classList.remove('is-hidden');
             aboutText.classList.remove('is-open');
+            continueButton.focus();
         });
 
-        continueButton.addEventListener('click', () => {
-            menuOverlay.classList.remove('is-open');
-            aboutText.classList.remove('is-open');
-        });
+        continueButton.addEventListener('click', closeNumberMenu);
 
         aboutButton.addEventListener('click', () => {
-            aboutText.classList.toggle('is-open');
+            menuPanel.classList.add('is-hidden');
+            aboutText.classList.add('is-open');
+            aboutCloseButton.focus();
+        });
+
+        aboutCloseButton.addEventListener('click', showNumberMenuPanel);
+
+        menuOverlay.addEventListener('click', e => {
+            if (e.target === menuOverlay) closeNumberMenu();
+        });
+
+        menuOverlay.addEventListener('keydown', e => {
+            if (e.key !== 'Escape') return;
+
+            if (aboutText.classList.contains('is-open')) {
+                showNumberMenuPanel();
+            } else {
+                closeNumberMenu();
+            }
         });
 
         const timerObserver = new MutationObserver(syncNumberHud);

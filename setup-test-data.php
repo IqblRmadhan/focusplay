@@ -27,7 +27,7 @@ $anak = Anak::firstOrCreate(
     ['user_id' => $user->id, 'nama' => 'Anak Test'],
     [
         'umur' => 8,
-        'karakter' => 'karakter_1.png',
+        'karakter' => 'karakter_orange.png',
     ]
 );
 

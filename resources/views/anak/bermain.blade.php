@@ -17,9 +17,9 @@
 <body class="site-navbar-page">
     @php
         $gameImages = [
-            'antar-si-domba' => 'images/games/antar-si-domba/icon_antar_si_domba.png',
-            'pasang-kartu' => 'images/games/game-pasang-kartu.png',
-            'urutkan-angka' => 'images/games/game-urut-angka.png',
+            'antar-si-domba' => 'images/games/antar-si-domba/icon_antar_si_domba.webp',
+            'pasang-kartu' => 'images/games/game-pasang-kartu.webp',
+            'urutkan-angka' => 'images/games/game-urut-angka.webp',
         ];
 
         $avatar = $anak->karakter ?: 'karakter_biru.png';
@@ -28,16 +28,18 @@
     <div class="page-bg"></div>
 
     <nav class="navbar">
-        <div class="nav-left"></div>
+        <div class="nav-left">
+            <a href="{{ route('home') }}#home">Home</a>
+            <a href="{{ route('home') }}#fitur">Fitur</a>
+            <a href="{{ route('home') }}#faq">FAQ</a>
+        </div>
 
         <a href="{{ route('home') }}" class="brand">
             <img src="{{ asset('images/logo.webp') }}" alt="Logo FocusPlay">
             <span>FocusPlay</span>
         </a>
 
-        <div class="nav-right">
-            <a href="{{ route('dashboard', ['anak_id' => $anak->id]) }}" class="btn-outline">Dashboard</a>
-        </div>
+        <div class="nav-right"></div>
 
         <button class="hamburger" id="hamburger" aria-label="Menu">
             <span></span><span></span><span></span>
@@ -45,7 +47,9 @@
     </nav>
 
     <div class="mobile-menu" id="mobileMenu">
-        <a href="{{ route('dashboard', ['anak_id' => $anak->id]) }}">Dashboard</a>
+        <a href="{{ route('home') }}#home">Home</a>
+        <a href="{{ route('home') }}#fitur">Fitur</a>
+        <a href="{{ route('home') }}#faq">FAQ</a>
     </div>
 
     <main class="page">

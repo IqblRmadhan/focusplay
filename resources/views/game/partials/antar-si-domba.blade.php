@@ -19,25 +19,40 @@
     </div>
 
     <div class="sheep-menu-overlay" id="sheepMenuOverlay">
-        <div class="sheep-menu-panel" role="dialog" aria-label="Menu game">
+        <div class="sheep-menu-panel" id="sheepMenuPanel" role="dialog" aria-label="Menu game">
+            <h2 class="sheep-menu-title">Menu Game</h2>
             <button class="sheep-menu-action sheep-menu-continue" id="sheepContinueButton" type="button">Lanjutkan</button>
             <button class="sheep-menu-action sheep-menu-about" id="sheepAboutButton" type="button">Petunjuk</button>
             <button class="sheep-menu-action sheep-menu-exit" type="button" onclick="exitCurrentGame()">Keluar</button>
         </div>
-    </div>
 
-    <div class="sheep-about" id="sheepAboutText">
-        Seret domba ke rumah dengan warna yang sama. Jawaban benar menambah skor dan membantu naik fase.
+        <div class="sheep-about" id="sheepAboutText" role="dialog" aria-labelledby="sheepAboutTitle">
+            <h2 class="sheep-about-title" id="sheepAboutTitle">Cara Bermain</h2>
+
+            <div class="sheep-about-visual" aria-hidden="true">
+                <img src="{{ asset($antarSiDombaPath . 'domba_biru.webp') }}" alt="">
+                <span class="sheep-about-arrow">&rarr;</span>
+                <img src="{{ asset($antarSiDombaPath . 'rumah_biru.webp') }}" alt="">
+            </div>
+
+            <ol class="sheep-about-steps">
+                <li>Perhatikan warna domba.</li>
+                <li>Seret domba ke rumah dengan warna yang sama.</li>
+                <li>Pasangkan dengan benar untuk menambah skor dan naik fase.</li>
+            </ol>
+
+            <button class="sheep-about-close" id="sheepAboutCloseButton" type="button">Kembali ke Menu</button>
+        </div>
     </div>
 </div>
 
 <script>
     const antarAssetBase = "{{ asset($antarSiDombaPath) }}/";
     const antarColorDefs = [
-        { name: 'biru', label: 'Biru', sheep: 'domba_biru.png', home: 'rumah_biru.png' },
-        { name: 'kuning', label: 'Kuning', sheep: 'domba_kuning.png', home: 'rumah_kuning.png' },
-        { name: 'pink', label: 'Pink', sheep: 'domba_pink.png', home: 'rumah_pink.png' },
-        { name: 'putih', label: 'Putih', sheep: 'domba_putih.png', home: 'rumah_putih.png' },
+        { name: 'biru', label: 'Biru', sheep: 'domba_biru.webp', home: 'rumah_biru.webp' },
+        { name: 'kuning', label: 'Kuning', sheep: 'domba_kuning.webp', home: 'rumah_kuning.webp' },
+        { name: 'pink', label: 'Pink', sheep: 'domba_pink.webp', home: 'rumah_pink.webp' },
+        { name: 'putih', label: 'Putih', sheep: 'domba_putih.webp', home: 'rumah_putih.webp' },
     ];
 
     let antarTarget = null;
@@ -159,22 +174,54 @@
         const sheep = document.getElementById('sheepDrag');
         const menuButton = document.getElementById('sheepMenuButton');
         const menuOverlay = document.getElementById('sheepMenuOverlay');
+        const menuPanel = document.getElementById('sheepMenuPanel');
         const continueButton = document.getElementById('sheepContinueButton');
         const aboutButton = document.getElementById('sheepAboutButton');
         const aboutText = document.getElementById('sheepAboutText');
+        const aboutCloseButton = document.getElementById('sheepAboutCloseButton');
+
+        const closeSheepMenu = () => {
+            menuOverlay.classList.remove('is-open');
+            menuPanel.classList.remove('is-hidden');
+            aboutText.classList.remove('is-open');
+            menuButton.focus();
+        };
+
+        const showSheepMenuPanel = () => {
+            aboutText.classList.remove('is-open');
+            menuPanel.classList.remove('is-hidden');
+            aboutButton.focus();
+        };
 
         menuButton.addEventListener('click', () => {
             menuOverlay.classList.add('is-open');
+            menuPanel.classList.remove('is-hidden');
             aboutText.classList.remove('is-open');
+            continueButton.focus();
         });
 
-        continueButton.addEventListener('click', () => {
-            menuOverlay.classList.remove('is-open');
-            aboutText.classList.remove('is-open');
-        });
+        continueButton.addEventListener('click', closeSheepMenu);
 
         aboutButton.addEventListener('click', () => {
-            aboutText.classList.toggle('is-open');
+            menuPanel.classList.add('is-hidden');
+            aboutText.classList.add('is-open');
+            aboutCloseButton.focus();
+        });
+
+        aboutCloseButton.addEventListener('click', showSheepMenuPanel);
+
+        menuOverlay.addEventListener('click', e => {
+            if (e.target === menuOverlay) closeSheepMenu();
+        });
+
+        menuOverlay.addEventListener('keydown', e => {
+            if (e.key !== 'Escape') return;
+
+            if (aboutText.classList.contains('is-open')) {
+                showSheepMenuPanel();
+            } else {
+                closeSheepMenu();
+            }
         });
 
         sheep.addEventListener('pointerdown', e => {

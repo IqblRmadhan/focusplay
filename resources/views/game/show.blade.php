@@ -1,8 +1,8 @@
 @php
     $gameImages = [
-        'antar-si-domba' => 'images/games/antar-si-domba/icon_antar_si_domba.png',
-        'pasang-kartu' => 'images/games/game-pasang-kartu.png',
-        'urutkan-angka' => 'images/games/game-urut-angka.png',
+        'antar-si-domba' => 'images/games/antar-si-domba/icon_antar_si_domba.webp',
+        'pasang-kartu' => 'images/games/game-pasang-kartu.webp',
+        'urutkan-angka' => 'images/games/game-urut-angka.webp',
     ];
 
     $gameInstructions = [
@@ -29,7 +29,7 @@
         'urutkan-angka' => 'Urutan angka dan ketelitian',
     ];
 
-    $previewImage = $gameImages[$game->slug] ?? 'images/games/antar-si-domba/icon_antar_si_domba.png';
+    $previewImage = $gameImages[$game->slug] ?? 'images/games/antar-si-domba/icon_antar_si_domba.webp';
     $instructions = $gameInstructions[$game->slug] ?? ['Ikuti instruksi permainan dengan baik.', 'Selesaikan tantangan sampai waktu habis.', 'Minta pendampingan orang tua bila diperlukan.'];
     $focusText = $gameFocus[$game->slug] ?? 'Latihan atensi dan ketelitian';
 @endphp

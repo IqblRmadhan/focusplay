@@ -104,17 +104,17 @@
 
             <div class="cards game-cards">
                 <div class="card game-card reveal">
-                    <img src="{{ asset('images/games/antar-si-domba/icon_antar_si_domba.png') }}" alt="Game Antar si Domba">
+                    <img src="{{ asset('images/games/antar-si-domba/icon_antar_si_domba.webp') }}" alt="Game Antar si Domba">
                     <h3>Antar si Domba</h3>
                     <p>Anak menyeret domba ke rumah dengan warna yang sesuai. Melatih koordinasi mata dan tangan serta kemampuan mencocokkan warna.</p>
                 </div>
                 <div class="card game-card reveal reveal-delay-07">
-                    <img src="{{ asset('images/games/game-pasang-kartu.png') }}" alt="Game Kartu Ingatan">
+                    <img src="{{ asset('images/games/game-pasang-kartu.webp') }}" alt="Game Kartu Ingatan">
                     <h3>Kartu Ingatan</h3>
                     <p>Anak membuka kartu dan mencari pasangan gambar yang sama. Melatih daya ingat visual, konsentrasi, dan ketelitian.</p>
                 </div>
                 <div class="card game-card reveal reveal-delay-14">
-                    <img src="{{ asset('images/games/game-urut-angka.png') }}" alt="Game Urutkan Angka">
+                    <img src="{{ asset('images/games/game-urut-angka.webp') }}" alt="Game Urutkan Angka">
                     <h3>Urutkan Angka</h3>
                     <p>Anak memilih angka sesuai urutan yang benar. Melatih logika sederhana, fokus bertahap, dan pengenalan urutan angka.</p>
                 </div>

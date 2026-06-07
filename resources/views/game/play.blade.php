@@ -59,9 +59,8 @@
   </div>
 
   <div class="setting-info">
-    Fase {{ $setting->fase }} &nbsp;·&nbsp;
-    Waktu {{ $setting->batas_waktu }} detik &nbsp;·&nbsp;
-    Kecepatan {{ $setting->kecepatan_objek }}
+    Fase {{ $setting->fase_terkini ?? 1 }} &nbsp;&middot;&nbsp;
+    Waktu {{ $setting->batas_waktu }} detik
   </div>
 
   <div class="game-area" id="gameArea">
@@ -145,7 +144,9 @@
     let wrong = 0;
     let startTime = Date.now();
 
-    let phase = 1;
+    let phase = adaptiveMode
+      ? Number("{{ $setting->fase_terkini ?? 1 }}")
+      : 1;
 
     let consecutiveCorrect = 0;
     let consecutiveWrong = 0;

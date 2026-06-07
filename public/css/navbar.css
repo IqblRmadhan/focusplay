@@ -40,6 +40,13 @@
     font-weight: 900;
 }
 
+.site-navbar-page .nav-left a,
+.site-navbar-page .nav-right a,
+.site-navbar-page .mobile-menu a,
+.site-navbar-page .mobile-menu button {
+    overflow-wrap: anywhere;
+}
+
 .site-navbar-page .navbar .brand {
     width: auto;
     min-width: 150px;
@@ -310,6 +317,11 @@
     .site-navbar-page > main.auth-page {
         padding-right: 14px;
         padding-left: 14px;
+    }
+
+    .site-navbar-page .mobile-menu a,
+    .site-navbar-page .mobile-menu button {
+        min-height: 44px;
     }
 }
 
