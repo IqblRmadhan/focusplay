@@ -89,20 +89,23 @@ class GameController extends Controller
 
         $setting = GameSetting::firstOrCreate(
             [ 'anak_id' => $anak->id ],
-            [ 'batas_waktu' => 60, 'mode_adaptif' => false, 'naik_threshold' => self::ADAPTIVE_UP_THRESHOLD, 'turun_threshold' => self::ADAPTIVE_DOWN_THRESHOLD, 'fase_terkini' => 1 ]
+            [ 'batas_waktu' => 60, 'mode_adaptif' => true, 'naik_threshold' => self::ADAPTIVE_UP_THRESHOLD, 'turun_threshold' => self::ADAPTIVE_DOWN_THRESHOLD, 'fase_terkini' => 1 ]
         );
 
         if ($setting->mode_adaptif) {
             $previousPhase = (int) ($setting->fase_terkini ?? 1);
-            $setting->fase_terkini = min(3, max(1, (int) $request->fase));
-            $setting->save();
+            $faseAkhir = min(3, max(1, (int) $request->fase));
 
-            if ($setting->fase_terkini !== $previousPhase) {
-                $note = $setting->fase_terkini > $previousPhase
+            if ($faseAkhir !== $previousPhase) {
+                $note = $faseAkhir > $previousPhase
                     ? 'Fase naik satu tingkat berdasarkan performa.'
                     : 'Fase turun satu tingkat berdasarkan performa.';
                 $sesi->update(['ai_message' => $aiMessage . ' ' . $note]);
             }
+
+            // Reset fase_terkini ke 1 untuk session bermain berikutnya
+            $setting->fase_terkini = 1;
+            $setting->save();
         }
 
         return redirect()->route('game.hasil', $sesi->id);
@@ -135,7 +138,7 @@ class GameController extends Controller
             ],
             [
                 'batas_waktu' => 60,
-                'mode_adaptif' => false,
+                'mode_adaptif' => true,
                 'naik_threshold' => self::ADAPTIVE_UP_THRESHOLD,
                 'turun_threshold' => self::ADAPTIVE_DOWN_THRESHOLD,
                 'fase_terkini' => 1,

@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('game_settings', function (Blueprint $table) {
-            $table->boolean('mode_adaptif')->default(false)->after('batas_waktu');
+            $table->boolean('mode_adaptif')->default(true)->after('batas_waktu');
             $table->integer('naik_threshold')->default(5)->after('mode_adaptif');
             $table->integer('turun_threshold')->default(3)->after('naik_threshold');
         });

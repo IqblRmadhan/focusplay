@@ -55,7 +55,7 @@ class DashboardController extends Controller
                 ],
                 [
                     'batas_waktu' => 60,
-                    'mode_adaptif' => false,
+                    'mode_adaptif' => true,
                     'naik_threshold' => 5,
                     'turun_threshold' => 3,
                     'fase_terkini' => 1,

@@ -322,6 +322,7 @@ img {
     flex-direction: column;
     gap: 14px;
     transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    cursor: pointer;
 }
 
 .game-card:hover {

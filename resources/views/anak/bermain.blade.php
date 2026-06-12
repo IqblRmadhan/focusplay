@@ -58,7 +58,6 @@
 
             <section class="hero">
                 <div>
-                    <span class="badge">Pilih Permainan</span>
                     <h1>Halo, {{ $anak->nama }}! Mau <span>main apa?</span></h1>
                     <p>
                         Pilih permainan yang kamu suka. Setiap permainan akan menyimpan skor,
@@ -82,7 +81,7 @@
                     <section class="game-grid" aria-label="Daftar permainan">
                 @endif
 
-                <article class="game-card">
+                <article class="game-card" data-url="{{ route('game.show', ['slug' => $game->slug, 'anak_id' => $anak->id]) }}">
                     <div class="game-thumb">
                         <img
                             src="{{ asset($gameImages[$game->slug] ?? 'images/games/game-antar-rumah.png') }}"
@@ -131,6 +130,17 @@
                 }
             });
         }
+
+        // Make game cards clickable
+        const gameCards = document.querySelectorAll('.game-card');
+        gameCards.forEach(card => {
+            card.addEventListener('click', (e) => {
+                if (!e.target.closest('.btn-play')) {
+                    const url = card.dataset.url;
+                    if (url) window.location.href = url;
+                }
+            });
+        });
     </script>
 
     @include('layout.footer')
