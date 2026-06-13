@@ -47,7 +47,7 @@ body.pasang-kartu-page {
 
 @media (max-width: 767px), (orientation: portrait) {
   body.pasang-kartu-page {
-    background-image: url("../images/games/urutkan-angka-bg-mobile.png");
+    background-image: url("../images/games/urutkan-angka-bg-mobile.webp");
   }
 }
 
