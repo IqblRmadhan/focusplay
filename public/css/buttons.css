@@ -1,0 +1,53 @@
+.btn-kembali {
+    width: 112px;
+    min-width: 112px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(201, 123, 42, 0.20);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #7a4c22;
+    box-shadow: 0 8px 22px rgba(113, 73, 38, 0.12);
+    font: 900 14px 'Nunito', sans-serif;
+    line-height: 1;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.btn-kembali:hover,
+.btn-kembali:focus-visible {
+    border-color: rgba(33, 87, 216, 0.28);
+    color: #2157d8;
+    box-shadow: 0 12px 26px rgba(33, 87, 216, 0.14);
+    outline: none;
+    transform: translateY(-2px);
+}
+
+.btn-kembali:active {
+    box-shadow: 0 5px 14px rgba(113, 73, 38, 0.10);
+    transform: translateY(1px) scale(0.98);
+}
+
+.container > .btn-kembali {
+    margin-bottom: 20px;
+}
+
+.back-wrap .btn-kembali {
+    margin: 0;
+}
+
+.mobile-menu .btn-kembali {
+    width: 112px;
+    margin: 8px auto 0;
+}
