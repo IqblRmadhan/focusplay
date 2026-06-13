@@ -42,7 +42,7 @@ body.pasang-kartu-page {
 
 body.urutkan-angka-page,
 body.pasang-kartu-page {
-  background: #72d4f7 url("../images/games/urutkan-angka-bg-desktop.png") center / cover no-repeat;
+  background: #72d4f7 url("../images/games/urutkan-angka-bg-desktop.webp") center / cover no-repeat;
 }
 
 .header {
@@ -988,7 +988,7 @@ h2 {
 
 .number-game,
 .memory-game {
-  background: #72d4f7 url("../images/games/urutkan-angka-bg-mobile.png") center / cover no-repeat;
+  background: #72d4f7 url("../images/games/urutkan-angka-bg-mobile.webp") center / cover no-repeat;
 }
 
 .number-game::after,
