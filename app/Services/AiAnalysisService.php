@@ -9,15 +9,15 @@ class AiAnalysisService
 {
     public function generateGameFeedback($anak, $game, $sesi): string
     {
-        $apiKey = env('AI_API_KEY');
-        $baseUrl = rtrim(env('AI_BASE_URL', 'https://api.freemodel.dev'), '/');
-        $model = env('AI_MODEL', 'gpt-5.5');
+        $apiKey = env('OPENROUTER_API_KEY', env('AI_API_KEY'));
+        $baseUrl = rtrim(env('AI_BASE_URL', 'https://openrouter.ai/api'), '/');
+        $model = env('AI_MODEL', '~openai/gpt-latest');
 
-        Log::info('=== MULAI FREEMODEL AI ANALYSIS ===');
-        Log::info('Freemodel API key terbaca: ' . ($apiKey ? 'YA' : 'TIDAK'));
+        Log::info('=== MULAI OPENROUTER AI ANALYSIS ===');
+        Log::info('OpenRouter API key terbaca: ' . ($apiKey ? 'YA' : 'TIDAK'));
 
         if (!$apiKey) {
-            Log::warning('Freemodel API key kosong. Menggunakan fallback message.');
+            Log::warning('OpenRouter API key kosong. Menggunakan fallback message.');
             return $this->fallbackMessage($anak, $game, $sesi);
         }
 
@@ -50,40 +50,49 @@ Response time: {$sesi->response_time} detik
 ";
 
         try {
-            Log::info('Mengirim request ke Freemodel...');
+            Log::info('Mengirim request ke OpenRouter...');
 
             $response = Http::withToken($apiKey)
+                ->withHeaders([
+                    'HTTP-Referer' => env('APP_URL', 'http://localhost'),
+                    'X-OpenRouter-Title' => env('APP_NAME', 'FocusPlay'),
+                ])
                 ->timeout(30)
-                ->post($baseUrl . '/v1/responses', [
+                ->post($baseUrl . '/v1/chat/completions', [
                     'model' => $model,
-                    'input' => $prompt,
-                    'max_output_tokens' => 250,
+                    'messages' => [
+                        [
+                            'role' => 'user',
+                            'content' => $prompt,
+                        ],
+                    ],
+                    'max_tokens' => 250,
                 ]);
 
-            Log::info('Freemodel status: ' . $response->status());
-            Log::info('Freemodel body: ' . $response->body());
+            Log::info('OpenRouter status: ' . $response->status());
+            Log::info('OpenRouter body: ' . $response->body());
 
             if (!$response->successful()) {
-                Log::warning('Freemodel gagal. Menggunakan fallback message.');
+                Log::warning('OpenRouter gagal. Menggunakan fallback message.');
                 return $this->fallbackMessage($anak, $game, $sesi);
             }
 
-            $aiText = $response->json('output.0.content.0.text');
+            $aiText = $response->json('choices.0.message.content');
 
             if (!$aiText) {
-                Log::warning('Response Freemodel berhasil, tapi teks AI kosong. Menggunakan fallback message.');
+                Log::warning('Response OpenRouter berhasil, tapi teks AI kosong. Menggunakan fallback message.');
                 return $this->fallbackMessage($anak, $game, $sesi);
             }
 
             $aiText = $this->sanitizeResponse($aiText);
 
-            Log::info('Freemodel berhasil membuat catatan.');
-            Log::info('Freemodel message: ' . $aiText);
-            Log::info('=== SELESAI FREEMODEL AI ANALYSIS ===');
+            Log::info('OpenRouter berhasil membuat catatan.');
+            Log::info('OpenRouter message: ' . $aiText);
+            Log::info('=== SELESAI OPENROUTER AI ANALYSIS ===');
 
             return $aiText;
         } catch (\Exception $e) {
-            Log::error('Freemodel exception: ' . $e->getMessage());
+            Log::error('OpenRouter exception: ' . $e->getMessage());
             Log::warning('Terjadi exception. Menggunakan fallback message.');
 
             return $this->fallbackMessage($anak, $game, $sesi);
