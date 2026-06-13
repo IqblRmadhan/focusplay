@@ -79,6 +79,7 @@
         if (isFinished) return;
 
         const container = document.getElementById('cardContainer');
+        const gameArea = document.getElementById('gameArea');
         const memorizeGuide = document.getElementById('memoryMemorizeGuide');
         clearTimeout(memoryPeekTimeout);
         container.innerHTML = '';
@@ -87,6 +88,8 @@
         memoryLocked = true;
         memoryRoundHadWrong = false;
         memorizeGuide.classList.add('is-visible');
+        gameArea.classList.add('memory-layout-wide');
+        gameArea.dataset.memoryPhase = phase;
 
         let pairCount = 2;
         if (phase === 1) {
@@ -236,6 +239,8 @@
         const aboutButton = document.getElementById('memoryAboutButton');
         const aboutText = document.getElementById('memoryAboutText');
         const aboutCloseButton = document.getElementById('memoryAboutCloseButton');
+
+        document.body.appendChild(menuOverlay);
 
         const closeMemoryMenu = () => {
             menuOverlay.classList.remove('is-open');

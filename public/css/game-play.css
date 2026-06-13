@@ -45,6 +45,12 @@ body.pasang-kartu-page {
   background: #72d4f7 url("../images/games/urutkan-angka-bg-desktop.webp") center / cover no-repeat;
 }
 
+@media (max-width: 767px), (orientation: portrait) {
+  body.pasang-kartu-page {
+    background-image: url("../images/games/urutkan-angka-bg-mobile.png");
+  }
+}
+
 .header {
   display: flex;
   align-items: center;
@@ -991,6 +997,10 @@ h2 {
   background: #72d4f7 url("../images/games/urutkan-angka-bg-mobile.webp") center / cover no-repeat;
 }
 
+.pasang-kartu-page .memory-game {
+  background: transparent;
+}
+
 .number-game::after,
 .memory-game::after {
   content: "";
@@ -1265,6 +1275,76 @@ h2 {
   padding: clamp(10px, 3vw, 16px);
 }
 
+@media (min-width: 768px) and (orientation: landscape) {
+  .pasang-kartu-page .game-area.memory-layout-wide {
+    width: min(100vw, 177.7778dvh);
+    height: min(100dvh, 56.25vw);
+    aspect-ratio: 16 / 9;
+  }
+
+  .pasang-kartu-page .game-area.memory-layout-wide .memory-menu-btn {
+    left: 1.8%;
+    top: 2.2%;
+    width: clamp(48px, 5.2%, 66px);
+  }
+
+  .pasang-kartu-page .game-area.memory-layout-wide .memory-stat {
+    top: 2.2%;
+    width: clamp(150px, 15%, 190px);
+    font-size: clamp(16px, 1.45vw, 20px);
+  }
+
+  .pasang-kartu-page .game-area.memory-layout-wide .memory-stat-time {
+    left: 10%;
+  }
+
+  .pasang-kartu-page .game-area.memory-layout-wide .memory-stat-score {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .pasang-kartu-page .game-area.memory-layout-wide .memory-stat-phase {
+    right: 10%;
+  }
+
+  .pasang-kartu-page .game-area.memory-layout-wide .memory-stage {
+    inset: 12% 3.5% 3%;
+  }
+
+  .pasang-kartu-page .game-area.memory-layout-wide .memory-memorize-guide {
+    top: 10.5%;
+    font-size: clamp(12px, 1.2vw, 15px);
+  }
+
+  .pasang-kartu-page .game-area[data-memory-phase="1"] .card-grid {
+    grid-template-columns: repeat(2, clamp(120px, min(15vw, 19dvh), 180px));
+    width: fit-content;
+    max-width: none;
+    gap: clamp(12px, 1.5vw, 20px);
+    padding: clamp(14px, 1.5vw, 20px);
+  }
+
+  .pasang-kartu-page .game-area[data-memory-phase="2"] .card-grid {
+    grid-template-columns: repeat(3, clamp(110px, min(14vw, 18dvh), 170px));
+    width: fit-content;
+    max-width: none;
+    gap: clamp(12px, 1.4vw, 18px);
+    padding: clamp(14px, 1.5vw, 20px);
+  }
+
+  .pasang-kartu-page .game-area[data-memory-phase="3"] .card-grid {
+    grid-template-columns: repeat(4, clamp(96px, min(12vw, 17dvh), 158px));
+    width: fit-content;
+    max-width: none;
+    gap: clamp(10px, 1.2vw, 16px);
+    padding: clamp(12px, 1.35vw, 18px);
+  }
+
+  .pasang-kartu-page .game-area.memory-layout-wide .card {
+    justify-self: center;
+  }
+}
+
 .pasang-kartu-page .card {
   position: relative;
   width: 100%;
@@ -1353,6 +1433,13 @@ h2 {
   backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(3px);
   z-index: 30;
+}
+
+.memory-menu-overlay {
+  position: fixed;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 1000;
 }
 
 .number-menu-overlay.is-open,
