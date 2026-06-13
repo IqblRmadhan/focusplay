@@ -32,15 +32,22 @@ class AnakController extends Controller
 
             $request->validate([
                 'nama' => 'required|string|max:255',
-                'usia' => 'nullable|integer',
-                'karakter' => ['nullable', Rule::in($karakterFiles)],
+                'usia' => 'required|integer|min:1',
+                'karakter' => ['required', Rule::in($karakterFiles)],
+            ], [
+                'nama.required' => 'Nama anak wajib diisi.',
+                'usia.required' => 'Usia anak wajib diisi.',
+                'usia.integer' => 'Usia anak harus berupa angka.',
+                'usia.min' => 'Usia anak minimal 1 tahun.',
+                'karakter.required' => 'Avatar anak wajib dipilih.',
+                'karakter.in' => 'Avatar yang dipilih tidak valid.',
             ]);
 
             Anak::create([
                 'user_id' => Auth::id(),
                 'nama' => $request->nama,
                 'usia' => $request->usia,
-                'karakter' => $request->karakter ?: ($karakterFiles[0] ?? null),
+                'karakter' => $request->karakter,
             ]);
 
             return redirect()->route('anak.index');

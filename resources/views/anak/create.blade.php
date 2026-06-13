@@ -83,8 +83,8 @@
 
                         <div class="form-group">
                             <label for="usia">Usia</label>
-                            <input type="number" id="usia" name="usia" value="{{ old('usia') }}" placeholder="Contoh: 7" min="1">
-                            <p class="hint">Usia boleh dikosongkan jika belum ingin diisi.</p>
+                            <input type="number" id="usia" name="usia" value="{{ old('usia') }}" placeholder="Contoh: 7" min="1" required>
+                            <p class="hint">Masukkan usia anak dalam tahun.</p>
                             @error('usia')
                                 <p class="error">{{ $message }}</p>
                             @enderror
@@ -94,13 +94,14 @@
                             <div class="form-group">
                                 <label>Pilih Karakter</label>
                                 <div class="character-grid">
-                                    @foreach ($karakterOptions as $index => $karakter)
+                                    @foreach ($karakterOptions as $karakter)
                                         <label class="character-option">
                                             <input
-                                                type="radio"
-                                                name="karakter"
-                                                value="{{ $karakter['file'] }}"
-                                                {{ old('karakter', $index === 0 ? $karakter['file'] : null) === $karakter['file'] ? 'checked' : '' }}>
+                                                 type="radio"
+                                                 name="karakter"
+                                                 value="{{ $karakter['file'] }}"
+                                                 required
+                                                 {{ old('karakter') === $karakter['file'] ? 'checked' : '' }}>
                                             <span class="character-card">
                                                 <img src="{{ asset('images/karakter/' . $karakter['file']) }}" alt="Karakter {{ $karakter['label'] }}">
                                             </span>
