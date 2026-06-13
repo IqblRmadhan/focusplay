@@ -40,6 +40,11 @@ body.pasang-kartu-page {
   overflow: hidden;
 }
 
+body.urutkan-angka-page,
+body.pasang-kartu-page {
+  background: #72d4f7 url("../images/games/urutkan-angka-bg-desktop.png") center / cover no-repeat;
+}
+
 .header {
   display: flex;
   align-items: center;
@@ -981,6 +986,11 @@ h2 {
   user-select: none;
 }
 
+.number-game,
+.memory-game {
+  background: #72d4f7 url("../images/games/urutkan-angka-bg-mobile.png") center / cover no-repeat;
+}
+
 .number-game::after,
 .memory-game::after {
   content: "";
@@ -990,6 +1000,11 @@ h2 {
   background: linear-gradient(to top, rgba(63, 168, 73, 0.38), transparent);
   pointer-events: none;
   z-index: 1;
+}
+
+.number-game::after,
+.memory-game::after {
+  display: none;
 }
 
 .number-hud,
@@ -1125,7 +1140,7 @@ h2 {
   gap: clamp(10px, 3.6vw, 16px);
   justify-content: center;
   align-items: center;
-  max-width: 96%;
+  max-width: min(96%, 780px);
   margin: 0 auto;
   padding: clamp(16px, 5vw, 24px);
   border-radius: 28px;
