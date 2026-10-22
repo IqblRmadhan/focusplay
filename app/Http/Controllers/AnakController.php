@@ -12,12 +12,14 @@ use App\Models\Game;
 
 class AnakController extends Controller
 {
+    //data anak milik user
     public function index()
         {
             $anaks = Auth::user()->anaks;
             return view('anak.index', compact('anaks'));
         }
 
+    //saat membuka halaman tambah anak
     public function create()
         {
             $karakterOptions = $this->karakterOptions();
@@ -25,6 +27,7 @@ class AnakController extends Controller
             return view('anak.create', compact('karakterOptions'));
         }
 
+    //form tambah anak dikirim
     public function store(Request $request)
         {
             $karakterOptions = $this->karakterOptions();
@@ -52,7 +55,7 @@ class AnakController extends Controller
 
             return redirect()->route('anak.index');
         }
-
+    //memilih anak untuk bermain
     public function bermain($id)
         {
             $anak = Anak::where('user_id', Auth::id())
@@ -67,7 +70,8 @@ class AnakController extends Controller
 
             return view('anak.bermain', compact('anak', 'games'));
         }
-
+        
+    //menghapus profil anak
     public function destroy($id)
         {
             $anak = Anak::where('user_id', Auth::id())
