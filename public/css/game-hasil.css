@@ -308,6 +308,35 @@ h1 {
     margin-bottom: 10px;
 }
 
+.result-adaptive-note {
+    margin-bottom: 1rem;
+    padding: .75rem 1rem;
+    background: #fff4de;
+    border-radius: 12px;
+    color: #6d523b;
+    font-weight: 800;
+}
+
+.ai-panel .ai-report {
+    margin-top: .75rem;
+    padding-top: .75rem;
+    border-top: 1px solid var(--line);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ai-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem;
+    margin-top: 1rem;
+}
+
+.ai-actions .btn { min-height: 44px; white-space: normal; }
+.ai-actions .btn:disabled { cursor: wait; }
+.ai-actions .btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+
 .result-footer {
     display: flex;
     justify-content: center;

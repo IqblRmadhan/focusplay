@@ -1,0 +1,155 @@
+.admin-header,
+.admin-main {
+    width: min(1180px, calc(100% - 2rem));
+    margin-inline: auto;
+}
+
+.admin-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem 1.25rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--premium-line);
+}
+
+.admin-brand,
+.admin-nav,
+.admin-nav a {
+    display: flex;
+    align-items: center;
+}
+
+.admin-brand {
+    min-height: 44px;
+    gap: .5rem;
+    color: var(--premium-brown);
+    font: 800 1.25rem 'Baloo 2', 'Nunito', sans-serif;
+}
+
+.admin-nav { flex-wrap: wrap; gap: .25rem .5rem; }
+.admin-nav a {
+    min-height: 44px;
+    padding: .35rem .75rem;
+    border-radius: 8px;
+    font-weight: 800;
+}
+.admin-nav a:hover,
+.admin-nav [aria-current="page"] { background: #edf2ff; color: var(--premium-blue); }
+
+.admin-main { padding-block: clamp(1.5rem, 5vw, 3.5rem); }
+.admin-main > .premium-order-feedback { margin: 0 0 1.25rem; }
+.admin-heading { margin-bottom: 1.5rem; }
+.admin-heading h1 {
+    color: var(--premium-brown);
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+}
+.admin-heading p { margin-top: .5rem; color: var(--premium-muted); }
+.admin-heading .admin-status { margin: .25rem 0 .25rem .5rem; }
+.admin-main .premium-back { margin-bottom: .75rem; }
+
+.admin-summary,
+.admin-review-forms {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+}
+
+.admin-summary .premium-order-facts + a { margin-top: 1rem; }
+.admin-revenue {
+    background: #edf2ff;
+    border-color: #c5d1ec;
+}
+.admin-revenue strong {
+    display: block;
+    color: #183c89;
+    font: 800 clamp(2.25rem, 6vw, 4rem)/1.12 'Baloo 2', 'Nunito', sans-serif;
+}
+.admin-revenue p { margin-top: .75rem; color: var(--premium-muted); }
+
+.admin-status {
+    display: inline-block;
+    color: #183c89;
+    background: #edf2ff;
+    padding: .25rem .6rem;
+    border-radius: 6px;
+    font-size: .875rem;
+    font-weight: 800;
+}
+
+.admin-filters,
+.admin-form,
+.admin-field { display: grid; gap: .75rem; min-width: 0; }
+.admin-field { gap: .35rem; }
+.admin-field label,
+.admin-confirm { font-weight: 800; }
+.admin-field p { color: var(--premium-muted); }
+.admin-field :is(input, select, textarea) {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    border: 1px solid var(--premium-brown);
+    border-radius: 8px;
+    padding: .5rem .75rem;
+    color: var(--premium-ink);
+    background: white;
+    font: inherit;
+}
+.admin-field textarea { resize: vertical; }
+.admin-page :is(input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid var(--premium-blue);
+    outline-offset: 3px;
+}
+.admin-empty,
+.admin-table-scroll { margin-top: 1.25rem; }
+.admin-table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--premium-line);
+    border-radius: 16px;
+    background: white;
+}
+.admin-table {
+    width: 100%;
+    min-width: 67rem;
+    border-collapse: collapse;
+    text-align: left;
+}
+.admin-table caption {
+    text-align: left;
+    padding: .75rem 1rem;
+    font-weight: 800;
+    color: var(--premium-brown);
+}
+.admin-table :is(th, td) {
+    border-top: 1px solid var(--premium-line);
+    padding: .75rem 1rem;
+}
+.admin-table thead { background: #ffecd5; }
+.admin-table .premium-text-link { margin: 0; }
+
+.admin-proof {
+    max-height: 28rem;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+.admin-review { margin-top: 1.5rem; }
+.admin-warning { border-color: var(--premium-brown); background: #ffecd5; }
+.admin-review-forms { margin-top: 1rem; }
+.admin-form h3 { font-size: 1.5rem; }
+.admin-form .premium-button { justify-self: start; }
+.admin-confirm {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    min-height: 44px;
+}
+.admin-confirm input { width: 1.2rem; height: 1.2rem; flex: 0 0 auto; accent-color: var(--premium-blue); }
+
+@media (min-width: 760px) {
+    .admin-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .admin-review-forms { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+    .admin-filters { grid-template-columns: minmax(0, 1fr) minmax(0, .7fr) auto; align-items: end; }
+}

@@ -57,13 +57,15 @@ class FirebaseLoginTest extends TestCase
     {
         config(['firebase.projects.app.credentials' => 'storage/app/firebase/missing-test-credentials.json']);
 
-        $this->postJson(route('firebase.login'), ['idToken' => $this->signedToken()])
+        $this->postJson(route('firebase.login'), ['idToken' => $this->signedToken(), 'is_admin' => true, 'role' => 'admin'])
             ->assertOk()
             ->assertJson(['success' => true, 'redirect' => route('pilih-peran')]);
 
         $user = User::where('firebase_uid', 'parent-uid')->firstOrFail();
         $this->assertAuthenticatedAs($user);
         $this->assertSame('password', $user->provider);
+        $this->assertFalse($user->is_admin);
+        $this->get(route('admin.dashboard'))->assertForbidden();
         $this->get(route('pilih-peran'))->assertOk();
     }
 
@@ -86,6 +88,8 @@ class FirebaseLoginTest extends TestCase
             'password' => Hash::make('existing-password'),
             'role' => 'admin',
         ]);
+        $user->is_admin = true;
+        $user->save();
         $passwordHash = $user->password;
 
         $this->postJson(route('firebase.login'), ['idToken' => $this->signedToken()])->assertOk();
@@ -93,6 +97,8 @@ class FirebaseLoginTest extends TestCase
         $this->assertDatabaseCount('users', 1);
         $this->assertSame($passwordHash, $user->fresh()->password);
         $this->assertSame('admin', $user->fresh()->role);
+        $this->assertTrue($user->fresh()->is_admin);
+        $this->get(route('admin.dashboard'))->assertOk();
     }
 
     public function test_a_signed_token_from_a_different_project_is_rejected(): void

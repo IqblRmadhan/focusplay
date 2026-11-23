@@ -2,123 +2,69 @@
 
 namespace App\Services;
 
+use App\Models\GameSession;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
 class AiAnalysisService
 {
-    public function generateGameFeedback($anak, $game, $sesi): string
+    public function generateGameFeedback(GameSession $session): ?string
     {
-        $apiKey = env('OPENROUTER_API_KEY', env('AI_API_KEY'));
-        $baseUrl = rtrim(env('AI_BASE_URL', 'https://openrouter.ai/api'), '/');
-        $model = env('AI_MODEL', '~openai/gpt-latest');
+        $apiKey = config('ai.api_key');
+        if (! $apiKey) {
+            Log::warning('AI analysis unavailable: API key is not configured.');
 
-        Log::info('=== MULAI OPENROUTER AI ANALYSIS ===');
-        Log::info('OpenRouter API key terbaca: ' . ($apiKey ? 'YA' : 'TIDAK'));
-
-        if (!$apiKey) {
-            Log::warning('OpenRouter API key kosong. Menggunakan fallback message.');
-            return $this->fallbackMessage($anak, $game, $sesi);
+            return null;
         }
 
-        $prompt = "
-Kamu adalah asisten pendamping aplikasi FocusPlay.
+        $prompt = <<<PROMPT
+Kamu adalah asisten pendamping FocusPlay. Tulis catatan untuk orang tua berdasarkan data permainan ini.
+Jangan memberikan diagnosis ADHD, kesimpulan medis, atau saran medis. Jangan menyimpulkan kondisi anak dari hasil permainan.
 
-Tugas:
-Buat catatan sederhana berdasarkan hasil permainan anak.
-Jangan memberikan diagnosis ADHD.
-Jangan menyebut anak pasti ADHD atau tidak ADHD.
+Berikan apresiasi, ringkasan performa, saran pendampingan sederhana, dan pertimbangan tentang waktu bermain berikutnya.
+Gunakan bahasa Indonesia yang ramah, maksimal dua paragraf, dengan teks biasa tanpa Markdown.
 
-Berikan:
-1. Apresiasi untuk anak
-2. Analisis singkat performa berdasarkan data game
-3. Saran sederhana untuk orang tua
-4. Saran apakah waktu bermain sebaiknya dinaikkan, diturunkan, atau dipertahankan
-
-Gunakan bahasa Indonesia yang ramah, singkat, dan mudah dipahami.
-Maksimal 2 paragraf.
-Gunakan teks biasa tanpa format Markdown, tanda bintang, judul, atau bullet.
-
-Data:
-Nama anak: {$anak->nama}
-Nama game: {$game->nama_game}
-Durasi bermain: {$sesi->durasi} detik
-Skor: {$sesi->skor}
-Akurasi: {$sesi->akurasi}%
-Fase akhir: {$sesi->fase}
-Response time: {$sesi->response_time} detik
-";
+Permainan: {$session->game->nama_game}
+Durasi (detik): {$session->durasi}
+Skor: {$session->skor}
+Akurasi (persen): {$session->akurasi}
+Fase akhir: {$session->fase}
+Waktu respons (detik): {$session->response_time}
+PROMPT;
 
         try {
-            Log::info('Mengirim request ke OpenRouter...');
-
             $response = Http::withToken($apiKey)
-                ->withHeaders([
-                    'HTTP-Referer' => env('APP_URL', 'http://localhost'),
-                    'X-OpenRouter-Title' => env('APP_NAME', 'FocusPlay'),
-                ])
+                ->acceptJson()
+                ->withoutRedirecting()
+                ->connectTimeout(5)
                 ->timeout(30)
-                ->post($baseUrl . '/v1/chat/completions', [
-                    'model' => $model,
-                    'messages' => [
-                        [
-                            'role' => 'user',
-                            'content' => $prompt,
-                        ],
-                    ],
-                    'max_tokens' => 250,
+                ->post(rtrim(config('ai.base_url'), '/').'/v1/chat/completions', [
+                    'model' => config('ai.model'),
+                    'messages' => [['role' => 'user', 'content' => $prompt]],
+                    'max_tokens' => 400,
                 ]);
+        } catch (ConnectionException) {
+            Log::warning('AI analysis provider connection failed or timed out.');
 
-            Log::info('OpenRouter status: ' . $response->status());
-            Log::info('OpenRouter body: ' . $response->body());
-
-            if (!$response->successful()) {
-                Log::warning('OpenRouter gagal. Menggunakan fallback message.');
-                return $this->fallbackMessage($anak, $game, $sesi);
-            }
-
-            $aiText = $response->json('choices.0.message.content');
-
-            if (!$aiText) {
-                Log::warning('Response OpenRouter berhasil, tapi teks AI kosong. Menggunakan fallback message.');
-                return $this->fallbackMessage($anak, $game, $sesi);
-            }
-
-            $aiText = $this->sanitizeResponse($aiText);
-
-            Log::info('OpenRouter berhasil membuat catatan.');
-            Log::info('OpenRouter message: ' . $aiText);
-            Log::info('=== SELESAI OPENROUTER AI ANALYSIS ===');
-
-            return $aiText;
-        } catch (\Exception $e) {
-            Log::error('OpenRouter exception: ' . $e->getMessage());
-            Log::warning('Terjadi exception. Menggunakan fallback message.');
-
-            return $this->fallbackMessage($anak, $game, $sesi);
-        }
-    }
-
-    private function fallbackMessage($anak, $game, $sesi): string
-    {
-        Log::info('Fallback message dijalankan.');
-
-        if ($sesi->akurasi >= 80) {
-            $saranWaktu = 'Waktu bermain dapat dipertahankan atau dinaikkan sedikit pada sesi berikutnya.';
-        } elseif ($sesi->akurasi >= 60) {
-            $saranWaktu = 'Waktu bermain sebaiknya dipertahankan dulu agar anak tetap nyaman.';
-        } else {
-            $saranWaktu = 'Waktu bermain sebaiknya diturunkan sedikit agar anak tidak cepat lelah.';
+            return null;
         }
 
-        return "Hebat, {$anak->nama} sudah menyelesaikan permainan {$game->nama_game}. "
-            . "Akurasi permainan adalah {$sesi->akurasi}%, dengan fase akhir {$sesi->fase}. "
-            . "Pendamping dapat memberikan apresiasi dan menemani anak berlatih secara bertahap. "
-            . $saranWaktu;
-    }
+        if (! $response->successful()) {
+            Log::warning('AI analysis provider rejected the request.', ['status' => $response->status()]);
 
-    private function sanitizeResponse(string $text): string
-    {
-        return trim(str_replace('**', '', $text));
+            return null;
+        }
+
+        $content = $response->json('choices.0.message.content');
+        $finish = $response->json('choices.0.finish_reason');
+        $report = is_string($content) ? trim(str_replace('**', '', $content)) : '';
+        if ($report === '' || strlen($report) > 10_000 || ($finish !== null && $finish !== 'stop')) {
+            Log::warning('AI analysis provider returned an empty or incomplete report.');
+
+            return null;
+        }
+
+        return $report;
     }
 }
