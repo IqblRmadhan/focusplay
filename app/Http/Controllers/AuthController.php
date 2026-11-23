@@ -6,7 +6,8 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Kreait\Firebase\Factory;
+use Kreait\Firebase\JWT\Error\IdTokenVerificationFailed;
+use Kreait\Firebase\JWT\IdTokenVerifier;
 use Illuminate\Support\Str;
 
 class AuthController extends Controller
@@ -31,46 +32,61 @@ class AuthController extends Controller
         return view('auth.pilih-peran', compact('anaks'));
     }
 
-    public function firebaseLogin(Request $request)
+    public function firebaseLogin(Request $request, IdTokenVerifier $tokenVerifier)
     {
         $request->validate([
-            'idToken' => 'required',
+            'idToken' => 'required|string',
         ]);
 
-        $factory = (new Factory)
-            ->withServiceAccount(storage_path('app/firebase/firebase_credentials.json'));
-
-        $auth = $factory->createAuth();
-
         try {
-            $verifiedIdToken = $auth->verifyIdToken($request->idToken);
-            $uid = $verifiedIdToken->claims()->get('sub');
+            $claims = $tokenVerifier->verifyIdToken($request->idToken)->payload();
+            $uid = $claims['sub'] ?? null;
+            $email = $claims['email'] ?? null;
+            $provider = $claims['firebase']['sign_in_provider'] ?? null;
 
-            $firebaseUser = $auth->getUser($uid);
+            if (!is_string($uid) || $uid === '' || strlen($uid) > 128
+                || !is_string($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)
+                || !in_array($provider, ['password', 'google.com'], true)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Akun tidak memiliki data login yang valid.',
+                ], 401);
+            }
 
-            $user = User::updateOrCreate(
-                ['firebase_uid' => $uid],
-                [
-                    'name' => $firebaseUser->displayName ?? 'User FocusPlay',
-                    'email' => $firebaseUser->email,
-                    'password' => Hash::make(Str::random(32)),
-                    'provider' => $firebaseUser->providerData[0]->providerId ?? 'email',
-                    'role' => 'parent',
-                ]
-            );
+            $user = User::firstOrNew(['firebase_uid' => $uid]);
+            $user->fill([
+                'name' => $claims['name'] ?? 'User FocusPlay',
+                'email' => $email,
+                'provider' => $provider,
+            ]);
+
+            if (!$user->exists) {
+                $user->password = Hash::make(Str::random(32));
+                $user->role = 'parent';
+            }
+
+            $user->save();
 
             Auth::login($user);
+            $request->session()->regenerate();
 
             return response()->json([
                 'success' => true,
                 'redirect' => route('pilih-peran'),
             ]);
 
-        } catch (\Exception $e) {
+        } catch (IdTokenVerificationFailed $e) {
             return response()->json([
                 'success' => false,
-                'message' => 'Login gagal: ' . $e->getMessage(),
+                'message' => 'Sesi login tidak valid atau sudah kedaluwarsa. Silakan login lagi.',
             ], 401);
+        } catch (\Exception $e) {
+            report($e);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Login belum bisa diproses. Silakan coba lagi.',
+            ], 503);
         }
     }
 
