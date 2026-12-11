@@ -19,8 +19,8 @@
             <h3>Navigasi</h3>
             <div class="footer-links">
                 <a href="{{ route('home') }}">Home</a>
-                <a href="#fitur">Fitur</a>
-                <a href="#faq">FAQ</a>
+                <a href="{{ $footerSectionUrl ?? '' }}#fitur">Fitur</a>
+                <a href="{{ $footerSectionUrl ?? '' }}#faq">FAQ</a>
             </div>
         </div>
 
@@ -36,6 +36,6 @@
 
     <div class="footer-bottom">
         <span>&copy; {{ date('Y') }} FocusPlay. Semua hak dilindungi.</span>
-        <a href="#faq">Pusat Bantuan</a>
+        <a href="{{ $footerSectionUrl ?? '' }}#faq">Pusat Bantuan</a>
     </div>
 </footer>

@@ -8,7 +8,7 @@ use App\Models\Anak;
 use App\Models\Game;
 use App\Models\GameSession;
 use App\Models\GameSetting;
-use App\Services\AiAnalysisService;
+use App\Services\AiCreditService;
 use Illuminate\Validation\Rule;
 
 class GameController extends Controller
@@ -73,20 +73,6 @@ class GameController extends Controller
             'response_time' => $request->response_time,
         ]);
 
-        $sesi->load('game');
-
-        $aiService = new AiAnalysisService();
-
-        $aiMessage = $aiService->generateGameFeedback(
-            $anak,
-            $sesi->game,
-            $sesi
-        );
-
-        $sesi->update([
-            'ai_message' => $aiMessage,
-        ]);
-
         $setting = GameSetting::firstOrCreate(
             [ 'anak_id' => $anak->id ],
             [ 'batas_waktu' => 60, 'mode_adaptif' => true, 'naik_threshold' => self::ADAPTIVE_UP_THRESHOLD, 'turun_threshold' => self::ADAPTIVE_DOWN_THRESHOLD, 'fase_terkini' => 1 ]
@@ -100,7 +86,7 @@ class GameController extends Controller
                 $note = $faseAkhir > $previousPhase
                     ? 'Fase naik satu tingkat berdasarkan performa.'
                     : 'Fase turun satu tingkat berdasarkan performa.';
-                $sesi->update(['ai_message' => $aiMessage . ' ' . $note]);
+                $sesi->forceFill(['adaptive_note' => $note])->save();
             }
 
             // Reset fase_terkini ke 1 untuk session bermain berikutnya
@@ -111,15 +97,16 @@ class GameController extends Controller
         return redirect()->route('game.hasil', $sesi->id);
     }
 
-    public function hasil($id)
+    public function hasil(Request $request, $id, AiCreditService $credits)
     {
-        $sesi = GameSession::with(['anak', 'game'])
-            ->whereHas('anak', function ($query) {
-                $query->where('user_id', Auth::id());
-            })
+        $sesi = GameSession::with(['anak', 'game', 'latestAiAttempt'])
+            ->ownedBy($request->user())
             ->findOrFail($id);
 
-        return view('game.hasil', compact('sesi'));
+        return view('game.hasil', [
+            'sesi' => $sesi,
+            'aiCreditBalance' => $credits->balance($request->user()),
+        ]);
     }
 
     public function play(Request $request, $slug)

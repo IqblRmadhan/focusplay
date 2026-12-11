@@ -18,6 +18,7 @@
         $akurasi = (float) ($sesi->akurasi ?? 0);
         $responseTime = $sesi->response_time !== null ? number_format((float) $sesi->response_time, 2) : '-';
         $initial = mb_strtoupper(mb_substr($sesi->anak->nama, 0, 1));
+        $aiStatus = $sesi->aiStatus();
         $tanggalSesi = $sesi->created_at
             ? $sesi->created_at->timezone('Asia/Makassar')->format('d M Y, H:i')
             : '-';
@@ -110,9 +111,43 @@
             </article>
         </section>
 
-        <section class="ai-panel">
-            <h2>Catatan AI</h2>
-            <p>{{ $sesi->ai_message ?? 'Belum ada catatan AI untuk sesi ini.' }}</p>
+        @if ($sesi->adaptive_note)
+            <p class="result-adaptive-note">{{ $sesi->adaptive_note }}</p>
+        @endif
+
+        <section class="ai-panel" id="analisis-ai" aria-labelledby="ai-title">
+            <h2 id="ai-title">Analisis Hasil dengan AI</h2>
+            <p>Saldo kredit AI Anda <strong>{{ number_format($aiCreditBalance, 0, ',', '.') }} kredit</strong>.</p>
+
+            @if ($sesi->hasAiReport())
+                <p class="ai-report">{{ $sesi->ai_message }}</p>
+            @elseif ($aiStatus === 'processing')
+                <p role="status">Analisis sedang diproses. Periksa kembali sebentar lagi.</p>
+                <div class="ai-actions">
+                    <a href="{{ route('game.hasil', $sesi->id) }}#analisis-ai" class="btn btn-secondary">Periksa status</a>
+                </div>
+            @else
+                @if ($aiStatus === 'failed')
+                    <p role="status">Analisis belum berhasil. Kredit sudah dikembalikan. Silakan coba lagi.</p>
+                @elseif ($aiStatus === 'expired')
+                    <p role="status">Analisis terhenti. Reservasi kredit sebelumnya akan dipulihkan saat Anda mencoba lagi.</p>
+                @endif
+
+                @if ($aiCreditBalance > 0 || $aiStatus === 'expired')
+                    <p>Gunakan 1 kredit untuk mendapatkan analisis dan saran pendampingan.</p>
+                    <form method="POST" action="{{ route('game.analysis.store', $sesi->id) }}" class="ai-actions" data-ai-form>
+                        @csrf
+                        <input type="hidden" name="attempt_version" value="{{ $sesi->latestAiAttempt?->id ?? 0 }}">
+                        <button type="submit" class="btn btn-primary">{{ in_array($aiStatus, ['failed', 'expired'], true) ? 'Coba Analisis Lagi' : 'Analisis Hasil dengan AI' }}</button>
+                        <span role="status" data-ai-progress></span>
+                    </form>
+                @else
+                    <p>Saldo kredit AI Anda habis. Beli paket kredit untuk melanjutkan analisis.</p>
+                    <div class="ai-actions">
+                        <a href="{{ route('premium.index') }}#paket" class="btn btn-primary">Beli Kredit AI</a>
+                    </div>
+                @endif
+            @endif
         </section>
 
         <section class="metrics">
@@ -152,6 +187,7 @@
     </main>
 
     @include('layout.footer')
+    <script src="{{ asset('js/game-analysis.js') }}" defer></script>
 </body>
 
 </html>

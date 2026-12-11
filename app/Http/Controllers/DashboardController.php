@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Anak;
 use App\Models\GameSession;
 use App\Models\GameSetting;
+use App\Services\AiCreditService;
 use ArielMejiaDev\LarapexCharts\LarapexChart;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\CarbonPeriod;
@@ -17,9 +18,11 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class DashboardController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request, AiCreditService $credits)
     {
-        $anaks = Auth::user()->anaks;
+        $user = $request->user();
+        $anaks = $user->anaks;
+        $aiCreditBalance = $credits->balance($user);
 
         $anakDipilih = null;
         $riwayat = collect();
@@ -37,7 +40,7 @@ class DashboardController extends Controller
         }
 
         if ($anakDipilih) {
-            $riwayat = GameSession::with('game')
+            $riwayat = GameSession::with(['game', 'latestAiAttempt'])
                 ->where('anak_id', $anakDipilih->id)
                 ->latest()
                 ->get();
@@ -107,7 +110,8 @@ class DashboardController extends Controller
             'waktuHariIni',
             'rataAkurasi',
             'setting',
-            'chart'
+            'chart',
+            'aiCreditBalance'
         ));
     }
 

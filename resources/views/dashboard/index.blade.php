@@ -28,6 +28,7 @@
         </a>
 
         <div class="nav-right">
+            <a class="btn-peach" href="{{ route('premium.index') }}">Premium</a>
             <form action="{{ route('logout') }}" method="POST" class="logout-form">
                 @csrf
                 <button type="submit" class="btn-outline">Logout</button>
@@ -40,7 +41,8 @@
     </nav>
 
     <div class="mobile-menu" id="mobileMenu">
-        <a href="{{ route('anak.create') }}" class="btn-mobile-daftar">+ Tambah Anak</a>
+        <a class="mobile-highlight" href="{{ route('premium.index') }}">FocusPlay Premium</a>
+        <a href="{{ route('anak.create') }}">+ Tambah Anak</a>
         <form action="{{ route('logout') }}" method="POST">
             @csrf
             <button type="submit">Logout</button>
@@ -50,6 +52,9 @@
     <main class="page">
         <div class="container">
             <a href="{{ route('pilih-peran') }}" class="btn-kembali">Kembali</a>
+            @if (auth()->user()->is_admin)
+                <a class="btn-outline" href="{{ route('admin.dashboard') }}">Dashboard Admin</a>
+            @endif
 
             @if (session('success'))
                 <div class="success-alert">
@@ -64,6 +69,10 @@
                     <p>
                         Lihat durasi bermain, akurasi, riwayat sesi, dan atur batas waktu permainan
                         agar latihan FocusPlay tetap ringan dan terarah.
+                    </p>
+                    <p>
+                        Saldo analisis AI <strong>{{ number_format($aiCreditBalance, 0, ',', '.') }} kredit</strong>.
+                        <a class="pill" href="{{ route('premium.index') }}#paket">Lihat paket kredit</a>
                     </p>
                 </div>
 
@@ -281,12 +290,13 @@
                                                 <td>Fase {{ $sesi->fase }}</td>
                                                 <td>{{ $sesi->response_time ? number_format($sesi->response_time, 1) . ' d' : '-' }}</td>
                                                 <td class="history-note">
-                                                    <details>
-                                                        <summary>Lihat catatan</summary>
-                                                        <div class="history-note-text">
-                                                            {{ $catatanExport }}
-                                                        </div>
-                                                    </details>
+                                                    <a class="pill" href="{{ route('game.hasil', $sesi->id) }}#analisis-ai">{{ $sesi->aiStatusLabel() }}</a>
+                                                    @if ($sesi->hasAiReport())
+                                                        <details>
+                                                            <summary>Lihat catatan</summary>
+                                                            <div class="history-note-text">{{ $catatanExport }}</div>
+                                                        </details>
+                                                    @endif
                                                     <span class="history-export-meta">{{ $catatanExport }}</span>
                                                 </td>
                                             </tr>
@@ -337,12 +347,13 @@
                                         </div>
 
                                         <div class="history-card-note">
-                                            <details>
-                                                <summary>Lihat Recap AI</summary>
-                                                <div class="history-card-note-text">
-                                                    {{ $sesi->ai_message ?: 'Belum ada catatan AI untuk sesi ini.' }}
-                                                </div>
-                                            </details>
+                                            <a class="pill" href="{{ route('game.hasil', $sesi->id) }}#analisis-ai">{{ $sesi->aiStatusLabel() }}</a>
+                                            @if ($sesi->hasAiReport())
+                                                <details>
+                                                    <summary>Baca laporan AI</summary>
+                                                    <div class="history-card-note-text">{{ $sesi->ai_message }}</div>
+                                                </details>
+                                            @endif
                                         </div>
                                     </article>
                                 @endforeach

@@ -117,28 +117,7 @@
     
 
     <script type="module">
-        import {
-            initializeApp
-        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import {
-            getAuth,
-            GoogleAuthProvider,
-            signInWithPopup,
-            signInWithEmailAndPassword
-        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyCq_090cRj2jM2e8lTSY-yhh28BkCzfCCQ",
-            authDomain: "focusplay-20eb1.firebaseapp.com",
-            projectId: "focusplay-20eb1",
-            storageBucket: "focusplay-20eb1.firebasestorage.app",
-            messagingSenderId: "931044958006",
-            appId: "1:931044958006:web:863a84a4319634a2b65d97"
-        };
-
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const provider = new GoogleAuthProvider();
+        @include('auth.firebase-client')
 
         const googleBtn = document.getElementById('googleLogin');
         const emailBtn = document.getElementById('emailLogin');
@@ -200,6 +179,8 @@
 
         function firebaseErrorMessage(errorCode) {
             const messages = {
+                'auth/not-configured': 'Layanan login belum siap. Silakan coba lagi nanti.',
+                'auth/invalid-api-key': 'Layanan login belum siap. Silakan coba lagi nanti.',
                 'auth/invalid-email': 'Format email tidak valid.',
                 'auth/user-not-found': 'Akun dengan email ini tidak ditemukan.',
                 'auth/wrong-password': 'Password yang dimasukkan salah.',
@@ -219,6 +200,7 @@
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
+                    "Accept": "application/json",
                     "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content
                 },
                 body: JSON.stringify({
@@ -226,7 +208,14 @@
                 })
             });
 
-            const data = await response.json();
+            const data = await response.json().catch(() => null);
+
+            if (!data) {
+                showToast('error', 'Login gagal', response.status === 419
+                    ? 'Sesi halaman sudah habis. Muat ulang halaman lalu login lagi.'
+                    : 'Server belum bisa memproses login. Silakan coba lagi.');
+                return;
+            }
 
             if (data.success) {
                 showToast('success', 'Login berhasil', 'Kamu akan diarahkan ke halaman pilih peran.');
@@ -243,6 +232,7 @@
             try {
                 setLoading(googleBtn, true, 'Login dengan Google');
 
+                const { auth, provider, signInWithPopup } = await getFirebaseClient();
                 const result = await signInWithPopup(auth, provider);
                 await sendTokenToLaravel(result.user);
             } catch (error) {
@@ -254,7 +244,7 @@
 
         emailBtn.addEventListener('click', async function() {
             const email = document.getElementById('email').value.trim();
-            const password = document.getElementById('password').value.trim();
+            const password = document.getElementById('password').value;
 
             if (!email || !password) {
                 showToast('error', 'Data belum lengkap', 'Email dan password wajib diisi.');
@@ -264,6 +254,7 @@
             try {
                 setLoading(emailBtn, true, 'Login');
 
+                const { auth, signInWithEmailAndPassword } = await getFirebaseClient();
                 const result = await signInWithEmailAndPassword(auth, email, password);
                 await sendTokenToLaravel(result.user);
             } catch (error) {
@@ -272,6 +263,8 @@
                 setLoading(emailBtn, false, 'Login');
             }
         });
+
+        getFirebaseClient().catch(() => {});
     </script>
     @include('layout.footer')
 </body>
