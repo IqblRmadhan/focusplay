@@ -7,10 +7,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/premium.css') }}">
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
 </head>
-<body class="premium-page admin-page">
+<body class="admin-page">
     <a class="premium-skip" href="#konten">Lewati navigasi</a>
     <header class="admin-header">
         <a class="admin-brand" href="{{ route('admin.dashboard') }}">

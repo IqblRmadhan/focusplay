@@ -1,15 +1,17 @@
-@extends('premium.order-layout')
+@extends('premium.layout')
 
 @section('title', 'Riwayat pembelian')
 
 @section('content')
-    <a class="premium-back" href="{{ route('premium.index') }}">Kembali ke Premium</a>
-    <p class="premium-eyebrow">FocusPlay Premium</p>
-    <h1>Riwayat pembelian</h1>
+    <a class="btn-kembali premium-back" href="{{ route('premium.index') }}" aria-label="Kembali ke Premium">Kembali</a>
+    <header class="premium-hero">
+        <p class="premium-badge">FocusPlay Premium</p>
+        <h1>Riwayat pembelian</h1>
+    </header>
 
     <div class="premium-order-history">
         @forelse ($orders as $order)
-            <article class="premium-order-card">
+            <article class="premium-panel">
                 <h2>{{ $order->package_name }}</h2>
                 <p>{{ $order->statusLabel() }}</p>
                 @if ($order->status === \App\Models\PremiumOrder::APPROVED)
@@ -26,9 +28,9 @@
                 <a class="premium-text-link" href="{{ route('premium.orders.show', $order->order_number) }}" aria-label="Lihat pesanan {{ $order->order_number }}">Lihat detail</a>
             </article>
         @empty
-            <div class="premium-order-card">
+            <div class="premium-panel premium-empty">
                 <h2>Belum ada pesanan</h2>
-                <a class="premium-text-link" href="{{ route('premium.index') }}#paket">Lihat paket kredit</a>
+                <a class="premium-button premium-button-primary" href="{{ route('premium.index') }}#paket">Lihat paket kredit</a>
             </div>
         @endforelse
     </div>

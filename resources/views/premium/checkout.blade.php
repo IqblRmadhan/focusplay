@@ -1,18 +1,20 @@
-@extends('premium.order-layout')
+@extends('premium.layout')
 
 @section('title', 'Detail pesanan')
 
 @section('content')
-    <a class="premium-back" href="{{ route('premium.orders.index') }}">Kembali ke riwayat pembelian</a>
-    <p class="premium-eyebrow">FocusPlay Premium</p>
-    <h1>Detail pesanan</h1>
+    <a class="btn-kembali premium-back" href="{{ route('premium.orders.index') }}" aria-label="Kembali ke riwayat pembelian">Kembali</a>
+    <header class="premium-hero">
+        <p class="premium-badge">FocusPlay Premium</p>
+        <h1>Detail pesanan</h1>
+    </header>
 
     @if (session('premium_success'))
-        <p class="premium-order-feedback" role="status">{{ session('premium_success') }}</p>
+        <p class="premium-feedback premium-success" role="status">{{ session('premium_success') }}</p>
     @endif
 
     @if ($errors->any())
-        <div class="premium-order-feedback premium-order-error" role="alert">
+        <div class="premium-feedback premium-error" role="alert">
             <p><strong>Bukti belum terkirim.</strong></p>
             <ul>
                 @foreach ($errors->all() as $error)
@@ -23,7 +25,7 @@
     @endif
 
     <div class="premium-checkout">
-        <section class="premium-order-card" aria-labelledby="order-summary">
+        <section class="premium-panel" aria-labelledby="order-summary">
             <h2 id="order-summary">Ringkasan pesanan</h2>
             <dl class="premium-order-facts">
                 <div><dt>Nomor pesanan</dt><dd>{{ $order->order_number }}</dd></div>
@@ -38,7 +40,7 @@
             </dl>
         </section>
 
-        <section class="premium-order-card" aria-labelledby="order-payment">
+        <section class="premium-panel" aria-labelledby="order-payment">
             <h2 id="order-payment">Pembayaran QRIS</h2>
             @if ($qrisAvailable)
                 <img class="premium-qris-image" src="{{ route('premium.orders.qris', $order->order_number) }}" alt="Pindai kode QRIS merchant FocusPlay">
@@ -58,7 +60,7 @@
                     <noscript><button class="premium-button premium-button-primary" type="submit">Konfirmasi pembayaran</button></noscript>
                 </form>
             @elseif ($order->acceptsProof())
-                <p class="premium-order-feedback"><strong>QRIS belum tersedia.</strong> Tunggu hingga kode merchant tampil di halaman ini sebelum membayar atau mengirim bukti.</p>
+                <p class="premium-feedback"><strong>QRIS belum tersedia.</strong> Tunggu hingga kode merchant tampil di halaman ini sebelum membayar atau mengirim bukti.</p>
             @elseif ($order->status === \App\Models\PremiumOrder::PENDING_VERIFICATION)
                 <p>Bukti pembayaran sudah diterima. Pantau status pemeriksaan di riwayat pembelian.</p>
             @elseif ($order->status === \App\Models\PremiumOrder::APPROVED)

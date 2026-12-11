@@ -110,7 +110,7 @@ select {
 }
 
 .nav-left a:hover,
-.nav-right a:hover {
+.nav-right a:not(.btn-peach):hover {
     color: var(--accent-blue);
     transform: translateY(-2px);
 }

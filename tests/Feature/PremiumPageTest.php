@@ -51,9 +51,14 @@ class PremiumPageTest extends TestCase
         $xpath = new \DOMXPath($dom);
         $premiumUrl = route('premium.index');
 
-        $this->assertCount(1, $xpath->query('//div[@class="nav-right"]/a[@href="'.$premiumUrl.'"]'));
-        $this->assertCount(1, $xpath->query('//div[@id="mobileMenu"]/a[@href="'.$premiumUrl.'"]'));
-        $this->get($premiumUrl)->assertOk()->assertSee(route('dashboard'));
+        $this->assertCount(1, $xpath->query('//div[@class="nav-right"]/a[@class="btn-peach" and @href="'.$premiumUrl.'"]'));
+        $this->assertCount(1, $xpath->query('//div[@id="mobileMenu"]/a[@class="mobile-highlight" and @href="'.$premiumUrl.'"]'));
+        $this->get($premiumUrl)
+            ->assertOk()
+            ->assertSee(route('dashboard'))
+            ->assertSee('Riwayat Pembelian')
+            ->assertDontSee('Temani bermain.')
+            ->assertDontSee('Saldo analisis AI Anda');
     }
 
     public function test_existing_public_pages_and_authenticated_route_guards_remain_available(): void

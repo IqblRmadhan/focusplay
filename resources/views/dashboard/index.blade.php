@@ -28,7 +28,7 @@
         </a>
 
         <div class="nav-right">
-            <a href="{{ route('premium.index') }}">Premium</a>
+            <a class="btn-peach" href="{{ route('premium.index') }}">Premium</a>
             <form action="{{ route('logout') }}" method="POST" class="logout-form">
                 @csrf
                 <button type="submit" class="btn-outline">Logout</button>
@@ -41,8 +41,8 @@
     </nav>
 
     <div class="mobile-menu" id="mobileMenu">
-        <a href="{{ route('premium.index') }}">FocusPlay Premium</a>
-        <a href="{{ route('anak.create') }}" class="btn-mobile-daftar">+ Tambah Anak</a>
+        <a class="mobile-highlight" href="{{ route('premium.index') }}">FocusPlay Premium</a>
+        <a href="{{ route('anak.create') }}">+ Tambah Anak</a>
         <form action="{{ route('logout') }}" method="POST">
             @csrf
             <button type="submit">Logout</button>
