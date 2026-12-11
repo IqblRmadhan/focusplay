@@ -1,2 +1,5 @@
 *
 !.gitignore
+!/premium/
+!/premium/qris/
+!/premium/qris/merchant-kuythrifts.jpeg

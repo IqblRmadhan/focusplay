@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'qris_image_path' => env('PREMIUM_QRIS_IMAGE_PATH'),
+    'qris_image_path' => env('PREMIUM_QRIS_IMAGE_PATH', 'premium/qris/merchant-kuythrifts.jpeg'),
 
     'packages' => [
         'starter' => ['name' => 'Starter', 'price' => 9900, 'credits' => 5, 'description' => 'Untuk mulai mengenal catatan AI.'],
